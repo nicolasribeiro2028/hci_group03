@@ -8,6 +8,12 @@
 - [ ] `g3-final-video.mp4` (or link) — project journey from needfinding to hi-fi prototype
 - [ ] Blog update in root [README.md](../../README.md)
 
+## What remains to be done
+- [ ] Complete the Hi-Fi (Meaning to adapt it for the User Study)
+- [ ] ⁠The User Study
+- [ ] Video walkthrough
+- [ ] Demo Day
+- [ ] Final Reflection (M4 section in blog)
 ## Notes
 - Hi-fi prototype doesn't need to be coded (Figma is fine) but must have enough fidelity to run a real A/B user study, and should be polished — it's graded.
 - Request API keys (if needed) any time after Milestone 2.
