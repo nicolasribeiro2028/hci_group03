@@ -60,6 +60,7 @@
   /* ---------------- left panel ---------------- */
   var UI = {
     plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    newchat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.5V7.8A2.8 2.8 0 0 1 7.8 5h8.4A2.8 2.8 0 0 1 19 7.8v5.4A2.8 2.8 0 0 1 16.2 16H9z"/><path d="M9 16.2 5.2 19.5V16"/><path d="M12 8.5v4M10 10.5h4"/></svg>',
     user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>',
     slides: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>',
     hide: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
@@ -93,7 +94,13 @@
   function filesHtml() {
     var h = C.files.map(function (f) {
       var st = f.extracting ? 'Reading…' : f.status === 'added' ? '' : f.status === 'uploading' ? f.pct + '%' : 'Problem';
-      var row = '<button type="button" class="file' + (C.active === f.id ? ' on' : '') + '" data-open="' + f.id + '"><span class="ico"></span><span class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</span><span class="st">' + st + '</span></button>';
+      if (S.renameFile === f.id) return '<div class="filerow"><input class="inp filerename" id="file-rename" data-rename-id="' + f.id + '" value="' + esc(f.name) + '" aria-label="File name" maxlength="120"></div>';
+      var menu = '';
+      if (f.status === 'added') {
+        menu = '<button type="button" class="filemore' + (S.fileMenu === f.id ? ' on' : '') + '" data-filemore="' + f.id + '" aria-label="Rename or remove ' + esc(f.name) + '" title="Rename or remove" aria-haspopup="menu" aria-expanded="' + (S.fileMenu === f.id) + '">⋯</button>' +
+          (S.fileMenu === f.id ? '<div class="filemenu" role="menu"><button type="button" role="menuitem" data-filerename="' + f.id + '">Rename</button><button type="button" role="menuitem" data-fileremove="' + f.id + '">Remove</button></div>' : '');
+      }
+      var row = '<div class="filerow"><button type="button" class="file' + (C.active === f.id ? ' on' : '') + '" data-open="' + f.id + '"><span class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</span><span class="st">' + st + '</span></button>' + menu + '</div>';
       if (f.status === 'uploading') row += '<div class="bar" style="margin:-2px 10px 8px"><i style="width:' + f.pct + '%"></i></div>';
       if (f.status === 'problem') row += '<div class="small soft" style="margin:-2px 10px 8px">' + esc(f.note) + ' <button class="link" data-retry="' + f.id + '">Try again</button></div>';
       return row;
@@ -116,8 +123,13 @@
   }
   function chatsHtml() {
     return C.chats.map(function (c, i) {
+      if (S.renameChat === i) return '<div class="chatrowwrap"><input class="inp filerename" id="chat-rename" value="' + esc(c.title) + '" aria-label="Chat name" maxlength="80"></div>';
       var sub = c.mode && c.mode.solved ? (c.last || 'Solved') : c.mode ? 'In progress' : (c.msgs.length > 1 ? 'Conversation' : 'New');
-      return '<button type="button" class="chatrow' + (i === C.chat ? ' on' : '') + '" data-chat="' + i + '"' + (i === C.chat ? ' aria-current="true"' : '') + '><span class="ct">' + esc(c.title) + '</span><span class="cs">' + esc(sub) + '</span></button>';
+      var open = String(S.chatMenu) === String(i);
+      return '<div class="chatrowwrap"><button type="button" class="chatrow' + (i === C.chat ? ' on' : '') + '" data-chat="' + i + '"' + (i === C.chat ? ' aria-current="true"' : '') + '><span class="ct">' + esc(c.title) + '</span><span class="cs">' + esc(sub) + '</span></button>' +
+        '<button type="button" class="filemore' + (open ? ' on' : '') + '" data-chatmore="' + i + '" aria-label="Rename or remove ' + esc(c.title) + '" title="Rename or remove" aria-haspopup="menu" aria-expanded="' + open + '">⋯</button>' +
+        (open ? '<div class="filemenu" role="menu"><button type="button" role="menuitem" data-chatrename="' + i + '">Rename</button><button type="button" role="menuitem" data-chatremove="' + i + '">Remove</button></div>' : '') +
+        '</div>';
     }).join('');
   }
   function sbSection(key, title, action, body) {
@@ -127,9 +139,8 @@
   function materialHtml() {
     var added = C.files.some(function (f) { return f.status === 'added'; }), defs = defsFor(S.ctx), more = defs.some(function (d) { return !C.files.some(function (f) { return f.defId === d.id; }); });
     var h = filesHtml();
-    if (!C.files.length) h += '<div class="sbempty"><strong>Start here</strong><span>Add a PDF of your slides. The topics, the graph and Exercise mode build on it.</span><span class="row" style="gap:6px;flex-wrap:wrap"><button class="btn dark small" data-addfiles="1">Choose PDF files</button>' + (more ? '<button class="btn small" data-act="samples">Use sample lectures</button>' : '') + '</span></div>';
-    if (C.files.length) h += DROP_HTML;
-    if (more) h += '<button class="link sbsample" type="button" data-act="samples">' + (added ? 'Add more sample lectures' : 'Or add sample lectures') + '</button>';
+    if (!C.files.length) h += '<div class="sbempty"><strong>Start here</strong><span>Add a PDF of your slides. The topics, the graph and Exercise mode build on it.</span>' + (more ? '<button class="btn small" data-act="samples">Use sample lectures</button>' : '') + '</div>';
+    if (more && C.files.length) h += '<button class="link sbsample" type="button" data-act="samples">' + (added ? 'Add more sample lectures' : 'Or add sample lectures') + '</button>';
     return h;
   }
   function renderLeft() {
@@ -137,14 +148,56 @@
     var ws = $('#app'); if (ws) ws.classList.toggle('sb-off', !S.side);
     var pad0 = $('#left .p-pad'), scroll = pad0 ? pad0.scrollTop : 0, h = '';
     if (S.side) {
-      h = '<div class="p-pad"><div class="sbtop"><button type="button" class="btn icon sbtog" data-side="all" aria-label="Hide sidebar" title="Hide sidebar (Ctrl or Cmd + B)">' + ICONS.side + '</button></div>' +
-        sbSection('chats', 'Chats', '<button class="btn small icon" data-newchat="1" title="New chat" aria-label="New chat">' + UI.plus + '</button>', chatsHtml()) +
-        sbSection('material', 'Material', '', materialHtml()) +
-        sbSection('assess', 'Self-assessment', C.topics.length ? '<button class="btn small icon" data-act="assess" title="Rate my knowledge" aria-label="Rate my knowledge">' + UI.sliders + '</button>' : '', topicsHtml()) + '</div>';
+      h = '<div class="p-pad"><div class="sbtop"><button type="button" class="btn icon sbtog" data-side="all" data-tip="Collapse side bar" aria-label="Collapse side bar" title="Collapse side bar (Ctrl or Cmd + B)">' + ICONS.side + '</button></div>' +
+        sbSection('chats', 'Chats', '<button class="btn small icon" data-newchat="1" title="New chat" aria-label="New chat">' + UI.newchat + '</button>', chatsHtml()) +
+        sbSection('material', 'Material', '<button class="btn small icon" data-addfiles="1" title="Add files" aria-label="Add files">' + UI.plus + '</button>', materialHtml()) +
+        sbSection('assess', 'Skills', C.topics.length ? '<button class="btn small icon" data-act="assess" title="Rate my knowledge" aria-label="Rate my knowledge">' + UI.sliders + '</button>' : '', topicsHtml()) + '</div>';
     }
     $('#left').innerHTML = h;
     var pad = $('#left .p-pad'); if (pad) pad.scrollTop = scroll;
+    var ri = $('#file-rename') || $('#chat-rename'); if (ri) { ri.focus(); ri.select(); }
+    var menu = document.querySelector('#left .filemenu'), more = menu && menu.parentNode.querySelector('.filemore');
+    if (menu && more) {
+      var r = more.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+      var top = r.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+      var left = Math.max(8, r.right - w);
+      menu.style.position = 'fixed'; menu.style.zIndex = '30'; menu.style.top = top + 'px'; menu.style.left = left + 'px'; menu.style.right = 'auto';
+    }
     animateBars(); renderTop();
+  }
+  function saveFileName() {
+    var inp = $('#file-rename'); if (!inp || !S.renameFile) return;
+    var f = fileById(S.renameFile), name = inp.value.trim();
+    S.renameFile = null;
+    if (f && name) { f.name = name; f.short = shortName(name); }
+    renderLeft(); renderViewer();
+  }
+  function saveChatName() {
+    var inp = $('#chat-rename'); if (!inp || S.renameChat == null) return;
+    var i = S.renameChat, name = inp.value.trim();
+    S.renameChat = null;
+    if (C.chats[i] && name) C.chats[i].title = name;
+    renderLeft();
+  }
+  function removeChat(i) {
+    i = +i;
+    S.chatMenu = null;
+    if (C.chats.length < 2) { renderLeft(); toast('Keep at least one chat.'); return; }
+    var cc = C, prev = C.chats.slice(), prevChat = C.chat, title = C.chats[i] ? C.chats[i].title : 'Chat';
+    C.chats.splice(i, 1);
+    if (C.chat === i) C.chat = Math.max(0, i - 1);
+    else if (C.chat > i) C.chat--;
+    renderLeft(); renderMsgs();
+    toast(title + ' removed.', function () { cc.chats = prev; cc.chat = prevChat; if (cc === C) { renderLeft(); renderMsgs(); } });
+  }
+  function removeFile(id) {
+    var f = fileById(id), cc = C, files = C.files.slice(), tabs = C.tabs.slice(), active = C.active;
+    C.files = C.files.filter(function (x) { return x.id !== id; });
+    C.tabs = C.tabs.filter(function (x) { return x !== id; });
+    if (C.active === id) C.active = C.tabs[C.tabs.length - 1] || null;
+    S.fileMenu = null;
+    renderLeft(); renderViewer();
+    toast((f ? f.name : 'File') + ' removed.', function () { cc.files = files; cc.tabs = tabs; cc.active = active; if (cc === C) { renderLeft(); renderViewer(); } });
   }
 
   /* ---------------- viewer ---------------- */
@@ -316,7 +369,7 @@
     Q.push({ ch: ch, m: m }); renderMsgs(); pump();
   }
   function flush() { while (Q.length) { var it = Q.shift(); deliver(it.ch, it.m); } qbusy = false; renderMsgs(); }
-  function userSay(t, attempt) { chat().msgs.push({ r: 'user', text: t, attempt: !!attempt }); }
+  function userSay(t, attempt) { chat().msgs.push({ r: 'user', text: t, attempt: !!attempt }); if (!attempt) testLog('chat', { question: t }); }
 
   /* ---------------- practice ---------------- */
   function startProblem(pid) {
@@ -324,6 +377,7 @@
     var p = PROBLEMS[pid], ch = chat(), rating = C.ratings[p.topic], cl = policyCell(rating, p.difficulty);
     ch.mode = { pid: pid, topic: p.topic, level: 0, used: [], fails: 0, solved: false, ok4: false, sawSol: false, check: !!p.check, cell: cl, band: bandOf(rating), heat: [], helps: [], fb: null, input: '', result: null, confirm4: false };
     if (ch.topics.indexOf(p.topic) < 0) ch.topics.push(p.topic);
+    testLog('exercise', { id: pid, topic: p.topic, question: p.text, action: 'opened', where: 'chat' });
     if (/^(Getting started|New chat)$/.test(ch.title)) ch.title = p.name + (p.check ? ' check' : '');
     var intro;
     if (p.check) intro = 'This is a short check with no hints. If you solve it, this topic gets a mark for solved on your own. Write your answer below.';
@@ -344,6 +398,7 @@
     }
     m.confirm4 = false; m.level = Math.max(m.level, lv); C.stats.level = Math.max(C.stats.level, lv);
     if (m.used.indexOf(lv) < 0) m.used.push(lv);
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: lv === 1 ? 'hint' : lv === 2 ? 'concept' : lv === 3 ? 'example' : 'solution', where: 'chat' });
     if (lv === 4) m.sawSol = true;
     var h = p.hints[lv - 1], nx = nextLevelOf(m), acts = null;
     if (lv === 4) acts = [{ label: 'Try it myself again', act: 'retry', dark: true }, { label: 'Try another problem', act: 'practice', arg: p.next }];
@@ -364,6 +419,7 @@
     var nv = Math.max(0, Math.min(10, base + d));
     if (C.start[m.topic] == null) C.start[m.topic] = base;
     C.ratings[m.topic] = nv; C.last[m.topic] = nv - base; C.pulse[m.topic] = true;
+    if (nv !== base) testLog('score', { topic: m.topic, from: base, to: nv, via: 'practice' });
     if (m.check) C.own[m.topic] = true;
     if (!m.check) C.streak = m.used.length ? 0 : C.streak + 1;
     C.log.push({ pid: m.pid, topic: m.topic, hints: m.used.length, sawSol: m.sawSol, check: !!m.check });
@@ -371,6 +427,7 @@
   }
   function solve(m, p) {
     m.solved = true; C.stats.solved++;
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: 'finished', result: m.check ? 'check' : m.sawSol ? 'solution' : m.used.length ? 'hint' : 'clean', where: 'chat' });
     var line = resultLine(m), r = applyMastery(m), name = TOPIC_DEFS[m.topic].name;
     chat().last = line;
     var sub = r.d > 0 ? 'Your rating for ' + name + ' moved from ' + fmt(r.from) + ' to ' + fmt(r.to) + ' of 10.' : 'Your rating for ' + name + ' stays at ' + fmt(r.to) + ' of 10.';
@@ -389,6 +446,7 @@
     m.heat.push(closeness(f, p));
     if (same(f, p.fn)) { solve(m, p); return; }
     m.fails++;
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: 'checked', correct: false, where: 'chat' });
     var close = p.close.filter(function (c) { return same(f, c.fn); })[0];
     var head = 'Not quite yet' + (close ? ', but you are close.' : '.') + (close ? ' ' + close.msg : '');
     m.input = '';
@@ -432,8 +490,9 @@
   }
 
   /* ---------------- files (demo: the upload area only offers example files) ---------------- */
-  function addFile(def) {
+  function addFile(def, source) {
     if (C.files.some(function (f) { return f.defId === def.id; })) return;
+    testLog('upload', { name: def.name, source: source || 'sample' });
     var f = { id: 'f' + C.nid++, defId: def.id, name: def.name, short: def.short, mb: def.mb, pages: def.pages, kind: def.kind, preview: def.preview, slides: def.slides, topics: def.topics, status: 'uploading', pct: 0 };
     C.files.push(f); renderLeft();
     var c = C;
@@ -456,6 +515,7 @@
       var had = c.topics.length;
       var fr = (f.topics || []).filter(function (id) { return !c.topics.some(function (t) { return t.id === id; }); }).map(function (id) { return TOPIC_DEFS[id]; });
       c.topics = c.topics.concat(fr);
+      if (S.test) fr.forEach(function (t) { if (c.ratings[t.id] == null) { c.ratings[t.id] = 0; c.start[t.id] = 0; } });
       var d = defById(f.defId), msgs = c.chats[0].msgs;
       if (f.kind === 'lecture') {
         if (!had) msgs.push({ r: 'ai', text: 'I found ' + fr.length + ' topics. Try one of these questions, or ask your own.', acts: starterActs() });
@@ -524,6 +584,15 @@
     if (t.closest('[data-vtoggle]')) { S.vmin = !S.vmin; renderViewer(); return; }
     if ((o = t.closest('[data-side]'))) { S.side = S.side ? null : 'all'; renderLeft(); return; }
     if ((o = t.closest('[data-sbt]'))) { var sk = o.getAttribute('data-sbt'); S.sbc = S.sbc || {}; S.sbc[sk] = !S.sbc[sk]; renderLeft(); return; }
+    if ((S.fileMenu != null || S.chatMenu != null) && !t.closest('[data-filemore]') && !t.closest('[data-chatmore]') && !t.closest('.filemenu')) { S.fileMenu = null; S.chatMenu = null; renderLeft(); }
+    if (S.renameFile && !t.closest('#file-rename')) saveFileName();
+    if (S.renameChat != null && !t.closest('#chat-rename')) saveChatName();
+    if ((o = t.closest('[data-filemore]'))) { var mid = o.getAttribute('data-filemore'); S.chatMenu = null; S.fileMenu = S.fileMenu === mid ? null : mid; renderLeft(); return; }
+    if ((o = t.closest('[data-chatmore]'))) { var cid = o.getAttribute('data-chatmore'); S.fileMenu = null; S.chatMenu = String(S.chatMenu) === cid ? null : cid; renderLeft(); return; }
+    if ((o = t.closest('[data-filerename]'))) { S.renameFile = o.getAttribute('data-filerename'); S.fileMenu = null; renderLeft(); return; }
+    if ((o = t.closest('[data-chatrename]'))) { S.renameChat = +o.getAttribute('data-chatrename'); S.chatMenu = null; renderLeft(); return; }
+    if ((o = t.closest('[data-fileremove]'))) { removeFile(o.getAttribute('data-fileremove')); return; }
+    if ((o = t.closest('[data-chatremove]'))) { removeChat(o.getAttribute('data-chatremove')); return; }
     if (t.closest('[data-addfiles]')) { openPicker(); return; }
     if ((o = t.closest('[data-close]'))) {
       var id = o.getAttribute('data-close'), prevTabs = C.tabs.slice(), prevActive = C.active, cc = C, f0 = fileById(id);
@@ -558,7 +627,7 @@
       else if (a === 'focus') $('#inp').focus();
       else if (a === 'upload') openPicker();
       else if (a === 'exmode') exOpen();
-      else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d); }); }
+      else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d, 'sample'); }); }
       else if (a === 'ask') { userSay(arg); answer(arg); }
       else if (a === 'retry') { var mr = chat().mode; if (mr && !mr.solved) { mr.heat = []; post({ r: 'ai', kick: 'Problem', strong: PROBLEMS[mr.pid].text, text: 'Your turn. Write your own attempt now. I will note that you saw the solution first.' }); $('#inp').focus(); } }
       else if (a === 'stopcheck') { chat().mode = null; post({ r: 'ai', text: 'Check stopped. Nothing was marked. You can try it again whenever you like.', acts: [{ label: 'Practice the chain rule', act: 'practice', arg: 'p1' }, { label: 'Practice the product rule', act: 'practice', arg: 'p2' }] }); renderLeft(); }
@@ -574,7 +643,12 @@
     if (t.id === 'm-save') {
       var snap = JSON.stringify({ r: C.ratings, s: C.start }), cs0 = C;
       $$('#modal-root input[type=range]').forEach(function (r) {
-        if (!r.classList.contains('untouched')) { var id2 = r.getAttribute('data-rt'), v2 = +r.value; if (C.start[id2] == null) C.start[id2] = C.ratings[id2] != null ? C.ratings[id2] : v2; C.ratings[id2] = v2; C.last[id2] = 0; }
+        if (!r.classList.contains('untouched')) {
+          var id2 = r.getAttribute('data-rt'), v2 = +r.value, from2 = C.ratings[id2];
+          if (C.start[id2] == null) C.start[id2] = from2 != null ? from2 : v2;
+          C.ratings[id2] = v2; C.last[id2] = 0;
+          if (from2 !== v2) testLog('score', { topic: id2, from: from2 == null ? 0 : from2, to: v2, via: 'self-rating' });
+        }
       });
       closeModal(); renderLeft(); if (S.exOn) exRender();
       toast('Ratings saved.', function () { var o2 = JSON.parse(snap); cs0.ratings = o2.r; cs0.start = o2.s; if (cs0 === C) { renderLeft(); if (S.exOn) exRender(); } });
@@ -585,7 +659,7 @@
     if (t.id === 'p-cancel') { closeModal(); return; }
     if (t.id === 'p-add') {
       var ids = $$('#modal-root [data-pick]:not(:disabled):checked').map(function (c) { return c.getAttribute('data-pick'); });
-      closeModal(); ids.forEach(function (i2) { addFile(defById(i2)); }); return;
+      closeModal(); ids.forEach(function (i2) { addFile(defById(i2), 'upload'); }); return;
     }
     if ((o = t.closest('[data-pc]'))) {
       var nm = o.getAttribute('data-pc'), cs = S.profile.courses, ix = cs.indexOf(nm);
@@ -640,7 +714,11 @@
     if (t.id === 'pc-new' && e.key === 'Enter') { e.preventDefault(); addPc(); return; }
     if (t.id === 'ctx-name' && e.key === 'Enter') { e.preventDefault(); doAddCtx(); return; }
     if (t.id === 'taginp' && e.key === 'Enter') { e.preventDefault(); var v = t.value.trim(); if (v) { C.tags.push(v); renderTags(); $('#taginp').focus(); } return; }
-    if (t.id === 'manual' && e.key === 'Enter') { e.preventDefault(); var n = t.value.trim(); if (n) { C.topics.push({ id: 'u' + (C.topics.length + 1), name: n, slide: null }); renderLeft(); var mi = $('#manual'); if (mi) mi.focus(); } return; }
+    if (t.id === 'file-rename' && e.key === 'Enter') { e.preventDefault(); saveFileName(); return; }
+    if (t.id === 'file-rename' && e.key === 'Escape') { e.preventDefault(); S.renameFile = null; renderLeft(); return; }
+    if (t.id === 'chat-rename' && e.key === 'Enter') { e.preventDefault(); saveChatName(); return; }
+    if (t.id === 'chat-rename' && e.key === 'Escape') { e.preventDefault(); S.renameChat = null; renderLeft(); return; }
+    if (t.id === 'manual' && e.key === 'Enter') { e.preventDefault(); var n = t.value.trim(); if (n) { var uid = 'u' + (C.topics.length + 1); C.topics.push({ id: uid, name: n, slide: null }); if (S.test) { C.ratings[uid] = 0; C.start[uid] = 0; } renderLeft(); var mi = $('#manual'); if (mi) mi.focus(); } return; }
   });
   /* hover or focus on a sentence shows its passage in the slides */
   var hovT = null;

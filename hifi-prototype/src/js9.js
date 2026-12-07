@@ -4,10 +4,14 @@
      Topic links are fixed: Chain rule and Tangent lines build on Basic derivative rules, Optimization builds on Tangent lines.
      An uploaded PDF the prototype does not know is a node with no links. The graph replaces the document column only. */
   var TOPIC_LINKS = [['chain', 'basic'], ['tangent', 'basic'], ['optim', 'tangent']];
+  function openPick() { return S.ex && S.ex.way === 'open' && S.ex.phase === 'run' ? S.ex : null; }
+  function topicAllowed(id) { var s = openPick(); return !s || !!s.topics[id]; }
+  function srcAllowed(e) { var s = openPick(); return !s || !s.source || s.source === 'both' || e.src === s.source; }
   function graphModel() {
-    var files = C.files.filter(function (f) { return f.status === 'added'; });
+    var files = C.files.filter(function (f) { return f.status === 'added' && (!openPick() || (f.topics || []).some(topicAllowed)); });
+    var topics = C.topics.filter(function (t) { return topicAllowed(t.id); });
     var nodes = files.map(function (f) { return { id: 'file:' + f.id, kind: 'file', name: f.name, fid: f.id }; })
-      .concat(C.topics.map(function (t) { return { id: 'topic:' + t.id, kind: 'topic', name: t.name, tid: t.id }; }));
+      .concat(topics.map(function (t) { return { id: 'topic:' + t.id, kind: 'topic', name: t.name, tid: t.id }; }));
     var ids = {}; nodes.forEach(function (n) { ids[n.id] = n; });
     var edges = [];
     files.forEach(function (f) { (f.topics || []).forEach(function (tid) { if (ids['topic:' + tid]) edges.push(['file:' + f.id, 'topic:' + tid]); }); });
@@ -19,22 +23,26 @@
     if (!S || !S.gNode) return null;
     var n = graphModel().byId[S.gNode];
     if (!n || n.kind !== 'topic') return null;
-    if (!EXB.some(function (e) { return e.topic === n.tid; })) return null;
+    if (!topicAllowed(n.tid) || !EXB.some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
     return n;
   }
+  function graphInsideExercise() { return !!(S.exOn && S.ex && S.ex.view === 'graph'); }
+  function graphRefresh() { if (graphInsideExercise()) exRender(); else renderViewer(); }
   function graphSelect(id) {
     S.gqBubble = null;
     S.gNode = id;
-    if (STUDY !== 'free' && !graphQuestionNode()) { S.gqOn = false; S.gqBubble = null; }
-    renderViewer();
+    if (!graphInsideExercise() && STUDY !== 'free' && !graphQuestionNode()) { S.gqOn = false; S.gqBubble = null; }
+    if (graphInsideExercise()) S.gqOn = true;
+    graphRefresh();
   }
   function graphHead() {
     var topic = graphQuestionNode();
     var on = !!S.gqOn && !!topic;
     var qbtn = STUDY === 'free' ? '' : '<button type="button" class="btn small' + (on ? ' on' : '') + '" data-graph="questions" aria-pressed="' + (on ? 'true' : 'false') + '"' + (topic ? '' : ' disabled title="Select a topic first"') + '>Graph question</button>';
-    return '<div class="vhead"><div class="tabs"><div class="tab on"><span class="tabb">Graph</span></div></div><div class="vtools">' +
+    var clock = openPick() ? '<span class="soft small" id="exclock">' + exClockText() + '</span>' : '';
+    return '<div class="vhead ghead"><div class="gtitle">Graph</div>' + clock + '<div class="vtools">' +
       qbtn +
-      '<button type="button" class="btn small" data-graph="close">Close graph</button></div></div>';
+      '<button type="button" class="btn small" data-graph="close">Close</button></div></div>';
   }
   /* A study link opens one module and leaves the other one out. */
   function openStudyModule() {
@@ -79,7 +87,7 @@
     var n = chainDoneCount(b);
     var rows = b.ids.map(function (qid, i) {
       var e = xById(qid);
-      if (!e) return '';
+      if (!e || !srcAllowed(e)) return '';
       var state = i < n ? 'done' : i === n ? 'next' : 'locked';
       var btn = state === 'locked'
         ? '<button type="button" class="btn small" disabled>Locked</button>'
@@ -90,7 +98,7 @@
   }
   /* Questions of one topic, easiest first. Chain rule uses the bubbles above instead. */
   function graphQuestionList(tid) {
-    var list = EXB.filter(function (e) { return e.topic === tid; }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    var list = EXB.filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
     if (!list.length) return '<p class="gcap">No questions for this topic yet.</p>';
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
@@ -98,17 +106,18 @@
       return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (was ? ' · done' : '') + '</span><button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button></div>';
     }).join('') + '</div>';
   }
-  function graphHtml() {
-    var head = graphHead();
-    if (!C.files.some(function (f) { return f.status === 'added'; })) return head + '<div class="empty-v"><div>Add course material to see how the topics connect.</div></div>';
+  function graphInner() {
+    var sessionTopics = openPick() && C.topics.some(function (t) { return topicAllowed(t.id); });
+    if (!C.files.some(function (f) { return f.status === 'added'; }) && !sessionTopics) return '<div class="empty-v"><div>Add course material to see how the topics connect.</div></div>';
     var g = graphModel(), sel = S.gNode, hot = {};
     if (sel) { hot[sel] = 1; g.edges.forEach(function (e) { if (e[0] === sel) hot[e[1]] = 1; if (e[1] === sel) hot[e[0]] = 1; }); }
     var lines = g.edges.map(function (e) { var a = g.byId[e[0]], b = g.byId[e[1]], h = sel && (e[0] === sel || e[1] === sel); return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" class="gline' + (h ? ' hot' : '') + '"/>'; }).join('');
     var circles = g.nodes.map(function (n) {
       var lit = !sel || hot[n.id], label = n.kind === 'file' ? (n.name.length > 26 ? n.name.slice(0, 24) + '…' : n.name) : n.name;
-      return '<g class="ghit' + (lit ? '' : ' dim') + (n.id === sel ? ' sel' : '') + '" tabindex="0" role="button" data-gnode="' + esc(n.id) + '" aria-label="' + esc(n.name) + (n.kind === 'file' ? ', file' : ', topic') + '"><circle class="gnode ' + n.kind + '" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.kind === 'file' ? 18 : 14) + '"/><text class="glab" x="' + n.x + '" y="' + (n.y + 34) + '" text-anchor="middle">' + esc(label) + '</text></g>';
+      return '<g class="ghit' + (lit ? '' : ' dim') + (n.id === sel ? ' sel' : '') + '" role="button" data-gnode="' + esc(n.id) + '" aria-label="' + esc(n.name) + (n.kind === 'file' ? ', file' : ', topic') + '"><circle class="gnode ' + n.kind + '" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.kind === 'file' ? 18 : 14) + '"/><text class="glab" x="' + n.x + '" y="' + (n.y + 34) + '" text-anchor="middle">' + esc(label) + '</text></g>';
     }).join('');
-    var sn = sel ? g.byId[sel] : null, cap = S.gqOn ? 'Graph question is on. Click a topic, then pick any question of that type.' : 'Click a node to see what it connects to.';
+    var sn = sel ? g.byId[sel] : null, session = openPick(), cap = S.gqOn ? 'Click a topic, then pick any exercise.' : 'Click a node to see what it connects to.';
+    if (session && (session.sec || 0) + (session.t0 ? (Date.now() - session.t0) / 1000 : 0) >= session.time * 60) cap = 'Time is up. ' + cap;
     var list = '';
     if (sn) {
       var r = sn.tid ? C.ratings[sn.tid] : null;
@@ -119,11 +128,19 @@
         list = bub ? chainBubbleList(bub.id) : chainBubblesHtml();
       } else if (S.gqOn && sn.kind === 'topic') { cap += ' · pick any question'; list = graphQuestionList(sn.tid); }
     }
-    return head + '<div class="gwrap' + (list ? ' asking' : '') + '"><svg class="gsvg" viewBox="0 0 560 560" role="img" aria-label="' + (S.gqOn ? 'Graph of files and topics, question choice on' : 'Graph of files and topics') + '">' + lines + circles + '</svg><div class="gkey"><span><i class="gdot gdf"></i>File</span><span><i class="gdot gdt"></i>Topic</span></div><p class="gcap" role="status">' + cap + '</p>' + list + '</div>';
+    var svg = '<svg class="gsvg" viewBox="0 0 560 560" role="img" aria-label="' + (S.gqOn ? 'Graph of files and topics, question choice on' : 'Graph of files and topics') + '">' + lines + circles + '</svg>';
+    var key = '<div class="gkey"><span><i class="gdot gdf"></i>File</span><span><i class="gdot gdt"></i>Topic</span></div>';
+    if (graphInsideExercise()) {
+      var side = list || '<p class="gcap">Select a topic on the graph. Its questions show here.</p>';
+      return '<div class="gwrap split"><div class="gmain">' + svg + key + '</div><aside class="gside" aria-label="Questions"><p class="gcap" role="status">' + cap + '</p>' + side + '</aside></div>';
+    }
+    return '<div class="gwrap' + (list ? ' asking' : '') + '">' + svg + key + '<p class="gcap" role="status">' + cap + '</p>' + list + '</div>';
   }
+  function graphHtml() { return graphHead() + graphInner(); }
   function graphToggle(on) {
     if (STUDY === 'optimized') return;
     S.gOn = on === undefined ? !S.gOn : !!on; S.gNode = null;
+    if (!S.gOn && openPick()) exTimerPause();
     if (STUDY === 'free') S.gqOn = true;
     var b = $('#b-graph'); if (b) { b.setAttribute('aria-pressed', !!S.gOn); b.classList.toggle('on', !!S.gOn); }
     if (S.gOn && S.exOn) exExit();
@@ -137,9 +154,9 @@
       var a = o.getAttribute('data-graph');
       if (a === 'close') graphToggle(false);
       else if (a === 'open') { var fid = o.getAttribute('data-fid'); graphToggle(false); openFile(fid); }
-      else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; renderViewer(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
-      else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); renderViewer(); }
-      else if (a === 'bubbles') { S.gqBubble = null; renderViewer(); }
+      else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; graphRefresh(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
+      else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); graphRefresh(); }
+      else if (a === 'bubbles') { S.gqBubble = null; graphRefresh(); }
       else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (chainAskAllowed(qid)) exStartFree(qid); }
     }
   });
