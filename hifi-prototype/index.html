@@ -487,6 +487,7 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 #login { position: fixed; inset: 0; background: var(--white, #fff); z-index: 40; display: flex; align-items: center; justify-content: center; animation: fade .3s ease; overflow-y: auto; }
 #login[hidden] { display: none; }
 #login .ibox { width: min(460px, 90vw); }
+#test-who { margin-right: 4px; white-space: nowrap; }
 #login .ititle { font-size: 34px; font-weight: 600; margin-bottom: 8px; text-align: center; }
 #login .isub { color: var(--soft); margin: 0 0 24px; font-size: 15px; text-align: center; }
 #login .flab { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: block; }
@@ -505,10 +506,17 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 
 #b-practice.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .exview { position: absolute; inset: 0; z-index: 21; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; animation: rise .25s var(--ease); }
+.exways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(720px, 100%); align-self: center; }
+.exway { display: grid; gap: 8px; text-align: left; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font: inherit; color: var(--ink); }
+.exway b { font-size: 20px; }
+.exway span { font-size: 15px; line-height: 1.45; color: var(--soft); }
+.exway:hover { border-color: var(--ink); }
+.exway:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 800px) { .exways { grid-template-columns: 1fr; } }
 .exview[hidden] { display: none; }
-.exh { display: flex; align-items: center; gap: 10px; padding: 16px 22px 12px; border-bottom: 1px solid var(--line2); }
+.exh { display: flex; align-items: center; gap: 10px; padding: 16px 22px 12px 48px; border-bottom: 1px solid var(--line2); }
 .exh h2 { margin: 0; font-size: 20px; font-weight: 600; outline: 0; }
-.exh p { margin: 2px 0 0; }
+.exh p { margin: 2px 0 0; font-size: 14px; }
 .exbody { flex: 1; min-height: 0; overflow-y: auto; padding: 22px; display: flex; gap: 22px; align-items: flex-start; justify-content: center; }
 .excard { flex: 1 1 560px; max-width: 700px; border: 1px solid var(--line2); border-radius: 12px; padding: 22px 24px; background: #fff; }
 .excard.narrow { max-width: 520px; flex: 0 1 520px; }
@@ -559,27 +567,55 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 @media (prefers-reduced-motion: reduce) { .exview, #login, .explan { animation: none; } .exbudget i, .rtog .trk::after { transition: none; } }
 
 /* ---- single sidebar ---- */
-#left .sbs { border-bottom: 1px solid var(--line2); padding: 6px 0 12px; }
+#left .p-pad { overflow: hidden; }
+#left .sbs { border-bottom: 1px solid var(--line2); padding: 2px 0 6px; }
 #left .sbs:last-child { border-bottom: 0; }
-#left .sbh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
-#left .sbt { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 6px 4px 0; cursor: pointer; font: inherit; color: var(--ink); border-radius: 6px; }
+#left .sbh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 2px; }
+#left .sbt { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 8px 8px 8px 0; cursor: pointer; font: inherit; color: var(--ink); border-radius: 6px; }
 #left .sbt:hover { color: #000; }
-#left .sbt .h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--soft); }
+#left .sbt .h { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--soft); }
+#left .btn.small.icon { width: 40px; height: 40px; }
+#left .btn.small.icon svg { width: 18px; height: 18px; }
+#left .chatrowwrap { position: relative; display: flex; align-items: center; margin-bottom: 2px; }
+#left .chatrowwrap .chatrow { flex: 1; min-width: 0; margin-bottom: 0; padding: 10px 8px 10px 12px; }
+#left .chatrow .ct { font-size: 15px; }
+#left .filerow { position: relative; display: flex; align-items: center; margin-bottom: 4px; }
+#left .filerow .file { flex: 1; min-width: 0; margin-bottom: 0; padding: 8px 8px 8px 12px; }
+#left .file .nm { font-size: 15px; }
+#left .file .st { font-size: 13px; }
+#left .filemore { flex: none; width: 36px; height: 36px; border: 0; background: none; color: var(--soft); border-radius: 8px; cursor: pointer; font-size: 20px; line-height: 1; }
+#left .filemore:hover, #left .filemore.on { background: var(--fill); color: var(--ink); }
+#left .filemenu { position: absolute; right: 4px; top: calc(100% - 2px); z-index: 6; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 24, 32, .12); display: grid; min-width: 148px; padding: 4px; }
+#left .filemenu button { text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 7px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+#left .filemenu button:hover { background: var(--fill); }
+#left .filerename { height: 36px; width: 100%; }
+.vhead.ghead { align-items: center; min-height: 52px; padding: 0 8px 0 16px; }
+.vhead.ghead .gtitle { flex: 1; font-size: 16px; font-weight: 600; }
 #left .chv { display: inline-grid; place-items: center; width: 14px; color: var(--faint); transition: transform .15s; }
 #left .chv.shut { transform: rotate(-90deg); }
-#left .sbempty { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 10px; background: var(--fill); font-size: 13px; color: var(--soft); margin-bottom: 10px; }
+#left .sbempty { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 10px; background: var(--fill); font-size: 14px; color: var(--soft); margin-bottom: 10px; }
 #left .sbempty strong { color: var(--ink); }
 #left .sbempty .btn { justify-self: start; }
-#left .sbsample { margin-top: 8px; font-size: 12px; }
-#left .topic .tmain { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 8px 8px 6px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--ink); }
-#left .topic .t1 { font-size: 13px; }
-#left .topic .t2 { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+#left .sbsample { margin-top: 8px; font-size: 14px; }
+#left .topic .tmain { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 8px 10px 6px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--ink); }
+#left .topic .t1 { font-size: 15px; }
+#left .topic .t2 { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
 #left .topic .t2 .bar { flex: 1; }
-#left .topic .val { min-width: 54px; text-align: right; font-size: 12px; color: var(--soft); }
+#left .topic .val { min-width: 54px; text-align: right; font-size: 14px; color: var(--soft); }
 
 /* ---- graph ---- */
+.exbody.road:has(.exgraph) { overflow: hidden; align-items: stretch; min-height: 0; padding: 12px 16px 16px; }
+.exgraph { width: 100%; height: 100%; min-height: 0; display: flex; }
+.exgraph .gwrap.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 18px; width: 100%; height: 100%; overflow: hidden; padding: 0; }
+.exgraph .gmain { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.exgraph .gmain .gsvg { flex: 1; width: 100%; max-height: none; min-height: 0; }
+.exgraph .gside { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-left: 1px solid var(--line2); padding-left: 16px; }
+.exgraph .gside .gcap { text-align: left; justify-content: flex-start; min-height: 0; margin-bottom: 8px; }
+.exgraph .gside .gqlist, .exgraph .gside .gqbubbles { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
+@media (max-width: 800px) { .exgraph .gwrap.split { grid-template-columns: 1fr; } .exgraph .gside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line2); padding-top: 12px; } }
 .gwrap { padding: 12px 18px 18px; display: grid; gap: 10px; overflow-y: auto; }
-.gsvg { width: 100%; max-height: 62vh; }
+.gsvg, .gsvg:focus, .gsvg:focus-visible, .ghit, .ghit:focus, .ghit:focus-visible { outline: none; }
+.gsvg { width: 100%; max-height: 62vh; overflow: hidden; }
 .gline { stroke: var(--line); stroke-width: 1.5; }
 .gline.hot { stroke: var(--ink); stroke-width: 2.4; }
 .gnode { stroke: #fff; stroke-width: 2; }
@@ -588,12 +624,14 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 .ghit { cursor: pointer; transition: opacity .15s; }
 .ghit.dim { opacity: .25; }
 .ghit.sel .gnode { stroke: var(--amber-line); stroke-width: 4; }
-.ghit:focus-visible { outline: 0; }
-.ghit:focus-visible .gnode { stroke: var(--blue-line); stroke-width: 5; }
 .glab { font-size: 12px; fill: var(--ink); pointer-events: none; }
 .gkey { display: flex; gap: 16px; font-size: 12px; color: var(--soft); justify-content: center; }
 .gkey span { display: inline-flex; align-items: center; gap: 6px; }
 .gkey .gdot { width: 12px; height: 12px; min-width: 12px; flex: none; border-radius: 50%; display: inline-block; }
+.exgraph .gmain { justify-content: center; }
+.exgraph .gmain .gsvg { flex: 0 1 auto; width: min(100%, 640px); height: auto; max-height: 58%; }
+.exgraph .gkey { font-size: 18px; gap: 36px; margin-top: 18px; color: var(--ink); }
+.exgraph .gkey .gdot { width: 22px; height: 22px; min-width: 22px; }
 .gkey .gdf { background: var(--ink); } .gkey .gdt { background: var(--blue); }
 .gcap { margin: 0; text-align: center; font-size: 14px; min-height: 30px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .vtools .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -620,12 +658,27 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 .ws { padding-left: 24px; }
 #left .sbtop { display: flex; align-items: center; margin: 0 0 2px; }
 #left .sbtog { border-color: transparent; background: none; color: var(--soft); }
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; z-index: 30; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 6px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; pointer-events: none; }
+#left .sbtop [data-tip]:hover::after, #left .sbtop [data-tip]:focus-visible::after { top: 50%; left: calc(100% + 8px); transform: translateY(-50%); }
 #left .sbtog:hover { background: var(--sel); color: var(--ink); border-color: transparent; box-shadow: none; }
 #b-side { color: var(--soft); }
 
 /* ---- exercise mode: neutral, one accent ---- */
 .editor { position: relative; }
-.excard.setup { padding: 26px 28px; display: grid; gap: 4px; }
+.exbody.setup { align-items: stretch; padding: 20px 24px; }
+.excard.setup { flex: 1 1 auto; max-width: none; width: 100%; border-radius: 8px; padding: 28px 36px 32px; }
+.excard.setup .exbig { margin-bottom: 22px; }
+.exsetupgrid { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(380px, 1.15fr); gap: 36px 64px; align-items: start; }
+.exsetupcol { display: grid; align-content: start; gap: 4px; }
+.excard.setup .exsec { margin-bottom: 22px; }
+.excard.setup .exhelp { margin: 12px 0 0; }
+.excard.setup .exrelink { margin: 14px 0 0; }
+.excard.setup .exrate { margin: 16px 0 0; }
+.excard.setup .expills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.excard.setup .expill { width: 100%; justify-content: space-between; height: 44px; border-radius: 10px; }
+.excard.setup .exbigbtn { margin-top: 6px; justify-self: start; width: auto; }
+@media (max-width: 800px) { .exsetupgrid, .excard.setup .expills { grid-template-columns: 1fr; } }
 .excard.center { text-align: center; }
 .exbig { margin: 0 0 14px; font-size: 22px; font-weight: 600; }
 .exlab { display: block; margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
@@ -838,7 +891,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
 </style>
 
 <div id="login" hidden>
-  <div class="ibox">
+  <div class="ibox" id="login-box">
     <div class="ititle">Sign in</div>
     <p class="isub">Enter your email to open your saved workspace. There is no password. A new email starts with a short profile.</p>
     <label class="flab" for="login-email">Email</label>
@@ -846,6 +899,20 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     <p class="exwarn" id="login-note" role="alert" style="margin:8px 0 0"></p>
     <div class="row" style="gap:10px;margin-top:20px"><button class="btn dark" id="login-go" style="height:42px;padding:0 28px;font-size:15px">Continue</button><button class="btn" id="login-demo" style="height:42px">Open the demo workspace</button></div>
     <p class="fine" style="margin-top:14px">Your work is saved in this browser only.</p>
+  </div>
+  <div class="ibox" id="test-box" hidden>
+    <div class="ititle">Application mode</div>
+    <p class="isub">Enter the participant’s email. A matching email opens their saved session. A new email starts with every knowledge level at 0.</p>
+    <p class="exwarn" id="test-saved" role="status" hidden></p>
+    <label class="flab" for="test-email">Email</label>
+    <input class="inp" id="test-email" type="email" autocomplete="username" maxlength="80" placeholder="participant@example.com" style="height:42px;width:100%">
+    <label class="flab" for="test-course" style="margin-top:14px">Course</label>
+    <input class="inp" id="test-course" type="text" maxlength="80" placeholder="e.g. Calculus I" style="height:42px;width:100%">
+    <label class="flab" for="test-years" style="margin-top:14px">Years of calculus knowledge</label>
+    <input class="inp" id="test-years" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0" style="height:42px;width:100%">
+    <p class="exwarn" id="test-note" role="alert" style="margin:8px 0 0"></p>
+    <div class="row" style="gap:10px;margin-top:20px"><button class="btn dark" id="test-go" style="height:42px;padding:0 28px;font-size:15px">Start</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="test-back" style="height:42px">Back</button></div>
   </div>
 </div>
 
@@ -875,7 +942,10 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     <select class="sel" id="ctx" aria-label="Course"></select>
     <button class="btn small icon" id="b-addctx" aria-label="Add context" title="Add context"></button>
     <span class="spacer"></span>
-    <button class="btn icon" id="b-slides" data-vtoggle="1" aria-pressed="true" aria-label="Slides"></button>
+    <span class="soft small" id="test-who" hidden></span>
+    <button class="btn small" id="b-export" hidden>Export activity</button>
+    <button class="btn" id="b-appmode" hidden>Application mode</button>
+    <button class="btn icon" id="b-slides" data-vtoggle="1" data-tip="Collapse slides" aria-pressed="true" aria-label="Collapse slides" title="Collapse slides"></button>
     <button class="btn" id="b-graph" aria-pressed="false">Graph</button>
     <button class="btn dark" id="b-practice">Exercise mode</button>
     <button class="btn icon" id="b-profile" aria-label="Profile" title="Profile"></button>
@@ -888,7 +958,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
         <div class="chead">
           <span class="h" id="ctitle">Chat</span>
           <span class="spacer"></span>
-          <label class="rtog" title="Off: scripted answers. On: a terminal reply agent answers general questions from your notes."><input type="checkbox" id="real-toggle" role="switch" aria-checked="false"><span class="trk"></span><span class="rl">Real replies</span></label>
+          <label class="rtog" title="Off: scripted answers. On: a local agent answers general questions from your notes."><input type="checkbox" id="real-toggle" role="switch" aria-checked="false"><span class="trk"></span><span class="rl">local agent replies</span></label>
           <button class="btn small" id="b-exit" hidden title="Back to the full workspace">Exit</button>
         </div>
         <div class="msgs" id="msgs"></div>
@@ -904,7 +974,6 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       <section class="panel" id="viewer" aria-label="Slides"></section>
     </div>
   </main>
-  <div class="foot">Prototype · scripted answers</div>
   </div>
 </div>
 
@@ -1178,6 +1247,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   /* ---------------- left panel ---------------- */
   var UI = {
     plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    newchat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.5V7.8A2.8 2.8 0 0 1 7.8 5h8.4A2.8 2.8 0 0 1 19 7.8v5.4A2.8 2.8 0 0 1 16.2 16H9z"/><path d="M9 16.2 5.2 19.5V16"/><path d="M12 8.5v4M10 10.5h4"/></svg>',
     user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>',
     slides: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>',
     hide: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1211,7 +1281,13 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function filesHtml() {
     var h = C.files.map(function (f) {
       var st = f.extracting ? 'Reading…' : f.status === 'added' ? '' : f.status === 'uploading' ? f.pct + '%' : 'Problem';
-      var row = '<button type="button" class="file' + (C.active === f.id ? ' on' : '') + '" data-open="' + f.id + '"><span class="ico"></span><span class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</span><span class="st">' + st + '</span></button>';
+      if (S.renameFile === f.id) return '<div class="filerow"><input class="inp filerename" id="file-rename" data-rename-id="' + f.id + '" value="' + esc(f.name) + '" aria-label="File name" maxlength="120"></div>';
+      var menu = '';
+      if (f.status === 'added') {
+        menu = '<button type="button" class="filemore' + (S.fileMenu === f.id ? ' on' : '') + '" data-filemore="' + f.id + '" aria-label="Rename or remove ' + esc(f.name) + '" title="Rename or remove" aria-haspopup="menu" aria-expanded="' + (S.fileMenu === f.id) + '">⋯</button>' +
+          (S.fileMenu === f.id ? '<div class="filemenu" role="menu"><button type="button" role="menuitem" data-filerename="' + f.id + '">Rename</button><button type="button" role="menuitem" data-fileremove="' + f.id + '">Remove</button></div>' : '');
+      }
+      var row = '<div class="filerow"><button type="button" class="file' + (C.active === f.id ? ' on' : '') + '" data-open="' + f.id + '"><span class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</span><span class="st">' + st + '</span></button>' + menu + '</div>';
       if (f.status === 'uploading') row += '<div class="bar" style="margin:-2px 10px 8px"><i style="width:' + f.pct + '%"></i></div>';
       if (f.status === 'problem') row += '<div class="small soft" style="margin:-2px 10px 8px">' + esc(f.note) + ' <button class="link" data-retry="' + f.id + '">Try again</button></div>';
       return row;
@@ -1234,8 +1310,13 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
   function chatsHtml() {
     return C.chats.map(function (c, i) {
+      if (S.renameChat === i) return '<div class="chatrowwrap"><input class="inp filerename" id="chat-rename" value="' + esc(c.title) + '" aria-label="Chat name" maxlength="80"></div>';
       var sub = c.mode && c.mode.solved ? (c.last || 'Solved') : c.mode ? 'In progress' : (c.msgs.length > 1 ? 'Conversation' : 'New');
-      return '<button type="button" class="chatrow' + (i === C.chat ? ' on' : '') + '" data-chat="' + i + '"' + (i === C.chat ? ' aria-current="true"' : '') + '><span class="ct">' + esc(c.title) + '</span><span class="cs">' + esc(sub) + '</span></button>';
+      var open = String(S.chatMenu) === String(i);
+      return '<div class="chatrowwrap"><button type="button" class="chatrow' + (i === C.chat ? ' on' : '') + '" data-chat="' + i + '"' + (i === C.chat ? ' aria-current="true"' : '') + '><span class="ct">' + esc(c.title) + '</span><span class="cs">' + esc(sub) + '</span></button>' +
+        '<button type="button" class="filemore' + (open ? ' on' : '') + '" data-chatmore="' + i + '" aria-label="Rename or remove ' + esc(c.title) + '" title="Rename or remove" aria-haspopup="menu" aria-expanded="' + open + '">⋯</button>' +
+        (open ? '<div class="filemenu" role="menu"><button type="button" role="menuitem" data-chatrename="' + i + '">Rename</button><button type="button" role="menuitem" data-chatremove="' + i + '">Remove</button></div>' : '') +
+        '</div>';
     }).join('');
   }
   function sbSection(key, title, action, body) {
@@ -1245,9 +1326,8 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function materialHtml() {
     var added = C.files.some(function (f) { return f.status === 'added'; }), defs = defsFor(S.ctx), more = defs.some(function (d) { return !C.files.some(function (f) { return f.defId === d.id; }); });
     var h = filesHtml();
-    if (!C.files.length) h += '<div class="sbempty"><strong>Start here</strong><span>Add a PDF of your slides. The topics, the graph and Exercise mode build on it.</span><span class="row" style="gap:6px;flex-wrap:wrap"><button class="btn dark small" data-addfiles="1">Choose PDF files</button>' + (more ? '<button class="btn small" data-act="samples">Use sample lectures</button>' : '') + '</span></div>';
-    if (C.files.length) h += DROP_HTML;
-    if (more) h += '<button class="link sbsample" type="button" data-act="samples">' + (added ? 'Add more sample lectures' : 'Or add sample lectures') + '</button>';
+    if (!C.files.length) h += '<div class="sbempty"><strong>Start here</strong><span>Add a PDF of your slides. The topics, the graph and Exercise mode build on it.</span>' + (more ? '<button class="btn small" data-act="samples">Use sample lectures</button>' : '') + '</div>';
+    if (more && C.files.length) h += '<button class="link sbsample" type="button" data-act="samples">' + (added ? 'Add more sample lectures' : 'Or add sample lectures') + '</button>';
     return h;
   }
   function renderLeft() {
@@ -1255,14 +1335,56 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var ws = $('#app'); if (ws) ws.classList.toggle('sb-off', !S.side);
     var pad0 = $('#left .p-pad'), scroll = pad0 ? pad0.scrollTop : 0, h = '';
     if (S.side) {
-      h = '<div class="p-pad"><div class="sbtop"><button type="button" class="btn icon sbtog" data-side="all" aria-label="Hide sidebar" title="Hide sidebar (Ctrl or Cmd + B)">' + ICONS.side + '</button></div>' +
-        sbSection('chats', 'Chats', '<button class="btn small icon" data-newchat="1" title="New chat" aria-label="New chat">' + UI.plus + '</button>', chatsHtml()) +
-        sbSection('material', 'Material', '', materialHtml()) +
-        sbSection('assess', 'Self-assessment', C.topics.length ? '<button class="btn small icon" data-act="assess" title="Rate my knowledge" aria-label="Rate my knowledge">' + UI.sliders + '</button>' : '', topicsHtml()) + '</div>';
+      h = '<div class="p-pad"><div class="sbtop"><button type="button" class="btn icon sbtog" data-side="all" data-tip="Collapse side bar" aria-label="Collapse side bar" title="Collapse side bar (Ctrl or Cmd + B)">' + ICONS.side + '</button></div>' +
+        sbSection('chats', 'Chats', '<button class="btn small icon" data-newchat="1" title="New chat" aria-label="New chat">' + UI.newchat + '</button>', chatsHtml()) +
+        sbSection('material', 'Material', '<button class="btn small icon" data-addfiles="1" title="Add files" aria-label="Add files">' + UI.plus + '</button>', materialHtml()) +
+        sbSection('assess', 'Skills', C.topics.length ? '<button class="btn small icon" data-act="assess" title="Rate my knowledge" aria-label="Rate my knowledge">' + UI.sliders + '</button>' : '', topicsHtml()) + '</div>';
     }
     $('#left').innerHTML = h;
     var pad = $('#left .p-pad'); if (pad) pad.scrollTop = scroll;
+    var ri = $('#file-rename') || $('#chat-rename'); if (ri) { ri.focus(); ri.select(); }
+    var menu = document.querySelector('#left .filemenu'), more = menu && menu.parentNode.querySelector('.filemore');
+    if (menu && more) {
+      var r = more.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+      var top = r.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+      var left = Math.max(8, r.right - w);
+      menu.style.position = 'fixed'; menu.style.zIndex = '30'; menu.style.top = top + 'px'; menu.style.left = left + 'px'; menu.style.right = 'auto';
+    }
     animateBars(); renderTop();
+  }
+  function saveFileName() {
+    var inp = $('#file-rename'); if (!inp || !S.renameFile) return;
+    var f = fileById(S.renameFile), name = inp.value.trim();
+    S.renameFile = null;
+    if (f && name) { f.name = name; f.short = shortName(name); }
+    renderLeft(); renderViewer();
+  }
+  function saveChatName() {
+    var inp = $('#chat-rename'); if (!inp || S.renameChat == null) return;
+    var i = S.renameChat, name = inp.value.trim();
+    S.renameChat = null;
+    if (C.chats[i] && name) C.chats[i].title = name;
+    renderLeft();
+  }
+  function removeChat(i) {
+    i = +i;
+    S.chatMenu = null;
+    if (C.chats.length < 2) { renderLeft(); toast('Keep at least one chat.'); return; }
+    var cc = C, prev = C.chats.slice(), prevChat = C.chat, title = C.chats[i] ? C.chats[i].title : 'Chat';
+    C.chats.splice(i, 1);
+    if (C.chat === i) C.chat = Math.max(0, i - 1);
+    else if (C.chat > i) C.chat--;
+    renderLeft(); renderMsgs();
+    toast(title + ' removed.', function () { cc.chats = prev; cc.chat = prevChat; if (cc === C) { renderLeft(); renderMsgs(); } });
+  }
+  function removeFile(id) {
+    var f = fileById(id), cc = C, files = C.files.slice(), tabs = C.tabs.slice(), active = C.active;
+    C.files = C.files.filter(function (x) { return x.id !== id; });
+    C.tabs = C.tabs.filter(function (x) { return x !== id; });
+    if (C.active === id) C.active = C.tabs[C.tabs.length - 1] || null;
+    S.fileMenu = null;
+    renderLeft(); renderViewer();
+    toast((f ? f.name : 'File') + ' removed.', function () { cc.files = files; cc.tabs = tabs; cc.active = active; if (cc === C) { renderLeft(); renderViewer(); } });
   }
 
   /* ---------------- viewer ---------------- */
@@ -1434,7 +1556,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     Q.push({ ch: ch, m: m }); renderMsgs(); pump();
   }
   function flush() { while (Q.length) { var it = Q.shift(); deliver(it.ch, it.m); } qbusy = false; renderMsgs(); }
-  function userSay(t, attempt) { chat().msgs.push({ r: 'user', text: t, attempt: !!attempt }); }
+  function userSay(t, attempt) { chat().msgs.push({ r: 'user', text: t, attempt: !!attempt }); if (!attempt) testLog('chat', { question: t }); }
 
   /* ---------------- practice ---------------- */
   function startProblem(pid) {
@@ -1442,6 +1564,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var p = PROBLEMS[pid], ch = chat(), rating = C.ratings[p.topic], cl = policyCell(rating, p.difficulty);
     ch.mode = { pid: pid, topic: p.topic, level: 0, used: [], fails: 0, solved: false, ok4: false, sawSol: false, check: !!p.check, cell: cl, band: bandOf(rating), heat: [], helps: [], fb: null, input: '', result: null, confirm4: false };
     if (ch.topics.indexOf(p.topic) < 0) ch.topics.push(p.topic);
+    testLog('exercise', { id: pid, topic: p.topic, question: p.text, action: 'opened', where: 'chat' });
     if (/^(Getting started|New chat)$/.test(ch.title)) ch.title = p.name + (p.check ? ' check' : '');
     var intro;
     if (p.check) intro = 'This is a short check with no hints. If you solve it, this topic gets a mark for solved on your own. Write your answer below.';
@@ -1462,6 +1585,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     }
     m.confirm4 = false; m.level = Math.max(m.level, lv); C.stats.level = Math.max(C.stats.level, lv);
     if (m.used.indexOf(lv) < 0) m.used.push(lv);
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: lv === 1 ? 'hint' : lv === 2 ? 'concept' : lv === 3 ? 'example' : 'solution', where: 'chat' });
     if (lv === 4) m.sawSol = true;
     var h = p.hints[lv - 1], nx = nextLevelOf(m), acts = null;
     if (lv === 4) acts = [{ label: 'Try it myself again', act: 'retry', dark: true }, { label: 'Try another problem', act: 'practice', arg: p.next }];
@@ -1482,6 +1606,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var nv = Math.max(0, Math.min(10, base + d));
     if (C.start[m.topic] == null) C.start[m.topic] = base;
     C.ratings[m.topic] = nv; C.last[m.topic] = nv - base; C.pulse[m.topic] = true;
+    if (nv !== base) testLog('score', { topic: m.topic, from: base, to: nv, via: 'practice' });
     if (m.check) C.own[m.topic] = true;
     if (!m.check) C.streak = m.used.length ? 0 : C.streak + 1;
     C.log.push({ pid: m.pid, topic: m.topic, hints: m.used.length, sawSol: m.sawSol, check: !!m.check });
@@ -1489,6 +1614,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
   function solve(m, p) {
     m.solved = true; C.stats.solved++;
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: 'finished', result: m.check ? 'check' : m.sawSol ? 'solution' : m.used.length ? 'hint' : 'clean', where: 'chat' });
     var line = resultLine(m), r = applyMastery(m), name = TOPIC_DEFS[m.topic].name;
     chat().last = line;
     var sub = r.d > 0 ? 'Your rating for ' + name + ' moved from ' + fmt(r.from) + ' to ' + fmt(r.to) + ' of 10.' : 'Your rating for ' + name + ' stays at ' + fmt(r.to) + ' of 10.';
@@ -1507,6 +1633,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     m.heat.push(closeness(f, p));
     if (same(f, p.fn)) { solve(m, p); return; }
     m.fails++;
+    testLog('exercise', { id: m.pid, topic: m.topic, question: p.text, action: 'checked', correct: false, where: 'chat' });
     var close = p.close.filter(function (c) { return same(f, c.fn); })[0];
     var head = 'Not quite yet' + (close ? ', but you are close.' : '.') + (close ? ' ' + close.msg : '');
     m.input = '';
@@ -1550,8 +1677,9 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
 
   /* ---------------- files (demo: the upload area only offers example files) ---------------- */
-  function addFile(def) {
+  function addFile(def, source) {
     if (C.files.some(function (f) { return f.defId === def.id; })) return;
+    testLog('upload', { name: def.name, source: source || 'sample' });
     var f = { id: 'f' + C.nid++, defId: def.id, name: def.name, short: def.short, mb: def.mb, pages: def.pages, kind: def.kind, preview: def.preview, slides: def.slides, topics: def.topics, status: 'uploading', pct: 0 };
     C.files.push(f); renderLeft();
     var c = C;
@@ -1574,6 +1702,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       var had = c.topics.length;
       var fr = (f.topics || []).filter(function (id) { return !c.topics.some(function (t) { return t.id === id; }); }).map(function (id) { return TOPIC_DEFS[id]; });
       c.topics = c.topics.concat(fr);
+      if (S.test) fr.forEach(function (t) { if (c.ratings[t.id] == null) { c.ratings[t.id] = 0; c.start[t.id] = 0; } });
       var d = defById(f.defId), msgs = c.chats[0].msgs;
       if (f.kind === 'lecture') {
         if (!had) msgs.push({ r: 'ai', text: 'I found ' + fr.length + ' topics. Try one of these questions, or ask your own.', acts: starterActs() });
@@ -1642,6 +1771,15 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (t.closest('[data-vtoggle]')) { S.vmin = !S.vmin; renderViewer(); return; }
     if ((o = t.closest('[data-side]'))) { S.side = S.side ? null : 'all'; renderLeft(); return; }
     if ((o = t.closest('[data-sbt]'))) { var sk = o.getAttribute('data-sbt'); S.sbc = S.sbc || {}; S.sbc[sk] = !S.sbc[sk]; renderLeft(); return; }
+    if ((S.fileMenu != null || S.chatMenu != null) && !t.closest('[data-filemore]') && !t.closest('[data-chatmore]') && !t.closest('.filemenu')) { S.fileMenu = null; S.chatMenu = null; renderLeft(); }
+    if (S.renameFile && !t.closest('#file-rename')) saveFileName();
+    if (S.renameChat != null && !t.closest('#chat-rename')) saveChatName();
+    if ((o = t.closest('[data-filemore]'))) { var mid = o.getAttribute('data-filemore'); S.chatMenu = null; S.fileMenu = S.fileMenu === mid ? null : mid; renderLeft(); return; }
+    if ((o = t.closest('[data-chatmore]'))) { var cid = o.getAttribute('data-chatmore'); S.fileMenu = null; S.chatMenu = String(S.chatMenu) === cid ? null : cid; renderLeft(); return; }
+    if ((o = t.closest('[data-filerename]'))) { S.renameFile = o.getAttribute('data-filerename'); S.fileMenu = null; renderLeft(); return; }
+    if ((o = t.closest('[data-chatrename]'))) { S.renameChat = +o.getAttribute('data-chatrename'); S.chatMenu = null; renderLeft(); return; }
+    if ((o = t.closest('[data-fileremove]'))) { removeFile(o.getAttribute('data-fileremove')); return; }
+    if ((o = t.closest('[data-chatremove]'))) { removeChat(o.getAttribute('data-chatremove')); return; }
     if (t.closest('[data-addfiles]')) { openPicker(); return; }
     if ((o = t.closest('[data-close]'))) {
       var id = o.getAttribute('data-close'), prevTabs = C.tabs.slice(), prevActive = C.active, cc = C, f0 = fileById(id);
@@ -1676,7 +1814,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       else if (a === 'focus') $('#inp').focus();
       else if (a === 'upload') openPicker();
       else if (a === 'exmode') exOpen();
-      else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d); }); }
+      else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d, 'sample'); }); }
       else if (a === 'ask') { userSay(arg); answer(arg); }
       else if (a === 'retry') { var mr = chat().mode; if (mr && !mr.solved) { mr.heat = []; post({ r: 'ai', kick: 'Problem', strong: PROBLEMS[mr.pid].text, text: 'Your turn. Write your own attempt now. I will note that you saw the solution first.' }); $('#inp').focus(); } }
       else if (a === 'stopcheck') { chat().mode = null; post({ r: 'ai', text: 'Check stopped. Nothing was marked. You can try it again whenever you like.', acts: [{ label: 'Practice the chain rule', act: 'practice', arg: 'p1' }, { label: 'Practice the product rule', act: 'practice', arg: 'p2' }] }); renderLeft(); }
@@ -1692,7 +1830,12 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (t.id === 'm-save') {
       var snap = JSON.stringify({ r: C.ratings, s: C.start }), cs0 = C;
       $$('#modal-root input[type=range]').forEach(function (r) {
-        if (!r.classList.contains('untouched')) { var id2 = r.getAttribute('data-rt'), v2 = +r.value; if (C.start[id2] == null) C.start[id2] = C.ratings[id2] != null ? C.ratings[id2] : v2; C.ratings[id2] = v2; C.last[id2] = 0; }
+        if (!r.classList.contains('untouched')) {
+          var id2 = r.getAttribute('data-rt'), v2 = +r.value, from2 = C.ratings[id2];
+          if (C.start[id2] == null) C.start[id2] = from2 != null ? from2 : v2;
+          C.ratings[id2] = v2; C.last[id2] = 0;
+          if (from2 !== v2) testLog('score', { topic: id2, from: from2 == null ? 0 : from2, to: v2, via: 'self-rating' });
+        }
       });
       closeModal(); renderLeft(); if (S.exOn) exRender();
       toast('Ratings saved.', function () { var o2 = JSON.parse(snap); cs0.ratings = o2.r; cs0.start = o2.s; if (cs0 === C) { renderLeft(); if (S.exOn) exRender(); } });
@@ -1703,7 +1846,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (t.id === 'p-cancel') { closeModal(); return; }
     if (t.id === 'p-add') {
       var ids = $$('#modal-root [data-pick]:not(:disabled):checked').map(function (c) { return c.getAttribute('data-pick'); });
-      closeModal(); ids.forEach(function (i2) { addFile(defById(i2)); }); return;
+      closeModal(); ids.forEach(function (i2) { addFile(defById(i2), 'upload'); }); return;
     }
     if ((o = t.closest('[data-pc]'))) {
       var nm = o.getAttribute('data-pc'), cs = S.profile.courses, ix = cs.indexOf(nm);
@@ -1758,7 +1901,11 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (t.id === 'pc-new' && e.key === 'Enter') { e.preventDefault(); addPc(); return; }
     if (t.id === 'ctx-name' && e.key === 'Enter') { e.preventDefault(); doAddCtx(); return; }
     if (t.id === 'taginp' && e.key === 'Enter') { e.preventDefault(); var v = t.value.trim(); if (v) { C.tags.push(v); renderTags(); $('#taginp').focus(); } return; }
-    if (t.id === 'manual' && e.key === 'Enter') { e.preventDefault(); var n = t.value.trim(); if (n) { C.topics.push({ id: 'u' + (C.topics.length + 1), name: n, slide: null }); renderLeft(); var mi = $('#manual'); if (mi) mi.focus(); } return; }
+    if (t.id === 'file-rename' && e.key === 'Enter') { e.preventDefault(); saveFileName(); return; }
+    if (t.id === 'file-rename' && e.key === 'Escape') { e.preventDefault(); S.renameFile = null; renderLeft(); return; }
+    if (t.id === 'chat-rename' && e.key === 'Enter') { e.preventDefault(); saveChatName(); return; }
+    if (t.id === 'chat-rename' && e.key === 'Escape') { e.preventDefault(); S.renameChat = null; renderLeft(); return; }
+    if (t.id === 'manual' && e.key === 'Enter') { e.preventDefault(); var n = t.value.trim(); if (n) { var uid = 'u' + (C.topics.length + 1); C.topics.push({ id: uid, name: n, slide: null }); if (S.test) { C.ratings[uid] = 0; C.start[uid] = 0; } renderLeft(); var mi = $('#manual'); if (mi) mi.focus(); } return; }
   });
   /* hover or focus on a sentence shows its passage in the slides */
   var hovT = null;
@@ -1840,7 +1987,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     ed.style.setProperty('--vw', S.vw ? S.vw + 'px' : '55%');
     $('#split').hidden = !!S.vmin;
     $('#b-exit').hidden = !S.focus;
-    var sb = $('#b-slides'); if (sb) { sb.setAttribute('aria-pressed', !S.vmin); sb.setAttribute('title', S.vmin ? 'Show slides' : 'Slides'); sb.setAttribute('aria-label', S.vmin ? 'Show slides' : 'Hide slides'); }
+    var sb = $('#b-slides'); if (sb) { var slideTip = S.vmin ? 'Show slides' : 'Collapse slides'; sb.setAttribute('aria-pressed', !S.vmin); sb.setAttribute('title', slideTip); sb.setAttribute('aria-label', slideTip); sb.setAttribute('data-tip', slideTip); }
   }
   function markCited() {
     var c = C.cited;
@@ -1861,6 +2008,10 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     b.textContent = ex ? 'Continue exercises' : 'Exercise mode';
     b.hidden = STUDY === 'free';
     var g = $('#b-graph'); if (g) g.hidden = STUDY === 'optimized';
+    var inTest = !!(S && S.test);
+    var xb = $('#b-export'); if (xb) xb.hidden = !inTest;
+    var ab = $('#b-appmode'); if (ab) ab.hidden = inTest || !S || !S.started;
+    var who = $('#test-who'); if (who) { who.hidden = !inTest; if (inTest) who.textContent = S.test.email || S.test.name || ''; }
   }
   function offerProblems() {
     var rec = (C.ratings.pq == null ? 0 : C.ratings.pq) < (C.ratings.chain == null ? 0 : C.ratings.chain) ? 'p2' : 'p1';
@@ -2123,7 +2274,16 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function acctUsers() { try { return JSON.parse(lsGet(UK)) || {}; } catch (e) { return {}; } }
 
   function acctSave() {
-    var em = acctEmail(); if (!em || !S) return;
+    if (!S) return;
+    if (S.test && S.test.email) {
+      try {
+        var tjs = JSON.stringify(S); if (tjs === lastSaved) return;
+        var tests = testAll(); tests[S.test.email] = JSON.parse(tjs); lastSaved = tjs;
+        lsSet(TK, JSON.stringify(tests));
+      } catch (e) { }
+      return;
+    }
+    var em = acctEmail(); if (!em) return;
     var js; try { js = JSON.stringify(S); } catch (e) { return; }
     if (js === lastSaved) return;
     var us = acctUsers(); us[em] = JSON.parse(js); lastSaved = js;
@@ -2131,6 +2291,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
   function acctClean(s) {
     delete s.dock; delete s.vh; s.focus = false; s.map = false; s.exOn = false; s.gOn = false; s.gNode = null; s.editing = false; delete s.snap;
+    delete s.fileMenu; delete s.chatMenu; delete s.renameFile; delete s.renameChat;
     if (s.ex) { s.ex.t0 = null; s.ex.view = 'ex'; s.ex.busy = false; if (s.ex.res && s.ex.res.pending) { s.ex.res.pending = false; s.ex.res.more = s.ex.plan.length > s.ex.cur + 1; s.ex.res.note = 'Planning was interrupted by a reload.'; } }
     Object.keys(s.courses).forEach(function (k) {
       var c = s.courses[k]; c.loading = 0; c.timers = [];
@@ -2175,17 +2336,114 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     return { r: 'ai', text: 'Hi! You have already taken Calculus I, Linear Algebra and Statistics, so I will not start from zero. Try one of these questions, or ask your own.', acts: starterActs() };
   }
   function acctOut() {
+    try { sessionStorage.removeItem('hifi-test-live'); } catch (e) { }
     acctSave(); lsDel(AK); lastSaved = '';
     S.exOn = false; S.focus = false; setInert(false);
-    $('#login').hidden = false; $('#login-email').value = ''; $('#login-email').focus();
-    $('#intro').hidden = true;
+    showLoginBox(); $('#login-email').value = ''; $('#login-email').focus();
   }
   function acctBoot() {
     REAL = lsGet(RK) === '1'; syncReal();
-    var em = acctEmail();
-    if (em) acctOpen(em); else { $('#intro').hidden = true; $('#login').hidden = false; }
+    var resumed = false;
+    try { var live = sessionStorage.getItem('hifi-test-live'); resumed = !!(live && live !== '1' && testResume(live)); } catch (e) { resumed = false; }
+    if (!resumed) {
+      var em = acctEmail(); if (em) acctOpen(em); else { $('#intro').hidden = true; $('#login').hidden = false; }
+    }
     setInterval(acctSave, 1500);
     window.addEventListener('beforeunload', acctSave);
+  }
+
+  /* Participant test: identified by email. A known email resumes that session.
+     A new email starts a workspace whose topic ratings are all 0.
+     Activity (score changes, uploads, chat questions, exercises) is kept on S.test and exported as JSON. */
+  var TK = 'hifi-tests';
+  function testAll() { try { return JSON.parse(lsGet(TK)) || {}; } catch (e) { return {}; } }
+  function testByEmail(email) {
+    var saved = testAll()[email];
+    return saved && saved.test && saved.courses ? saved : null;
+  }
+  function testSeedLevels() {
+    var ids = Object.keys(TOPIC_DEFS);
+    C.topics = ids.map(function (id) { return TOPIC_DEFS[id]; });
+    ids.forEach(function (id) { C.ratings[id] = 0; C.start[id] = 0; C.last[id] = 0; });
+  }
+  function testEnter() {
+    lastSaved = '';
+    try { sessionStorage.setItem('hifi-test-live', (S.test && S.test.email) || ''); } catch (e) { }
+    dropHci();
+    $('#login').hidden = true; $('#login').removeAttribute('inert');
+    $('#intro').hidden = true;
+    renderAll(); setFocus(false); applyLayout();
+    extractSavedUploads();
+    acctSave();
+  }
+  function testResume(email) {
+    var saved = testByEmail(email); if (!saved) return false;
+    S = acctClean(saved); C = S.courses[S.ctx] || S.courses.calc;
+    if (S.test && !S.test.email) S.test.email = email;
+    testEnter();
+    return true;
+  }
+  function testHint() {
+    var email = ($('#test-email').value || '').trim().toLowerCase(), note = $('#test-saved'), hit = email && /^\S+@\S+$/.test(email) && testByEmail(email);
+    if (!note) return;
+    note.hidden = !hit;
+    note.textContent = hit ? 'This email already has a session. Start will open it.' : '';
+  }
+  function showTestForm() {
+    if (S && !S.test && acctEmail()) acctSave();
+    $('#intro').hidden = true; $('#login').hidden = false;
+    $('#login-box').hidden = true; $('#test-box').hidden = false;
+    var err = $('#test-note'); if (err) err.textContent = '';
+    testHint();
+    var email = $('#test-email'); if (email) email.focus();
+  }
+  function testBack() {
+    $('#test-box').hidden = true; $('#login-box').hidden = false;
+    if (S && S.started && !S.test) { $('#login').hidden = true; $('#intro').hidden = !S.editing; return; }
+    showLoginBox();
+  }
+  function showLoginBox() {
+    $('#test-box').hidden = true; $('#login-box').hidden = false; $('#login').hidden = false; $('#intro').hidden = true;
+  }
+  function testSubmit() {
+    var email = $('#test-email').value.trim().toLowerCase(), note = $('#test-note');
+    if (!email) { note.textContent = 'Enter an email first.'; return; }
+    if (!/^\S+@\S+$/.test(email)) { note.textContent = 'That does not look like an email address.'; return; }
+    if (testByEmail(email)) { testResume(email); return; }
+    var course = $('#test-course').value.trim(), raw = $('#test-years').value.trim(), years = Number(raw);
+    if (!course) { note.textContent = 'Enter a course first.'; return; }
+    if (!/^\d+$/.test(raw)) { note.textContent = 'Enter years of calculus as a whole number, or 0.'; return; }
+    fresh();
+    S.started = true; S.ctx = 'calc'; C = S.courses.calc;
+    S.test = { email: email, course: course, years: years, startedAt: new Date().toISOString(), events: [] };
+    testSeedLevels();
+    C.chats[0].msgs = [{ r: 'ai', text: 'Application mode is on for ' + email + '. Every topic starts at 0 of 10. You can change those ratings, add material, ask a question, or run an exercise. Export activity in the header saves the log and closes this session.' }];
+    testEnter();
+  }
+  function testExport() {
+    if (!S || !S.test) return;
+    var ratings = {};
+    Object.keys(S.courses).forEach(function (k) { var c = S.courses[k]; Object.keys(c.ratings || {}).forEach(function (id) { ratings[id] = { topic: (TOPIC_DEFS[id] && TOPIC_DEFS[id].name) || id, score: c.ratings[id] }; }); });
+    var payload = { email: S.test.email, course: S.test.course, yearsOfCalculus: S.test.years, startedAt: S.test.startedAt, exportedAt: new Date().toISOString(), ratings: ratings, events: S.test.events };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'), safe = String(S.test.email || 'participant').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'participant';
+    a.href = URL.createObjectURL(blob); a.download = 'test-' + safe + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    acctSave();
+    try { sessionStorage.removeItem('hifi-test-live'); } catch (e2) { }
+    lastSaved = '';
+    var back = acctEmail();
+    if (back) acctOpen(back);
+    else { fresh(); showLoginBox(); renderAll(); }
+    toast('Activity exported. Application mode is closed.');
+  }
+  function testLog(type, detail) {
+    if (!S || !S.test) return;
+    var ev = { at: new Date().toISOString(), type: type };
+    if (detail) Object.keys(detail).forEach(function (k) { if (detail[k] !== undefined) ev[k] = detail[k]; });
+    if (ev.topic && TOPIC_DEFS[ev.topic]) ev.topicName = TOPIC_DEFS[ev.topic].name;
+    S.test.events.push(ev);
   }
   function loginSubmit() {
     var v = $('#login-email').value.trim();
@@ -2197,14 +2455,25 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var t = e.target; if (!t.closest) return;
     if (t.closest('#login-go')) { loginSubmit(); return; }
     if (t.closest('#login-demo')) { acctOpen(DEMO); return; }
+    if (t.closest('#b-appmode')) { showTestForm(); return; }
+    if (t.closest('#test-back')) { testBack(); return; }
+    if (t.closest('#test-go')) { testSubmit(); return; }
+    if (t.closest('#b-export')) { testExport(); return; }
     if (t.closest('#b-signout')) { acctOut(); return; }
   });
-  document.addEventListener('keydown', function (e) { if (e.target.id === 'login-email' && e.key === 'Enter') { e.preventDefault(); loginSubmit(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.id === 'login-email' && e.key === 'Enter') { e.preventDefault(); loginSubmit(); }
+    if ((e.target.id === 'test-email' || e.target.id === 'test-course' || e.target.id === 'test-years') && e.key === 'Enter') { e.preventDefault(); testSubmit(); }
+    if (e.target.id === 'test-years' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && !/\d/.test(e.key)) e.preventDefault();
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'test-email') testHint();
+    if (e.target.id === 'test-years') { var d = e.target.value.replace(/\D/g, ''); if (e.target.value !== d) e.target.value = d; }
+  });
 
   /* ---- real replies ---- */
   function syncReal() {
     var t = $('#real-toggle'); if (t) { t.checked = REAL; t.setAttribute('aria-checked', REAL); }
-    var f = $('.foot'); if (f) f.textContent = REAL ? 'Prototype · chat replies come from the reply agent (real), exercises are scripted' : 'Prototype · scripted answers';
   }
   document.addEventListener('change', function (e) {
     if (e.target.id !== 'real-toggle') return;
@@ -2212,10 +2481,10 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (!on) { REAL = false; realWait = null; lsSet(RK, '0'); syncReal(); toast('Scripted answers are back.'); return; }
     fetch('/log', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       if (typeof d.text !== 'string') throw 0;
-      REAL = true; lsSet(RK, '1'); syncReal(); toast('Real replies are on. A reply agent must be running.');
+      REAL = true; lsSet(RK, '1'); syncReal(); toast('Local agent replies are on. A reply agent must be running.');
     }).catch(function () {
       REAL = false; lsSet(RK, '0'); syncReal();
-      toast('Real replies need the Node server. Run: node server.js');
+      toast('Local agent replies need the Node server. Run: node server.js');
     });
   });
   function notesFor() {
@@ -2233,7 +2502,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function realAsk(question) {
     var ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
-    var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Real replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
+    var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Local agent replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
     fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notesFor() }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
@@ -2277,11 +2546,12 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       if (!/\.pdf$/i.test(file.name)) { refused++; return; }
       if (C.files.some(function (f) { return f.name === file.name; })) { dup++; return; }
       var def = knownDef(file.name);
-      if (def && !C.pdfDemo) { addFile(def); added++; return; }          /* a known lecture keeps its slides and topics */
+      if (def && !C.pdfDemo) { addFile(def, 'upload'); added++; return; }          /* a known lecture keeps its slides and topics */
       var f = { id: 'f' + C.nid++, defId: null, name: file.name, short: shortName(file.name), mb: (file.size / 1048576).toFixed(1), pages: null, kind: 'pdf', url: null, blobKey: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), slides: [], topics: [], status: 'added', pct: 100 };
       blobPut(f.blobKey, file).catch(function () { toast('This browser could not keep ' + file.name + ' for later. It will open now but not after a reload.'); });
       BURL[f.blobKey] = URL.createObjectURL(file);
       C.files.push(f); last = f; added++;
+      testLog('upload', { name: file.name, source: 'upload' });
       extractUpload(f, file);
     });
     if (refused) toast('Please choose a PDF.');
@@ -2640,7 +2910,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function exTopicsAvail() { return C.topics.filter(function (t) { return EXB.some(function (e) { return e.topic === t.id; }); }); }
   function exNew() {
     var av = exTopicsAvail(), tp = {}; av.forEach(function (t) { tp[t.id] = false; });   /* nothing is selected until the student chooses */
-    return { phase: 'setup', time: 10, topics: tp, source: 'both', plan: [], hist: [], cur: 0, used: 0, sec: 0, cs: 0, t0: null, speed: 1, view: 'ex', changes: null, rat0: null, tries: 0, hint: false, sol: false, input: '', fb: '', res: null, note: '', ctx: S.ctx };
+    return { phase: 'setup', way: 'guided', time: 10, topics: tp, source: 'both', plan: [], hist: [], cur: 0, used: 0, sec: 0, cs: 0, t0: null, speed: 1, view: 'ex', changes: null, rat0: null, tries: 0, hint: false, sol: false, input: '', fb: '', res: null, note: '', ctx: S.ctx };
   }
 
   /* ---- Time is measured, not assumed. Only the time the student spends on an exercise counts (the clock stops while the result,
@@ -2648,7 +2918,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function exTimerStart() { var s = S.ex; if (!s) return; s.cs = 0; s.t0 = document.hidden ? null : Date.now(); }
   function exTimerElapsed() { var s = S.ex; return s ? s.cs + (s.t0 ? (Date.now() - s.t0) / 1000 : 0) : 0; }
   function exTimerPause() { var s = S.ex; if (s && s.t0) { s.cs += (Date.now() - s.t0) / 1000; s.t0 = null; } }
-  function exTimerResume() { var s = S.ex; if (s && s.phase === 'run' && s.view !== 'path' && !s.res && !s.t0 && S.exOn && !document.hidden) s.t0 = Date.now(); }
+  function exTimerResume() { var s = S.ex; if (!s || s.paused || s.t0 || s.phase !== 'run' || document.hidden) return; var choosing = s.way === 'open' && s.view === 'graph' && S.exOn; var working = s.view !== 'path' && s.view !== 'graph' && !s.res && S.exOn; if (choosing || working) s.t0 = Date.now(); }
   function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
   function exClockText() { var s = S.ex; return fmtClock((s.sec || 0) + (s.res || s.view === 'path' ? 0 : exTimerElapsed())) + ' of ' + s.time + ' min'; }
   document.addEventListener('visibilitychange', function () { if (document.hidden) exTimerPause(); else exTimerResume(); });
@@ -2660,9 +2930,30 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (tu) tu.hidden = used < S.ex.time * 60;
   }, 1000);
   function exInput() { var s = S.ex, tp = Object.keys(s.topics).filter(function (k) { return s.topics[k]; }); return { remaining: s.time - s.used, topics: tp, source: s.source, rat: s.rat0 || C.ratings, speed: s.speed || 1, hist: s.hist.map(function (h) { return { id: h.id, r: h.r }; }) }; }
-  function exOpen() {
-    if (STUDY === 'free') return;
-    if (!S.ex || S.ex.ctx !== S.ctx || (S.ex.phase === 'setup' && !Object.keys(S.ex.topics).length)) S.ex = exNew();
+  function exGraphPage() {
+    S.gqOn = true;
+    return exHead('Pick a topic, then a question. Answer, pause, or ask for a hint on the question.') + '<div class="exbody road"><div class="exgraph">' + graphInner() + '</div></div>';
+  }
+  function exShowOpen() {
+    var s = S.ex; if (!s) return;
+    s.way = 'open'; s.mode = 'free'; s.phase = 'run'; s.view = 'graph';
+    S.gqOn = true; S.gOn = false; S.exOn = true;
+    if (S.focus) setFocus(false);
+    var gb = $('#b-graph'); if (gb) { gb.setAttribute('aria-pressed', 'false'); gb.classList.remove('on'); }
+    exTimerResume();
+    exRender();
+    renderTop();
+    announce('Open view. Pick a topic on the graph, then a question. You have ' + s.time + ' minutes.');
+  }
+  function exStartOpen() {
+    var s = S.ex, picked = s && Object.keys(s.topics).filter(function (k) { return s.topics[k]; }).length;
+    if (!picked) { s.note = 'Pick at least one topic.'; exRender(); return; }
+    s.rat0 = JSON.parse(JSON.stringify(C.ratings || {}));
+    s.hist = []; s.used = 0; s.sec = 0; s.cs = 0; s.t0 = null;
+    exShowOpen();
+  }
+  function exOpenGuided() {
+    if (!S.ex || S.ex.ctx !== S.ctx || S.ex.phase === 'choose' || (S.ex.phase === 'setup' && !Object.keys(S.ex.topics).length)) S.ex = exNew();
     if (S.focus) setFocus(false);
     S.gOn = false;
     var gb0 = $('#b-graph'); if (gb0) { gb0.setAttribute('aria-pressed', 'false'); gb0.classList.remove('on'); }
@@ -2671,7 +2962,23 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       defsFor('calc').forEach(function (d) { addFile(d); }); toast('Sample lectures added for the demo.'); S.ex = exNew(); S.exOn = true; exRender(); setTimeout(function () { exWaitTopics(0); }, 300); return;
     }
     S.exOn = true; exTimerResume(); exRender(); var b = $('#exview .exh h2'); if (b) b.focus();
-    announce('Exercise mode open');
+    announce('Guided route. The planner builds your path.');
+  }
+  function exOpen() {
+    if (STUDY === 'free') return;
+    if (STUDY === 'optimized') { exOpenGuided(); return; }
+    if (S.ex && S.ex.way === 'open' && S.ex.phase === 'run' && S.ex.ctx === S.ctx) { exShowOpen(); return; }
+    if (S.ex && S.ex.phase === 'plan' && S.ex.way !== 'open' && S.ex.ctx === S.ctx && S.ex.plan && S.ex.plan.length) { S.exOn = true; S.gOn = false; exStart(); renderTop(); return; }
+    if (S.ex && S.ex.phase === 'run' && S.ex.way !== 'open' && S.ex.ctx === S.ctx) { exOpenGuided(); return; }
+    if (!S.ex || S.ex.ctx !== S.ctx) S.ex = exNew();
+    if (!S.ex.way) S.ex.way = 'guided';
+    S.ex.phase = 'setup';
+    if (S.focus) setFocus(false);
+    S.gOn = false;
+    var gb1 = $('#b-graph'); if (gb1) { gb1.setAttribute('aria-pressed', 'false'); gb1.classList.remove('on'); }
+    renderViewer();
+    S.exOn = true; exRender(); var h = $('#exview .exh h2'); if (h) h.focus();
+    announce('Set the time and topics, then choose a guided route or the open view.');
   }
   /* Free choice from the graph: one question the student picked. The planner does not choose the next one. */
   function exStartFree(id) {
@@ -2680,32 +2987,37 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (S.focus) setFocus(false);
     S.gOn = false;
     var gb = $('#b-graph'); if (gb) { gb.setAttribute('aria-pressed', 'false'); gb.classList.remove('on'); }
-    var s = exNew();
+    var keep = S.ex && S.ex.way === 'open';
+    var s = keep ? S.ex : exNew();
+    if (!keep) { s.topics[e.topic] = true; s.time = 2; s.rat0 = JSON.parse(JSON.stringify(C.ratings || {})); }
     s.mode = 'free';
     s.phase = 'run';
-    s.topics[e.topic] = true;
-    s.time = 2;
-    s.plan = [{ id: e.id, min: 2, p: 0, rem: 0, why: 'You chose this question.' }];
-    s.rat0 = JSON.parse(JSON.stringify(C.ratings || {}));
+    s.plan = [{ id: e.id, min: keep ? e.min : 2, p: 0, rem: 0, why: 'You chose this question.' }];
+    s.view = 'ex';
+    s.cur = 0; s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null;
     S.ex = s;
     S.exOn = true;
     renderViewer();
-    exTimerStart();
+    if (keep) exTimerResume(); else exTimerStart();
     exRender();
     renderTop();
     var i = $('#ex-in'); if (i) i.focus();
     announce('Question open. You chose this one.');
+    testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'opened', where: 'graph' });
   }
   function exBackToGraph() {
+    var open = S.ex && S.ex.way === 'open';
+    if (open) {
+      S.ex.res = null; S.ex.view = 'graph'; S.ex.phase = 'run'; S.gqOn = true; S.exOn = true; S.gOn = false;
+      exTimerResume(); exRender(); renderTop();
+      announce('Pick another question. The time you set is still running.');
+      return;
+    }
     exTimerPause();
-    S.exOn = false;
-    S.ex = null;
-    S.gOn = true;
-    S.gqOn = true;
+    S.exOn = false; S.ex = null; S.gOn = true; S.gqOn = true;
     exRender();
     var b = $('#b-graph'); if (b) { b.setAttribute('aria-pressed', 'true'); b.classList.add('on'); }
-    renderViewer();
-    renderTop();
+    renderViewer(); renderTop();
     announce('Graph question is on. Pick another question.');
   }
   function exExit() { exTimerPause(); S.exOn = false; exRender(); renderTop(); }
@@ -2718,13 +3030,13 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       s.busy = false;
       if (!r.items.length) { s.note = 'No exercise fits these settings. Try more time, another source or more topics.'; exRender(); return; }
       s.solver = r.solver; s.solverInfo = r.info;
-      s.plan = r.items.map(function (it, i, a) { it.why = xWhy(it, i, a, inp); return it; }); s.phase = 'plan';
+      s.plan = r.items.map(function (it, i, a) { it.why = xWhy(it, i, a, inp); return it; });
       var tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0), pool = EXB.filter(function (e) { return inp.topics.indexOf(e.topic) >= 0 && (s.source === 'both' || e.src === s.source); }), poolMin = pool.reduce(function (a, b) { return a + b.min; }, 0);
       s.limitNote = s.time - tot < 4 ? '' : poolMin < s.time ? 'Only ' + pool.length + ' exercises (' + poolMin + ' min) exist for these topics and this source, so the path cannot fill the time. Add topics or allow AI-generated exercises.' : 'The rest of the time is free: the planner left out exercises that nearly repeat ones already on the path, or that would teach you little right now.';
-      exRender();
+      exStart();
     });
   }
-  function exStart() { var s = S.ex; s.phase = 'run'; s.cur = 0; s.hist = []; s.used = 0; s.sec = 0; s.speed = 1; s.view = 'ex'; s.changes = null; s.half = false; exTimerStart(); s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null; exRender(); var i = $('#ex-in'); if (i) i.focus(); }
+  function exStart() { var s = S.ex; s.phase = 'run'; s.cur = 0; s.hist = []; s.used = 0; s.sec = 0; s.speed = 1; s.view = 'ex'; s.changes = null; s.half = false; exTimerStart(); s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null; exRender(); var e0 = exCur(); if (e0) testLog('exercise', { id: e0.id, topic: e0.topic, question: e0.q, action: 'opened', where: 'path' }); var i = $('#ex-in'); if (i) i.focus(); }
   function exCur() { var s = S.ex; return s.plan[s.cur] ? xById(s.plan[s.cur].id) : null; }
   function exSubmit() {
     var s = S.ex, e = exCur(), inp = $('#ex-in'); if (!e || s.res) return;
@@ -2732,11 +3044,12 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (!inp.value.trim()) { s.fb = 'Write your answer first.'; exRender(true); return; }
     if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
     if (same(f, e.fn)) { exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
-    s.tries++; s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
+    s.tries++; testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'checked', correct: false, where: s.mode === 'free' ? 'graph' : 'path' }); s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
   }
   var RES = { clean: [0.9, 1, 'Perfect. No help needed.'], retry: [0.8, 1, 'Got it on another try.'], hint: [0.7, 0.5, 'Solved with a hint.'], solution: [0.4, 0, 'Solution seen.'], skip: [0.1, 0, 'Skipped.'] };
   function exFinish(kind) {
     var s = S.ex, e = exCur(), r = RES[kind], tp = e.topic;
+    testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'finished', result: kind, where: s.mode === 'free' ? 'graph' : 'path' });
     exTimerPause(); var sec = Math.min(s.cs, 1800); s.cs = 0; s.sec = (s.sec || 0) + sec; s.used = s.sec / 60;
     s.hist.push({ id: e.id, r: r[0], kind: kind, min: s.mode === 'free' ? 2 : e.min, sec: Math.round(sec) });
     /* pace = real time over estimated time, from the exercises the student actually worked on (a skip or a shown solution says nothing about speed) */
@@ -2778,7 +3091,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   function exNext() {
     var s = S.ex; if (!s.res) return;
     if (!s.res.more) { s.phase = 'done'; exRender(); return; }
-    s.cur++; s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null; exTimerStart(); exRender(); var i = $('#ex-in'); if (i) i.focus();
+    s.cur++; s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null; exTimerStart(); exRender(); var e1 = exCur(); if (e1) testLog('exercise', { id: e1.id, topic: e1.topic, question: e1.q, action: 'opened', where: 'path' }); var i = $('#ex-in'); if (i) i.focus();
   }
 
   /* ---------------- rendering ---------------- */
@@ -2799,7 +3112,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var m = /f\(x\) = (.+?)(?: at x = | have |\?|\.$)/.exec(e.q);
     return m ? m[1] : e.q.replace(/\?$/, '').slice(0, 34) + '…';
   }
-  function exResetToSetup() { var s = S.ex; S.ex = exNew(); S.ex.time = s.time; S.ex.source = s.source; S.ex.topics = s.topics; exRender(); }
+  function exResetToSetup() { var s = S.ex, way = s.way; S.ex = exNew(); S.ex.time = s.time; S.ex.source = s.source; S.ex.topics = s.topics; S.ex.way = way || 'guided'; exRender(); }
   function exWaitTopics(n) { /* sample lectures are read for about a second; show the setup again once their topics are there */
     if (C.topics.length || n > 20) { S.ex = exNew(); exRender(); return; }
     setTimeout(function () { exWaitTopics((n || 0) + 1); }, 400);
@@ -2818,14 +3131,19 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       var r = C.ratings[t.id];
       return '<button type="button" class="expill' + (s.topics[t.id] ? ' on' : '') + '" data-ex="topic" data-v="' + t.id + '" aria-pressed="' + !!s.topics[t.id] + '">' + esc(TNAME[t.id]) + '<span class="expr" title="Your self-rating for this topic">' + (r == null ? 'not rated' : fmt(r) + '/10') + '</span></button>';
     }).join('');
-    return exHead(ctxName) + '<div class="exbody"><div class="excard narrow setup">' +
+    var openWay = s.way === 'open';
+    var wayPick = STUDY ? '' : '<div class="exsec"><span class="exlab">How exercises are chosen</span>' + seg('way', [['guided', 'Guided route'], ['open', 'Open view']], s.way || 'guided') + '<p class="exhelp">' + (openWay ? 'You pick any exercise from the topic graph, in any order.' : 'The planner builds a path and updates it after each answer.') + '</p></div>';
+    return exHead(ctxName) + '<div class="exbody setup"><div class="excard setup">' +
       '<h3 class="exbig">Plan your practice</h3>' +
+      '<div class="exsetupgrid">' +
+      '<div class="exsetupcol">' + wayPick +
       '<div class="exsec"><span class="exlab">Time</span>' + seg('time', [[5, '5 min'], [10, '10 min'], [20, '20 min']], s.time) + '</div>' +
-      '<div class="exsec"><span class="exlab">Choose your topics</span><div class="expills">' + pills + '</div><p class="exhelp' + (picked ? ' ok' : '') + '">' + (picked ? picked + (picked === 1 ? ' topic' : ' topics') + ' chosen' : 'Tap one or more topics to practice') + '</p></div>' +
-      (unrated ? '<div class="exrate"><span><b>Rate your topics</b> so the path fits you.</span><button class="btn small" data-act="assess">Rate my knowledge</button></div>' : '<p class="exrelink"><button class="link" data-act="assess">Update my ratings</button></p>') +
       '<div class="exsec"><span class="exlab">Exercises from</span>' + seg('src', [['both', 'Mine and AI'], ['up', 'Mine only'], ['ai', 'AI only']], s.source) + '</div>' +
       (s.note ? '<p class="exwarn" role="alert">' + esc(s.note) + '</p>' : '') +
-      '<button class="btn dark exbigbtn" data-ex="build"' + (s.busy || !picked ? ' disabled' : '') + '>' + (s.busy ? 'Building your path…' : 'Build my path') + '</button></div></div>';
+      '<button class="btn dark exbigbtn" data-ex="' + (openWay ? 'start-open' : 'build') + '"' + (s.busy || !picked ? ' disabled' : '') + '>' + (s.busy ? 'Starting…' : 'Start') + '</button></div>' +
+      '<div class="exsetupcol"><div class="exsec"><span class="exlab">Choose your topics</span><div class="expills">' + pills + '</div><p class="exhelp' + (picked ? ' ok' : '') + '">' + (picked ? picked + (picked === 1 ? ' topic' : ' topics') + ' chosen' : 'Tap one or more topics to practice') + '</p>' +
+      (unrated ? '<div class="exrate"><span><b>Rate your topics</b> so the path fits you.</span><button class="btn small" data-act="assess">Rate my knowledge</button></div>' : '<p class="exrelink"><button class="link" data-act="assess">Update my ratings</button></p>') +
+      '</div></div></div></div></div>';
   }
   /* The path: a winding road of stops. Each stop is one exercise, drawn as its topic symbol. The student sees the topic and
      the minutes, nothing else. Order is the order of the road, from top to bottom. */
@@ -2896,8 +3214,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
   function exPlanView() {
     var s = S.ex, tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0);
-    return exHead(s.plan.length + ' stops · about ' + fm(tot) + ' min') + '<div class="exbody road"><div class="exroadwrap">' + roadHtml(s.plan, s.time) + devPlan(s.plan) + '</div></div>' +
-      '<div class="exfoot"><p class="exfootnote">Your path adapts after each exercise. It ends when your time is up.</p><div class="row" style="gap:10px"><button class="btn" data-ex="back">Change</button><button class="btn dark exbigbtn" data-ex="start">Start</button></div></div>';
+    return exHead(s.plan.length + ' stops · about ' + fm(tot) + ' min') + '<div class="exbody road"><div class="exroadwrap">' + roadHtml(s.plan, s.time) + devPlan(s.plan) + '</div></div>';
   }
   /* The whole path during a session: what is done, where the student is, what is next, and what the last re-plan changed. */
   function changesHtml(s) {
@@ -2947,7 +3264,8 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       if (s.fb) main += '<p class="exfb" role="status">' + esc(s.fb) + '</p>';
       if (s.hint) main += '<div class="exhint"><b>Hint</b> ' + esc(HINTS[e.topic]) + '</div>';
       if (s.sol) main += '<div class="exhint sol"><b>Solution</b> ' + esc(e.sol) + '</div>';
-      main += '<div class="row exsub"><button class="btn small ghost" data-ex="hint"' + (s.hint ? ' disabled' : '') + '>Hint</button><button class="btn small ghost" data-ex="sol"' + (s.sol ? ' disabled' : '') + '>Solution</button><button class="btn small ghost" data-ex="skip">Skip</button></div>';
+      main += '<div class="row exsub"><button class="btn small ghost" data-ex="hint"' + (s.hint ? ' disabled' : '') + '>Hint</button><button class="btn small ghost" data-ex="pause">' + (s.paused ? 'Resume' : 'Pause') + '</button><button class="btn small ghost" data-ex="sol"' + (s.sol ? ' disabled' : '') + '>Solution</button><button class="btn small ghost" data-ex="skip">Skip</button></div>';
+      if (s.paused) main += '<p class="exhelp">Paused. The timer is stopped until you resume.</p>';
     } else {
       var ok = r.kind === 'clean' || r.kind === 'retry';
       main += '<div class="exbanner ' + (ok ? 'ok' : r.kind === 'hint' ? 'warn' : 'miss') + '" role="status"><div class="exbrow"><span class="exbicon">' + (ok || r.kind === 'hint' ? CHECK : CROSS) + '</span><div class="exbtext"><b>' + BTITLE[r.kind] + '</b>' + (BSUB[r.kind] ? '<span>' + BSUB[r.kind] + '</span>' : '') + '</div>' +
@@ -2983,7 +3301,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (!S.exOn) return;
     var had = keepFocus && document.activeElement && document.activeElement.id === 'ex-in', pos = had ? document.activeElement.selectionStart : 0;
     var ph = S.ex.phase;
-    v.innerHTML = STARDEFS + (ph === 'setup' ? exSetup() : ph === 'plan' ? exPlanView() : ph === 'run' ? (S.ex.view === 'path' ? exPathView() : exRun()) : exDone());
+    v.innerHTML = STARDEFS + (ph === 'setup' ? exSetup() : ph === 'plan' ? exPlanView() : ph === 'run' ? (S.ex.view === 'graph' ? exGraphPage() : S.ex.view === 'path' ? exPathView() : exRun()) : exDone());
     setTimeout(animateLevels, 40); setTimeout(animateCounts, 40);
     var eb = v.querySelector('.exbody.road');
     if (eb) { var here = ph === 'run' ? v.querySelector('.exbody.road .stop.cur, .exbody.road .stop.next') : null; if (here) here.scrollIntoView({ block: 'center' }); else eb.scrollTop = eb.scrollHeight; }   /* the plan opens at its Start; the full path opens where the student is */
@@ -2995,7 +3313,9 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var o = e.target.closest && e.target.closest('[data-ex]'); if (!o || !S.ex && o.dataset.ex !== 'open') return;
     var a = o.getAttribute('data-ex'), v = o.getAttribute('data-v'), s = S.ex;
     if (a === 'exit') exExit();
-    else if (a === 'rate') { var p = s.prop && s.prop[v]; if (p && !p.ans) { p.ans = o.getAttribute('data-w'); if (p.ans === 'yes') { if (C.start[v] == null) C.start[v] = p.from; C.ratings[v] = p.to; C.last[v] = p.to - p.from; C.pulse[v] = true; renderLeft(); } exRender(); } }
+    else if (a === 'way') { s.way = v; s.note = ''; exRender(); }
+    else if (a === 'start-open') exStartOpen();
+    else if (a === 'rate') { var p = s.prop && s.prop[v]; if (p && !p.ans) { p.ans = o.getAttribute('data-w'); if (p.ans === 'yes') { var fromR = C.ratings[v]; if (C.start[v] == null) C.start[v] = p.from; C.ratings[v] = p.to; C.last[v] = p.to - p.from; C.pulse[v] = true; if (fromR !== p.to) testLog('score', { topic: v, from: fromR == null ? p.from : fromR, to: p.to, via: 'exercise-suggestion' }); renderLeft(); } exRender(); } }
     else if (a === 'time') { s.time = +v; exRender(); }
     else if (a === 'src') { s.source = v; exRender(); }
     else if (a === 'topic') { s.topics[v] = !s.topics[v]; s.note = ''; exRender(); }
@@ -3003,8 +3323,9 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     else if (a === 'back') { s.phase = 'setup'; exRender(); }
     else if (a === 'start') exStart();
     else if (a === 'submit') exSubmit();
-    else if (a === 'hint') { s.hint = true; exRender(true); }
-    else if (a === 'sol') { s.sol = true; s.hint = true; exRender(true); }
+    else if (a === 'pause') { s.paused = !s.paused; if (s.paused) exTimerPause(); else exTimerResume(); exRender(true); }
+    else if (a === 'hint') { s.hint = true; var eh = exCur(); if (eh) testLog('exercise', { id: eh.id, topic: eh.topic, question: eh.q, action: 'hint', where: s.mode === 'free' ? 'graph' : 'path' }); exRender(true); }
+    else if (a === 'sol') { s.sol = true; s.hint = true; var esol = exCur(); if (esol) testLog('exercise', { id: esol.id, topic: esol.topic, question: esol.q, action: 'solution', where: s.mode === 'free' ? 'graph' : 'path' }); exRender(true); }
     else if (a === 'skip') exFinish('skip');
     else if (a === 'next') exNext();
     else if (a === 'freepick') exBackToGraph();
@@ -3018,7 +3339,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       if (s.phase === 'run' && s.hist.length) modal('<div class="mhead"><div><h2 id="mtitle">Discard this session?</h2><p class="lead">Your path is dropped and you go back to the start. Ratings you already earned stay. To keep what you did, use "Finish session" instead.</p></div><button class="xbtn" id="m-x" aria-label="Close">×</button></div><div class="mfoot"><button class="btn ghost" id="p-cancel">Keep going</button><button class="btn dark" id="ex-cancel-ok">Discard session</button></div>');
       else exResetToSetup();
     }
-    else if (a === 'samples') { defsFor('calc').forEach(function (d) { addFile(d); }); S.ex = exNew(); exRender(); setTimeout(function () { exWaitTopics(0); }, 300); }
+    else if (a === 'samples') { defsFor('calc').forEach(function (d) { addFile(d, 'sample'); }); S.ex = exNew(); exRender(); setTimeout(function () { exWaitTopics(0); }, 300); }
     else if (a === 'calc') { S.ctx = 'calc'; C = S.courses.calc; S.ex = exNew(); renderAll(); exRender(); }
     else if (a === 'material') { S.exOn = false; S.side = 'all'; exRender(); renderLeft(); }
     else if (a === 'key') {
@@ -3040,10 +3361,14 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
      Topic links are fixed: Chain rule and Tangent lines build on Basic derivative rules, Optimization builds on Tangent lines.
      An uploaded PDF the prototype does not know is a node with no links. The graph replaces the document column only. */
   var TOPIC_LINKS = [['chain', 'basic'], ['tangent', 'basic'], ['optim', 'tangent']];
+  function openPick() { return S.ex && S.ex.way === 'open' && S.ex.phase === 'run' ? S.ex : null; }
+  function topicAllowed(id) { var s = openPick(); return !s || !!s.topics[id]; }
+  function srcAllowed(e) { var s = openPick(); return !s || !s.source || s.source === 'both' || e.src === s.source; }
   function graphModel() {
-    var files = C.files.filter(function (f) { return f.status === 'added'; });
+    var files = C.files.filter(function (f) { return f.status === 'added' && (!openPick() || (f.topics || []).some(topicAllowed)); });
+    var topics = C.topics.filter(function (t) { return topicAllowed(t.id); });
     var nodes = files.map(function (f) { return { id: 'file:' + f.id, kind: 'file', name: f.name, fid: f.id }; })
-      .concat(C.topics.map(function (t) { return { id: 'topic:' + t.id, kind: 'topic', name: t.name, tid: t.id }; }));
+      .concat(topics.map(function (t) { return { id: 'topic:' + t.id, kind: 'topic', name: t.name, tid: t.id }; }));
     var ids = {}; nodes.forEach(function (n) { ids[n.id] = n; });
     var edges = [];
     files.forEach(function (f) { (f.topics || []).forEach(function (tid) { if (ids['topic:' + tid]) edges.push(['file:' + f.id, 'topic:' + tid]); }); });
@@ -3055,22 +3380,26 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     if (!S || !S.gNode) return null;
     var n = graphModel().byId[S.gNode];
     if (!n || n.kind !== 'topic') return null;
-    if (!EXB.some(function (e) { return e.topic === n.tid; })) return null;
+    if (!topicAllowed(n.tid) || !EXB.some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
     return n;
   }
+  function graphInsideExercise() { return !!(S.exOn && S.ex && S.ex.view === 'graph'); }
+  function graphRefresh() { if (graphInsideExercise()) exRender(); else renderViewer(); }
   function graphSelect(id) {
     S.gqBubble = null;
     S.gNode = id;
-    if (STUDY !== 'free' && !graphQuestionNode()) { S.gqOn = false; S.gqBubble = null; }
-    renderViewer();
+    if (!graphInsideExercise() && STUDY !== 'free' && !graphQuestionNode()) { S.gqOn = false; S.gqBubble = null; }
+    if (graphInsideExercise()) S.gqOn = true;
+    graphRefresh();
   }
   function graphHead() {
     var topic = graphQuestionNode();
     var on = !!S.gqOn && !!topic;
     var qbtn = STUDY === 'free' ? '' : '<button type="button" class="btn small' + (on ? ' on' : '') + '" data-graph="questions" aria-pressed="' + (on ? 'true' : 'false') + '"' + (topic ? '' : ' disabled title="Select a topic first"') + '>Graph question</button>';
-    return '<div class="vhead"><div class="tabs"><div class="tab on"><span class="tabb">Graph</span></div></div><div class="vtools">' +
+    var clock = openPick() ? '<span class="soft small" id="exclock">' + exClockText() + '</span>' : '';
+    return '<div class="vhead ghead"><div class="gtitle">Graph</div>' + clock + '<div class="vtools">' +
       qbtn +
-      '<button type="button" class="btn small" data-graph="close">Close graph</button></div></div>';
+      '<button type="button" class="btn small" data-graph="close">Close</button></div></div>';
   }
   /* A study link opens one module and leaves the other one out. */
   function openStudyModule() {
@@ -3115,7 +3444,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
     var n = chainDoneCount(b);
     var rows = b.ids.map(function (qid, i) {
       var e = xById(qid);
-      if (!e) return '';
+      if (!e || !srcAllowed(e)) return '';
       var state = i < n ? 'done' : i === n ? 'next' : 'locked';
       var btn = state === 'locked'
         ? '<button type="button" class="btn small" disabled>Locked</button>'
@@ -3126,7 +3455,7 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
   }
   /* Questions of one topic, easiest first. Chain rule uses the bubbles above instead. */
   function graphQuestionList(tid) {
-    var list = EXB.filter(function (e) { return e.topic === tid; }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    var list = EXB.filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
     if (!list.length) return '<p class="gcap">No questions for this topic yet.</p>';
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
@@ -3134,17 +3463,18 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (was ? ' · done' : '') + '</span><button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button></div>';
     }).join('') + '</div>';
   }
-  function graphHtml() {
-    var head = graphHead();
-    if (!C.files.some(function (f) { return f.status === 'added'; })) return head + '<div class="empty-v"><div>Add course material to see how the topics connect.</div></div>';
+  function graphInner() {
+    var sessionTopics = openPick() && C.topics.some(function (t) { return topicAllowed(t.id); });
+    if (!C.files.some(function (f) { return f.status === 'added'; }) && !sessionTopics) return '<div class="empty-v"><div>Add course material to see how the topics connect.</div></div>';
     var g = graphModel(), sel = S.gNode, hot = {};
     if (sel) { hot[sel] = 1; g.edges.forEach(function (e) { if (e[0] === sel) hot[e[1]] = 1; if (e[1] === sel) hot[e[0]] = 1; }); }
     var lines = g.edges.map(function (e) { var a = g.byId[e[0]], b = g.byId[e[1]], h = sel && (e[0] === sel || e[1] === sel); return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" class="gline' + (h ? ' hot' : '') + '"/>'; }).join('');
     var circles = g.nodes.map(function (n) {
       var lit = !sel || hot[n.id], label = n.kind === 'file' ? (n.name.length > 26 ? n.name.slice(0, 24) + '…' : n.name) : n.name;
-      return '<g class="ghit' + (lit ? '' : ' dim') + (n.id === sel ? ' sel' : '') + '" tabindex="0" role="button" data-gnode="' + esc(n.id) + '" aria-label="' + esc(n.name) + (n.kind === 'file' ? ', file' : ', topic') + '"><circle class="gnode ' + n.kind + '" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.kind === 'file' ? 18 : 14) + '"/><text class="glab" x="' + n.x + '" y="' + (n.y + 34) + '" text-anchor="middle">' + esc(label) + '</text></g>';
+      return '<g class="ghit' + (lit ? '' : ' dim') + (n.id === sel ? ' sel' : '') + '" role="button" data-gnode="' + esc(n.id) + '" aria-label="' + esc(n.name) + (n.kind === 'file' ? ', file' : ', topic') + '"><circle class="gnode ' + n.kind + '" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.kind === 'file' ? 18 : 14) + '"/><text class="glab" x="' + n.x + '" y="' + (n.y + 34) + '" text-anchor="middle">' + esc(label) + '</text></g>';
     }).join('');
-    var sn = sel ? g.byId[sel] : null, cap = S.gqOn ? 'Graph question is on. Click a topic, then pick any question of that type.' : 'Click a node to see what it connects to.';
+    var sn = sel ? g.byId[sel] : null, session = openPick(), cap = S.gqOn ? 'Click a topic, then pick any exercise.' : 'Click a node to see what it connects to.';
+    if (session && (session.sec || 0) + (session.t0 ? (Date.now() - session.t0) / 1000 : 0) >= session.time * 60) cap = 'Time is up. ' + cap;
     var list = '';
     if (sn) {
       var r = sn.tid ? C.ratings[sn.tid] : null;
@@ -3155,11 +3485,19 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
         list = bub ? chainBubbleList(bub.id) : chainBubblesHtml();
       } else if (S.gqOn && sn.kind === 'topic') { cap += ' · pick any question'; list = graphQuestionList(sn.tid); }
     }
-    return head + '<div class="gwrap' + (list ? ' asking' : '') + '"><svg class="gsvg" viewBox="0 0 560 560" role="img" aria-label="' + (S.gqOn ? 'Graph of files and topics, question choice on' : 'Graph of files and topics') + '">' + lines + circles + '</svg><div class="gkey"><span><i class="gdot gdf"></i>File</span><span><i class="gdot gdt"></i>Topic</span></div><p class="gcap" role="status">' + cap + '</p>' + list + '</div>';
+    var svg = '<svg class="gsvg" viewBox="0 0 560 560" role="img" aria-label="' + (S.gqOn ? 'Graph of files and topics, question choice on' : 'Graph of files and topics') + '">' + lines + circles + '</svg>';
+    var key = '<div class="gkey"><span><i class="gdot gdf"></i>File</span><span><i class="gdot gdt"></i>Topic</span></div>';
+    if (graphInsideExercise()) {
+      var side = list || '<p class="gcap">Select a topic on the graph. Its questions show here.</p>';
+      return '<div class="gwrap split"><div class="gmain">' + svg + key + '</div><aside class="gside" aria-label="Questions"><p class="gcap" role="status">' + cap + '</p>' + side + '</aside></div>';
+    }
+    return '<div class="gwrap' + (list ? ' asking' : '') + '">' + svg + key + '<p class="gcap" role="status">' + cap + '</p>' + list + '</div>';
   }
+  function graphHtml() { return graphHead() + graphInner(); }
   function graphToggle(on) {
     if (STUDY === 'optimized') return;
     S.gOn = on === undefined ? !S.gOn : !!on; S.gNode = null;
+    if (!S.gOn && openPick()) exTimerPause();
     if (STUDY === 'free') S.gqOn = true;
     var b = $('#b-graph'); if (b) { b.setAttribute('aria-pressed', !!S.gOn); b.classList.toggle('on', !!S.gOn); }
     if (S.gOn && S.exOn) exExit();
@@ -3173,9 +3511,9 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
       var a = o.getAttribute('data-graph');
       if (a === 'close') graphToggle(false);
       else if (a === 'open') { var fid = o.getAttribute('data-fid'); graphToggle(false); openFile(fid); }
-      else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; renderViewer(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
-      else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); renderViewer(); }
-      else if (a === 'bubbles') { S.gqBubble = null; renderViewer(); }
+      else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; graphRefresh(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
+      else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); graphRefresh(); }
+      else if (a === 'bubbles') { S.gqBubble = null; graphRefresh(); }
       else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (chainAskAllowed(qid)) exStartFree(qid); }
     }
   });

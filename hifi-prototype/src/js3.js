@@ -17,7 +17,7 @@
     ed.style.setProperty('--vw', S.vw ? S.vw + 'px' : '55%');
     $('#split').hidden = !!S.vmin;
     $('#b-exit').hidden = !S.focus;
-    var sb = $('#b-slides'); if (sb) { sb.setAttribute('aria-pressed', !S.vmin); sb.setAttribute('title', S.vmin ? 'Show slides' : 'Slides'); sb.setAttribute('aria-label', S.vmin ? 'Show slides' : 'Hide slides'); }
+    var sb = $('#b-slides'); if (sb) { var slideTip = S.vmin ? 'Show slides' : 'Collapse slides'; sb.setAttribute('aria-pressed', !S.vmin); sb.setAttribute('title', slideTip); sb.setAttribute('aria-label', slideTip); sb.setAttribute('data-tip', slideTip); }
   }
   function markCited() {
     var c = C.cited;
@@ -38,6 +38,10 @@
     b.textContent = ex ? 'Continue exercises' : 'Exercise mode';
     b.hidden = STUDY === 'free';
     var g = $('#b-graph'); if (g) g.hidden = STUDY === 'optimized';
+    var inTest = !!(S && S.test);
+    var xb = $('#b-export'); if (xb) xb.hidden = !inTest;
+    var ab = $('#b-appmode'); if (ab) ab.hidden = inTest || !S || !S.started;
+    var who = $('#test-who'); if (who) { who.hidden = !inTest; if (inTest) who.textContent = S.test.email || S.test.name || ''; }
   }
   function offerProblems() {
     var rec = (C.ratings.pq == null ? 0 : C.ratings.pq) < (C.ratings.chain == null ? 0 : C.ratings.chain) ? 'p2' : 'p1';

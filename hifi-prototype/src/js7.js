@@ -13,7 +13,16 @@
   function acctUsers() { try { return JSON.parse(lsGet(UK)) || {}; } catch (e) { return {}; } }
 
   function acctSave() {
-    var em = acctEmail(); if (!em || !S) return;
+    if (!S) return;
+    if (S.test && S.test.email) {
+      try {
+        var tjs = JSON.stringify(S); if (tjs === lastSaved) return;
+        var tests = testAll(); tests[S.test.email] = JSON.parse(tjs); lastSaved = tjs;
+        lsSet(TK, JSON.stringify(tests));
+      } catch (e) { }
+      return;
+    }
+    var em = acctEmail(); if (!em) return;
     var js; try { js = JSON.stringify(S); } catch (e) { return; }
     if (js === lastSaved) return;
     var us = acctUsers(); us[em] = JSON.parse(js); lastSaved = js;
@@ -21,6 +30,7 @@
   }
   function acctClean(s) {
     delete s.dock; delete s.vh; s.focus = false; s.map = false; s.exOn = false; s.gOn = false; s.gNode = null; s.editing = false; delete s.snap;
+    delete s.fileMenu; delete s.chatMenu; delete s.renameFile; delete s.renameChat;
     if (s.ex) { s.ex.t0 = null; s.ex.view = 'ex'; s.ex.busy = false; if (s.ex.res && s.ex.res.pending) { s.ex.res.pending = false; s.ex.res.more = s.ex.plan.length > s.ex.cur + 1; s.ex.res.note = 'Planning was interrupted by a reload.'; } }
     Object.keys(s.courses).forEach(function (k) {
       var c = s.courses[k]; c.loading = 0; c.timers = [];
@@ -65,17 +75,114 @@
     return { r: 'ai', text: 'Hi! You have already taken Calculus I, Linear Algebra and Statistics, so I will not start from zero. Try one of these questions, or ask your own.', acts: starterActs() };
   }
   function acctOut() {
+    try { sessionStorage.removeItem('hifi-test-live'); } catch (e) { }
     acctSave(); lsDel(AK); lastSaved = '';
     S.exOn = false; S.focus = false; setInert(false);
-    $('#login').hidden = false; $('#login-email').value = ''; $('#login-email').focus();
-    $('#intro').hidden = true;
+    showLoginBox(); $('#login-email').value = ''; $('#login-email').focus();
   }
   function acctBoot() {
     REAL = lsGet(RK) === '1'; syncReal();
-    var em = acctEmail();
-    if (em) acctOpen(em); else { $('#intro').hidden = true; $('#login').hidden = false; }
+    var resumed = false;
+    try { var live = sessionStorage.getItem('hifi-test-live'); resumed = !!(live && live !== '1' && testResume(live)); } catch (e) { resumed = false; }
+    if (!resumed) {
+      var em = acctEmail(); if (em) acctOpen(em); else { $('#intro').hidden = true; $('#login').hidden = false; }
+    }
     setInterval(acctSave, 1500);
     window.addEventListener('beforeunload', acctSave);
+  }
+
+  /* Participant test: identified by email. A known email resumes that session.
+     A new email starts a workspace whose topic ratings are all 0.
+     Activity (score changes, uploads, chat questions, exercises) is kept on S.test and exported as JSON. */
+  var TK = 'hifi-tests';
+  function testAll() { try { return JSON.parse(lsGet(TK)) || {}; } catch (e) { return {}; } }
+  function testByEmail(email) {
+    var saved = testAll()[email];
+    return saved && saved.test && saved.courses ? saved : null;
+  }
+  function testSeedLevels() {
+    var ids = Object.keys(TOPIC_DEFS);
+    C.topics = ids.map(function (id) { return TOPIC_DEFS[id]; });
+    ids.forEach(function (id) { C.ratings[id] = 0; C.start[id] = 0; C.last[id] = 0; });
+  }
+  function testEnter() {
+    lastSaved = '';
+    try { sessionStorage.setItem('hifi-test-live', (S.test && S.test.email) || ''); } catch (e) { }
+    dropHci();
+    $('#login').hidden = true; $('#login').removeAttribute('inert');
+    $('#intro').hidden = true;
+    renderAll(); setFocus(false); applyLayout();
+    extractSavedUploads();
+    acctSave();
+  }
+  function testResume(email) {
+    var saved = testByEmail(email); if (!saved) return false;
+    S = acctClean(saved); C = S.courses[S.ctx] || S.courses.calc;
+    if (S.test && !S.test.email) S.test.email = email;
+    testEnter();
+    return true;
+  }
+  function testHint() {
+    var email = ($('#test-email').value || '').trim().toLowerCase(), note = $('#test-saved'), hit = email && /^\S+@\S+$/.test(email) && testByEmail(email);
+    if (!note) return;
+    note.hidden = !hit;
+    note.textContent = hit ? 'This email already has a session. Start will open it.' : '';
+  }
+  function showTestForm() {
+    if (S && !S.test && acctEmail()) acctSave();
+    $('#intro').hidden = true; $('#login').hidden = false;
+    $('#login-box').hidden = true; $('#test-box').hidden = false;
+    var err = $('#test-note'); if (err) err.textContent = '';
+    testHint();
+    var email = $('#test-email'); if (email) email.focus();
+  }
+  function testBack() {
+    $('#test-box').hidden = true; $('#login-box').hidden = false;
+    if (S && S.started && !S.test) { $('#login').hidden = true; $('#intro').hidden = !S.editing; return; }
+    showLoginBox();
+  }
+  function showLoginBox() {
+    $('#test-box').hidden = true; $('#login-box').hidden = false; $('#login').hidden = false; $('#intro').hidden = true;
+  }
+  function testSubmit() {
+    var email = $('#test-email').value.trim().toLowerCase(), note = $('#test-note');
+    if (!email) { note.textContent = 'Enter an email first.'; return; }
+    if (!/^\S+@\S+$/.test(email)) { note.textContent = 'That does not look like an email address.'; return; }
+    if (testByEmail(email)) { testResume(email); return; }
+    var course = $('#test-course').value.trim(), raw = $('#test-years').value.trim(), years = Number(raw);
+    if (!course) { note.textContent = 'Enter a course first.'; return; }
+    if (!/^\d+$/.test(raw)) { note.textContent = 'Enter years of calculus as a whole number, or 0.'; return; }
+    fresh();
+    S.started = true; S.ctx = 'calc'; C = S.courses.calc;
+    S.test = { email: email, course: course, years: years, startedAt: new Date().toISOString(), events: [] };
+    testSeedLevels();
+    C.chats[0].msgs = [{ r: 'ai', text: 'Application mode is on for ' + email + '. Every topic starts at 0 of 10. You can change those ratings, add material, ask a question, or run an exercise. Export activity in the header saves the log and closes this session.' }];
+    testEnter();
+  }
+  function testExport() {
+    if (!S || !S.test) return;
+    var ratings = {};
+    Object.keys(S.courses).forEach(function (k) { var c = S.courses[k]; Object.keys(c.ratings || {}).forEach(function (id) { ratings[id] = { topic: (TOPIC_DEFS[id] && TOPIC_DEFS[id].name) || id, score: c.ratings[id] }; }); });
+    var payload = { email: S.test.email, course: S.test.course, yearsOfCalculus: S.test.years, startedAt: S.test.startedAt, exportedAt: new Date().toISOString(), ratings: ratings, events: S.test.events };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'), safe = String(S.test.email || 'participant').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'participant';
+    a.href = URL.createObjectURL(blob); a.download = 'test-' + safe + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    acctSave();
+    try { sessionStorage.removeItem('hifi-test-live'); } catch (e2) { }
+    lastSaved = '';
+    var back = acctEmail();
+    if (back) acctOpen(back);
+    else { fresh(); showLoginBox(); renderAll(); }
+    toast('Activity exported. Application mode is closed.');
+  }
+  function testLog(type, detail) {
+    if (!S || !S.test) return;
+    var ev = { at: new Date().toISOString(), type: type };
+    if (detail) Object.keys(detail).forEach(function (k) { if (detail[k] !== undefined) ev[k] = detail[k]; });
+    if (ev.topic && TOPIC_DEFS[ev.topic]) ev.topicName = TOPIC_DEFS[ev.topic].name;
+    S.test.events.push(ev);
   }
   function loginSubmit() {
     var v = $('#login-email').value.trim();
@@ -87,14 +194,25 @@
     var t = e.target; if (!t.closest) return;
     if (t.closest('#login-go')) { loginSubmit(); return; }
     if (t.closest('#login-demo')) { acctOpen(DEMO); return; }
+    if (t.closest('#b-appmode')) { showTestForm(); return; }
+    if (t.closest('#test-back')) { testBack(); return; }
+    if (t.closest('#test-go')) { testSubmit(); return; }
+    if (t.closest('#b-export')) { testExport(); return; }
     if (t.closest('#b-signout')) { acctOut(); return; }
   });
-  document.addEventListener('keydown', function (e) { if (e.target.id === 'login-email' && e.key === 'Enter') { e.preventDefault(); loginSubmit(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.id === 'login-email' && e.key === 'Enter') { e.preventDefault(); loginSubmit(); }
+    if ((e.target.id === 'test-email' || e.target.id === 'test-course' || e.target.id === 'test-years') && e.key === 'Enter') { e.preventDefault(); testSubmit(); }
+    if (e.target.id === 'test-years' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && !/\d/.test(e.key)) e.preventDefault();
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'test-email') testHint();
+    if (e.target.id === 'test-years') { var d = e.target.value.replace(/\D/g, ''); if (e.target.value !== d) e.target.value = d; }
+  });
 
   /* ---- real replies ---- */
   function syncReal() {
     var t = $('#real-toggle'); if (t) { t.checked = REAL; t.setAttribute('aria-checked', REAL); }
-    var f = $('.foot'); if (f) f.textContent = REAL ? 'Prototype · chat replies come from the reply agent (real), exercises are scripted' : 'Prototype · scripted answers';
   }
   document.addEventListener('change', function (e) {
     if (e.target.id !== 'real-toggle') return;
@@ -102,10 +220,10 @@
     if (!on) { REAL = false; realWait = null; lsSet(RK, '0'); syncReal(); toast('Scripted answers are back.'); return; }
     fetch('/log', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       if (typeof d.text !== 'string') throw 0;
-      REAL = true; lsSet(RK, '1'); syncReal(); toast('Real replies are on. A reply agent must be running.');
+      REAL = true; lsSet(RK, '1'); syncReal(); toast('Local agent replies are on. A reply agent must be running.');
     }).catch(function () {
       REAL = false; lsSet(RK, '0'); syncReal();
-      toast('Real replies need the Node server. Run: node server.js');
+      toast('Local agent replies need the Node server. Run: node server.js');
     });
   });
   function notesFor() {
@@ -123,7 +241,7 @@
   function realAsk(question) {
     var ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
-    var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Real replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
+    var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Local agent replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
     fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notesFor() }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
@@ -167,11 +285,12 @@
       if (!/\.pdf$/i.test(file.name)) { refused++; return; }
       if (C.files.some(function (f) { return f.name === file.name; })) { dup++; return; }
       var def = knownDef(file.name);
-      if (def && !C.pdfDemo) { addFile(def); added++; return; }          /* a known lecture keeps its slides and topics */
+      if (def && !C.pdfDemo) { addFile(def, 'upload'); added++; return; }          /* a known lecture keeps its slides and topics */
       var f = { id: 'f' + C.nid++, defId: null, name: file.name, short: shortName(file.name), mb: (file.size / 1048576).toFixed(1), pages: null, kind: 'pdf', url: null, blobKey: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), slides: [], topics: [], status: 'added', pct: 100 };
       blobPut(f.blobKey, file).catch(function () { toast('This browser could not keep ' + file.name + ' for later. It will open now but not after a reload.'); });
       BURL[f.blobKey] = URL.createObjectURL(file);
       C.files.push(f); last = f; added++;
+      testLog('upload', { name: file.name, source: 'upload' });
       extractUpload(f, file);
     });
     if (refused) toast('Please choose a PDF.');
