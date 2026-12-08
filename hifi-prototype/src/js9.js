@@ -5,11 +5,14 @@
      An uploaded PDF the prototype does not know is a node with no links. The graph replaces the document column only. */
   var TOPIC_LINKS = [['chain', 'basic'], ['tangent', 'basic'], ['optim', 'tangent']];
   function openPick() { return S.ex && S.ex.way === 'open' && S.ex.phase === 'run' ? S.ex : null; }
-  function topicAllowed(id) { var s = openPick(); return !s || !!s.topics[id]; }
-  function srcAllowed(e) { var s = openPick(); return !s || !s.source || s.source === 'both' || e.src === s.source; }
+  /* The exercise graph is limited to the open-view topics. The graph in the main column stays the full map. */
+  function sessionScope() { return graphInsideExercise() ? openPick() : null; }
+  function topicAllowed(id) { var s = sessionScope(); return !s || !!s.topics[id]; }
+  function srcAllowed(e) { var s = sessionScope(); return !s || !s.source || s.source === 'both' || e.src === s.source; }
   function graphModel() {
-    var files = C.files.filter(function (f) { return f.status === 'added' && (!openPick() || (f.topics || []).some(topicAllowed)); });
-    var topics = C.topics.filter(function (t) { return topicAllowed(t.id); });
+    var session = sessionScope();
+    var files = C.files.filter(function (f) { return f.status === 'added' && (!session || (f.topics || []).some(topicAllowed)); });
+    var topics = C.topics.filter(function (t) { return !session || topicAllowed(t.id); });
     var nodes = files.map(function (f) { return { id: 'file:' + f.id, kind: 'file', name: f.name, fid: f.id }; })
       .concat(topics.map(function (t) { return { id: 'topic:' + t.id, kind: 'topic', name: t.name, tid: t.id }; }));
     var ids = {}; nodes.forEach(function (n) { ids[n.id] = n; });
@@ -38,15 +41,15 @@
   function graphHead() {
     var topic = graphQuestionNode();
     var on = !!S.gqOn && !!topic;
-    var qbtn = STUDY === 'free' ? '' : '<button type="button" class="btn small' + (on ? ' on' : '') + '" data-graph="questions" aria-pressed="' + (on ? 'true' : 'false') + '"' + (topic ? '' : ' disabled title="Select a topic first"') + '>Graph question</button>';
+    var qbtn = STUDY_ON || STUDY === 'free' ? '' : '<button type="button" class="btn small' + (on ? ' on' : '') + '" data-graph="questions" aria-pressed="' + (on ? 'true' : 'false') + '"' + (topic ? '' : ' disabled title="Select a topic first"') + '>Graph question</button>';
     var clock = openPick() ? '<span class="soft small" id="exclock">' + exClockText() + '</span>' : '';
     return '<div class="vhead ghead"><div class="gtitle">Graph</div>' + clock + '<div class="vtools">' +
       qbtn +
-      '<button type="button" class="btn small" data-graph="close">Close</button></div></div>';
+      (STUDY_ON ? '' : '<button type="button" class="btn small" data-graph="close">Close</button>') + '</div></div>';
   }
   /* A study link opens one module and leaves the other one out. */
   function openStudyModule() {
-    if (!STUDY || !S || !S.started) return;
+    if (STUDY_ON || !STUDY || !S || !S.started) return;
     if (STUDY === 'optimized') {
       S.gqOn = false;
       if (!S.exOn) exOpen();
@@ -67,14 +70,7 @@
     while (n < b.ids.length && done[b.ids[n]]) n++;
     return n;
   }
-  function chainAskAllowed(qid) {
-    for (var i = 0; i < CHAIN_BUBBLES.length; i++) {
-      var at = CHAIN_BUBBLES[i].ids.indexOf(qid);
-      if (at < 0) continue;
-      return at <= chainDoneCount(CHAIN_BUBBLES[i]);
-    }
-    return true;
-  }
+  function chainAskAllowed() { return true; }
   function chainBubblesHtml() {
     return '<div class="gqbubbles">' + CHAIN_BUBBLES.map(function (b) {
       var n = chainDoneCount(b), label = n >= b.ids.length ? b.ids.length + ' of ' + b.ids.length : 'q' + (n + 1) + ' of ' + b.ids.length;
@@ -88,11 +84,9 @@
     var rows = b.ids.map(function (qid, i) {
       var e = xById(qid);
       if (!e || !srcAllowed(e)) return '';
-      var state = i < n ? 'done' : i === n ? 'next' : 'locked';
-      var btn = state === 'locked'
-        ? '<button type="button" class="btn small" disabled>Locked</button>'
-        : '<button type="button" class="btn small' + (state === 'done' ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (state === 'done' ? 'Do again' : 'Do this') + '</button>';
-      return '<div class="gqitem ' + state + '" role="listitem"><span class="gqnum">q' + (i + 1) + '</span><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (state === 'done' ? ' · done' : '') + '</span>' + btn + '</div>';
+      var state = i < n ? 'done' : 'next';
+      var btn = (STUDY_ON && state === 'done') ? '' : '<button type="button" class="btn small' + (state === 'done' ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (state === 'done' ? 'Do again' : 'Do this') + '</button>';
+      return '<div class="gqitem ' + state + '" role="listitem"><span class="gqnum">q' + (i + 1) + '</span><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (state === 'done' ? ' · done' : '') + '</span>' + btn + '</div>';
     }).join('');
     return '<div class="gqback"><button type="button" class="btn small" data-graph="bubbles">All types</button></div><div class="gqlist ordered" role="list" aria-label="' + esc(b.name) + ', questions in order">' + rows + '</div>';
   }
@@ -103,7 +97,8 @@
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
       var was = done[e.id];
-      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (was ? ' · done' : '') + '</span><button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button></div>';
+      var btn = (STUDY_ON && was) ? '' : '<button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button>';
+      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span>' + btn + '</div>';
     }).join('') + '</div>';
   }
   function graphInner() {
@@ -121,8 +116,8 @@
     var list = '';
     if (sn) {
       var r = sn.tid ? C.ratings[sn.tid] : null;
-      cap = '<b>' + esc(sn.name) + '</b>' + (sn.kind === 'topic' ? ' · ' + (r == null ? 'not rated' : 'rated ' + fmt(r) + '/10') : ' · file') + (sn.kind === 'file' ? ' <button class="btn small" data-graph="open" data-fid="' + sn.fid + '">Open file</button>' : '');
-      if (S.gqOn && sn.kind === 'topic' && sn.tid === 'chain') {
+      cap = '<b>' + esc(sn.name) + '</b>' + (STUDY_ON ? '' : (sn.kind === 'topic' ? ' · ' + (r == null ? 'not rated' : 'rated ' + fmt(r) + '/10') : ' · file')) + (sn.kind === 'file' && !STUDY_ON ? ' <button class="btn small" data-graph="open" data-fid="' + sn.fid + '">Open file</button>' : '');
+      if (S.gqOn && sn.kind === 'topic' && sn.tid === 'chain' && !STUDY_ON) {
         var bub = S.gqBubble && chainBubbleById(S.gqBubble);
         cap += bub ? ' · ' + esc(bub.name) : ' · choose a type';
         list = bub ? chainBubbleList(bub.id) : chainBubblesHtml();
@@ -138,7 +133,7 @@
   }
   function graphHtml() { return graphHead() + graphInner(); }
   function graphToggle(on) {
-    if (STUDY === 'optimized') return;
+    if (STUDY_ON || STUDY === 'optimized') return;
     S.gOn = on === undefined ? !S.gOn : !!on; S.gNode = null;
     if (!S.gOn && openPick()) exTimerPause();
     if (STUDY === 'free') S.gqOn = true;
@@ -148,7 +143,7 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return; var o;
-    if (t.closest('#b-graph')) { if (STUDY === 'optimized') return; graphToggle(); return; }
+    if (t.closest('#b-graph')) { if (STUDY_ON || STUDY === 'optimized') return; graphToggle(); return; }
     if ((o = t.closest('[data-gnode]'))) { graphSelect(o.getAttribute('data-gnode')); return; }
     if ((o = t.closest('[data-graph]'))) {
       var a = o.getAttribute('data-graph');
@@ -157,7 +152,7 @@
       else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; graphRefresh(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
       else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); graphRefresh(); }
       else if (a === 'bubbles') { S.gqBubble = null; graphRefresh(); }
-      else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (chainAskAllowed(qid)) exStartFree(qid); }
+      else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (STUDY_ON && S.gqDone && S.gqDone[qid]) return; if (STUDY_ON || chainAskAllowed(qid)) exStartFree(qid); }
     }
   });
   document.addEventListener('keydown', function (e) {

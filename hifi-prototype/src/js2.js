@@ -695,11 +695,13 @@
     var r = e.target;
     if (r.matches && r.matches('input[type=range][data-rt]')) {
       r.classList.remove('untouched'); r.style.setProperty('--p', (r.value * 10) + '%');
-      var rd = $('#rd-' + r.getAttribute('data-rt')); if (rd) rd.textContent = r.value;
+      var rd = $('#rd-' + r.getAttribute('data-rt')); if (rd) rd.textContent = fmt(+r.value);
+      if (STUDY_ON && S && S.studyRate) { var go = $('#study-rate-go'); if (go) go.disabled = !!$$('#exview input[type=range][data-rt].untouched').length; }
     }
   });
   document.addEventListener('keydown', function (e) {
     var t = e.target;
+    if (e.key === 'Escape' && STUDY_ON) { e.preventDefault(); return; }
     if (e.key === 'Escape' && $('#ov')) { closeModal(); return; }
     if (e.key === 'Tab' && $('#ov')) {
       var fs = $$('#ov button:not(:disabled), #ov input:not(:disabled), #ov [href]').filter(function (x) { return x.offsetParent !== null; });

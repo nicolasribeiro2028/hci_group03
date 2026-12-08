@@ -126,9 +126,19 @@
   };
   var POLICY_ID = (/[?&]policy=([a-z0-9_-]+)/i.exec(QS) || [])[1];
   if (!POLICY_ID || !HELP_POLICIES[POLICY_ID]) POLICY_ID = 'adaptive';
-  /* Study assignment. ?condition=optimized opens Exercise mode. ?condition=free opens Graph question. No parameter leaves both available. */
+  /* Study assignment. ?condition=optimized opens Exercise mode. ?condition=free opens Graph question. No parameter leaves both available.
+     ?study is the pilot frame (prototype-requirements.md). condition, set, pid, round and demo stay separate, so a plain ?condition link is unchanged. */
   var STUDY = (/[?&]condition=(optimized|free)/i.exec(QS) || [])[1];
   if (STUDY) STUDY = STUDY.toLowerCase();
+  var STUDY_ON = /(?:^|[?&])study(?:[=&]|$)/.test(QS);
+  if (STUDY_ON) document.body.classList.add('study');
+  var STUDY_PID = decodeURIComponent((/[?&]pid=([^&]*)/i.exec(QS) || [])[1] || '').replace(/\+/g, ' ').trim();
+  var STUDY_SET = (/[?&]set=([12])/.exec(QS) || [])[1] || '';
+  var STUDY_ROUND = (/[?&]round=(\d+)/.exec(QS) || [])[1] || '';
+  var STUDY_DEMO = /(?:^|[?&])demo(?:=1|=true|=|&|$)/.test(QS);
+  var STUDY_SETS = { '1': ['pq', 'chain'], '2': ['tangent', 'optim'] };
+  var STUDY_TOPICS = STUDY_SETS[STUDY_SET] ? STUDY_SETS[STUDY_SET].slice() : [];
+  var STUDY_TOPIC_IDS = ['basic', 'pq', 'chain', 'tangent', 'optim'];
   function bandOf(r) { return r == null ? 'mid' : r <= 3 ? 'low' : r <= 6 ? 'mid' : 'high'; }
   function policyCell(r, diff) { return JSON.parse(JSON.stringify(HELP_POLICIES[POLICY_ID].cells[bandOf(r)][diff])); }
   function nextLevelOf(m) { return m.cell.levels.filter(function (l) { return l > m.level; })[0] || null; }

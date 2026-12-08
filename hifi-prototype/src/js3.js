@@ -36,11 +36,11 @@
     var b = $('#b-practice'); if (!b) return;
     var ex = S.ex && S.ex.phase === 'run' && S.ex.ctx === S.ctx;
     b.textContent = ex ? 'Continue exercises' : 'Exercise mode';
-    b.hidden = STUDY === 'free';
-    var g = $('#b-graph'); if (g) g.hidden = STUDY === 'optimized';
+    b.hidden = STUDY_ON || STUDY === 'free';
+    var g = $('#b-graph'); if (g) g.hidden = STUDY_ON || STUDY === 'optimized';
     var inTest = !!(S && S.test);
-    var xb = $('#b-export'); if (xb) xb.hidden = !inTest;
-    var ab = $('#b-appmode'); if (ab) ab.hidden = inTest || !S || !S.started;
+    var xb = $('#b-export'); if (xb) xb.hidden = STUDY_ON || !inTest;
+    var ab = $('#b-appmode'); if (ab) ab.hidden = STUDY_ON || inTest || !S || !S.started;
     var who = $('#test-who'); if (who) { who.hidden = !inTest; if (inTest) who.textContent = S.test.email || S.test.name || ''; }
   }
   function offerProblems() {
@@ -75,6 +75,7 @@
 
   document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('.mk')) e.preventDefault(); });
   document.addEventListener('keydown', function (e) {
+    if (STUDY_ON) return;
     if (!(e.metaKey || e.ctrlKey) || e.altKey || $('#ov') || $('#intro') && !$('#intro').hidden) return;
     if (e.key === 'b' || e.key === 'B') { e.preventDefault(); S.side = S.side ? null : 'all'; renderLeft(); }
     else if (e.key === '\\') { e.preventDefault(); S.vmin = !S.vmin; renderViewer(); }
@@ -90,7 +91,7 @@
     }
     if (e.target.closest && e.target.closest('#b-exit')) { setFocus(false); return; }
     if (e.target.closest && e.target.closest('#b-practice')) {
-      if (STUDY === 'free') return;
+      if (STUDY_ON || STUDY === 'free') return;
       if (S.exOn) { exExit(); return; }
       exOpen();
     }

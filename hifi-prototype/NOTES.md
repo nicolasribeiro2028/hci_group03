@@ -77,7 +77,7 @@ Claude (Sonnet 5.5, Claude Code) restructured the front end, wrote the CSS and J
 
 ## Online copy (Vercel) with Gurobi
 - The same page can be hosted as a static site plus one Python function: `api/plan.py` runs `solver/plan.py` (Gurobi) and `vercel.json` rewrites `/plan` to it. The page already asks `/plan`, so Exercise mode uses Gurobi on the link too. If the function fails the page falls back to its own search.
-- The pip Gurobi licence is size limited, for non-production use, and expires 2026-11-23 for the version used here. After that date the link uses the in-page search until a licence (for example the free academic WLS one) is set up.
+- The 2026-11-23 expiry note for the pip Gurobi licence is outdated. On the study laptop, `./run.sh` runs Gurobi and that licence is valid until 2028-11-29. If `/plan` fails, the page falls back to the in-page search. The study log records `gurobi` or `search` on every planned path.
 
 ## Update: real time and the full path during a session
 - **Time is measured.** The clock counts only the time the student spends working on an exercise (it stops while the result or the full path is shown, when Exercise mode is closed, or when the tab is hidden). The session clock shows `m:ss of N min`. The minutes written on a stop are estimates.
@@ -98,3 +98,22 @@ Claude (Sonnet 5.5, Claude Code) restructured the front end, wrote the CSS and J
 - **Ratings change only at the end.** During the session the planner keeps adapting from the results (that is the hidden estimate), but the self-assessment bars do not move. On the end screen each topic gets a suggested change and the student answers "Yes, update" or "No, keep". A correct answer counts more the harder the exercise is compared with the current rating; the change is at most +1.5 per topic and session, in steps of 0.5. The difficulty numbers come from the made-up exercise bank.
 - **End screen:** stats count up and stars pop one by one. The self-rating slider moves in steps of 0.5.
 - **Graph question mode** (`?condition=free`) uses the same result banner, without a rating change.
+
+## Update: user study links
+
+Open each link in a private window. Rate in that same window before round 1, then open the round links there. `?study` hides the chat, the sidebar, Real replies, `?dev` details, and the buttons that leave the round. Escape does not leave the round.
+
+**G1** (pilot code PP1). Round 1 is condition A on set 1 (product and quotient, chain rule). Round 2 is condition B on set 2 (tangent lines, optimization).
+
+- Rate: `http://localhost:8765/?study&pid=PP1`
+- Demo, one basic-rules exercise, no round: `http://localhost:8765/?study&pid=PP1&demo=1`
+- Round 1: `http://localhost:8765/?study&pid=PP1&condition=optimized&set=1&round=1`
+- Round 2: `http://localhost:8765/?study&pid=PP1&condition=free&set=2&round=2`
+
+**G2** (pilot code PP2). Round 1 is condition B on set 2. Round 2 is condition A on set 1.
+
+- Rate: `http://localhost:8765/?study&pid=PP2`
+- Round 1: `http://localhost:8765/?study&pid=PP2&condition=free&set=2&round=1`
+- Round 2: `http://localhost:8765/?study&pid=PP2&condition=optimized&set=1&round=2`
+
+When the clock ends, the screen says **Ended exercise**. **Export log** downloads `PP1_round1_optimized_set1.json` and does not clear the ratings or the round. The file header has `pid`, `condition`, `set`, `round`, `ratings`, `solver` (`gurobi` or `search`) and `startedAt`. Each event has `t` in milliseconds from the round start: `round_start`, `round_end`, `exercise_opened`, `answer_checked`, `hint`, `solution`, `skip`, `exercise_finished`, `click`, and on condition A `path_replanned` (the exercise ids and the solver for that path, including the first path).
