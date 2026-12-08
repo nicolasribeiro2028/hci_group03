@@ -853,7 +853,7 @@
     var next = S.ex && S.ex.study
       ? '<button class="btn dark exbigbtn" data-ex="export-log">Export log</button>'
       : '<button class="btn" style="height:44px" data-ex="exit">Back to chat</button>';
-    return exHead('') + '<div class="exbody"><div class="excard narrow center"><div class="extrophy" aria-hidden="true">⚑</div><h3 class="exbig">Ended exercise</h3><p class="soft">The time for this exercise is over.</p><div class="row" style="gap:8px;margin-top:18px;justify-content:center">' + next + '</div></div></div>';
+    return exHead('') + '<div class="exbody"><div class="excard narrow center"><div class="extrophy" aria-hidden="true">⚑</div><h3 class="exbig">Time is up</h3><p class="soft">This round is over.</p><div class="row" style="gap:8px;margin-top:18px;justify-content:center">' + next + '</div></div></div>';
   }
   function exRender(keepFocus) {
     if (S && S.studyRate) { document.body.classList.remove('ex-on'); return; }
