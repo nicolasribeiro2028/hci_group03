@@ -33,22 +33,30 @@ Each participant gets a code and a group before the session. The group sets whic
 ## Materials
 
 - A laptop with the prototype running locally (`./run.sh` in `hifi-prototype/`), a mouse, and a charger.
-- The study links for the participant, written out on the observation sheet before the session (examples for the pilot are in `hifi-prototype/NOTES.md`). Condition A is `condition=optimized` and condition B is `condition=free`:
-  - Self-rating: `http://localhost:8765/?study&pid=<code>`
-  - Demo: `http://localhost:8765/?study&pid=<code>&demo=1`
-  - Each round: `http://localhost:8765/?study&pid=<code>&condition=<optimized or free>&set=<1 or 2>&round=<1 or 2>`
+- The study links of the participant (see Before each session).
 - The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). The form stops at a "Please stop here" page before each round. At the first one the facilitator selects the group, and the form then shows the post-test of the right topic set after each round. The form is created with `create-form.gs` in this folder (instructions at the top of the file).
 - Paper and a pen for the participant during the tests. No calculator, phone or app is used during the tests.
 - The observation sheet (Appendix F), on paper or on a second device.
 
 ## Before each session
 
-1. Book a quiet room for 45 minutes.
-2. Start the prototype and check that it opens. Close all other tabs and notifications.
-3. Check that the participant code, the group and the study links are filled in on the observation sheet.
-4. Open the form in a new, empty response and type the participant code. The group is selected later, at the first "Please stop here" page.
-5. Open one new private browser window for this participant and use it for every link of the session. A new window loads no earlier data, and keeping the same window keeps the self-ratings (session script, step 3) for both rounds. Close the window only after the session.
-6. Put the paper and the pen next to the laptop.
+1. Take the participant's code and group from the participant assignment table, for example P01 and G1.
+2. On the laptop, open a terminal, go to the `hifi-prototype` folder of the repository and run `./run.sh`. Keep the terminal open during the whole session.
+3. Open one new private browser window and use only this window for the whole session. It starts without data from earlier participants and keeps the self-ratings for both rounds.
+4. In the first tab, open the self-rating link `http://localhost:8765/?study&pid=<code>`, with the participant's code instead of `<code>`. Check that the "Rate your knowledge" page appears.
+5. In a second tab, open the [study form](https://docs.google.com/forms/d/e/1FAIpQLSfy44Xwvz9lIxeLlOMD6OwTwe_UoUhkgixVJWtjvWNu20frlA/viewform) and type the participant code on the first page.
+6. In a third tab, open the demo link `http://localhost:8765/?study&pid=<code>&demo=1`. Its time bar starts counting when it opens, so it is reloaded just before the demo (session script, step 5).
+
+The two round links are **not** opened during setup, because the 7-minute clock of a round starts as soon as its link opens. Each one is opened later in the same window, right after reading the instructions of that round (session script, steps 6 and 7). The round links also start with `http://localhost:8765/?study&pid=<code>` and add the part for the participant's group (condition A is `optimized`, condition B is `free`):
+
+| Group | Round 1                              | Round 2                              |
+| ----- | ------------------------------------ | ------------------------------------ |
+| G1    | `&condition=optimized&set=1&round=1` | `&condition=free&set=2&round=2`      |
+| G2    | `&condition=free&set=2&round=1`      | `&condition=optimized&set=1&round=2` |
+| G3    | `&condition=optimized&set=2&round=1` | `&condition=free&set=1&round=2`      |
+| G4    | `&condition=free&set=1&round=1`      | `&condition=optimized&set=2&round=2` |
+
+For example, the round 1 link of P01 in group G1 is `http://localhost:8765/?study&pid=P01&condition=optimized&set=1&round=1`.
 
 ## Session script
 
@@ -70,7 +78,7 @@ The participant fills in Appendix B.
 
 ### Step 3: Self-rating in the app (1 min)
 
-The facilitator opens the self-rating link in the participant's window.
+The facilitator switches to the first tab, where the self-rating page is already open.
 
 **Say:** "This is the app. Please rate how well you know each of these topics, from 0 to 10. There is no right answer, just give your honest guess. Please move every slider, even if your answer is 0."
 
@@ -84,7 +92,7 @@ The participant answers the pre-test of both topic sets (Appendix C). The facili
 
 ### Step 5: Demo of the exercise screen (1 min)
 
-The facilitator opens the demo link, which shows one exercise on basic derivative rules that belongs to neither topic set, and shows it while saying:
+The facilitator switches to the third tab and reloads it (Cmd + R on a Mac, Ctrl + R on Windows), so that the time bar starts at 0. The demo shows one exercise on basic derivative rules that belongs to neither topic set. The facilitator shows it while saying:
 
 **Say:** "In both rounds you will practise on this screen. You type your answer here, the buttons above help you write powers and brackets, and Check tells you whether it is right. If you are stuck you can ask for a Hint, see the Solution, or Skip the exercise. The bar at the top shows how much of the 7 minutes has passed, and your stars for finished exercises appear above it."
 
