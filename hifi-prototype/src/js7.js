@@ -80,7 +80,89 @@
     S.exOn = false; S.focus = false; setInert(false);
     showLoginBox(); $('#login-email').value = ''; $('#login-email').focus();
   }
+  /* Pilot ratings live under the participant code, separate from chats and sessions. A round link in the same browser reads them. */
+  var STUDY_RATE_KEY = 'hifi-study-ratings';
+  function studyRatesAll() { try { return JSON.parse(lsGet(STUDY_RATE_KEY)) || {}; } catch (e) { return {}; } }
+  function studyRatesLoad(pid) { var all = studyRatesAll()[pid]; return all && typeof all === 'object' ? all : null; }
+  function studyRatesSave(pid, ratings) { var all = studyRatesAll(); all[pid] = ratings; lsSet(STUDY_RATE_KEY, JSON.stringify(all)); }
+  function studyRatingsComplete(ratings) {
+    return !!ratings && STUDY_TOPIC_IDS.every(function (id) { return typeof ratings[id] === 'number' && ratings[id] >= 0 && ratings[id] <= 10; });
+  }
+  function studySeedMaterial() {
+    S.started = true;
+    S.ctx = 'calc';
+    C = S.courses.calc;
+    FILE_DEFS.calc.forEach(function (d) {
+      if (C.files.some(function (f) { return f.defId === d.id; })) return;
+      C.files.push({ id: 'f' + C.nid++, defId: d.id, name: d.name, short: d.short, mb: d.mb, pages: d.pages, kind: d.kind, preview: d.preview, slides: d.slides.slice(), topics: d.topics.slice(), status: 'added', pct: 100 });
+    });
+    C.topics = STUDY_TOPIC_IDS.map(function (id) { return TOPIC_DEFS[id]; });
+    C.tabs = [];
+    C.active = null;
+    var saved = studyRatesLoad(STUDY_PID);
+    if (!saved) return;
+    STUDY_TOPIC_IDS.forEach(function (id) {
+      if (typeof saved[id] === 'number') { C.ratings[id] = saved[id]; C.start[id] = saved[id]; C.last[id] = 0; }
+    });
+  }
+  function studyFail(msg) {
+    var v = $('#exview'); if (!v) return;
+    v.hidden = false;
+    v.innerHTML = '<div class="exbody"><div class="excard narrow center"><h3 class="exbig">' + esc(msg) + '</h3></div></div>';
+  }
+  function studyRateHtml(thenRound) {
+    var rows = STUDY_TOPIC_IDS.map(function (id) {
+      var t = TOPIC_DEFS[id], r = C.ratings[id], set = typeof r === 'number';
+      return '<div class="lrow"><div class="nm">' + esc(t.name) + '</div><div class="sl"><input type="range" min="0" max="10" step="0.5" value="' + (set ? r : 0) + '" data-rt="' + id + '" class="' + (set ? '' : 'untouched') + '" aria-label="' + esc(t.name) + '">' + ticksHtml() + '</div><div class="rd" id="rd-' + id + '">' + (set ? fmt(r) : '–') + '</div></div>';
+    }).join('');
+    var ready = studyRatingsComplete(C.ratings);
+    return '<div class="exh"><div><h2 tabindex="-1">Rate your knowledge</h2><p class="soft small">0 means never seen it. 10 means you could explain it. Every topic needs a rating.</p></div></div>' +
+      '<div class="exbody"><div class="excard"><div class="legend"><span>0 = never seen it</span><span>10 = could explain it</span></div><div class="list">' + rows + '</div>' +
+      '<p class="exwarn" id="study-rate-note" role="alert" style="margin:12px 0 0"></p>' +
+      '<div class="row" style="margin-top:18px"><button class="btn dark exbigbtn" id="study-rate-go" ' + (ready ? '' : 'disabled') + '>' + (thenRound ? 'Continue' : 'Save ratings') + '</button></div></div></div>';
+  }
+  function studyShowRate(thenRound) {
+    S.studyRate = true;
+    S.studyAfterRate = !!thenRound;
+    S.exOn = false;
+    var v = $('#exview'); if (!v) return;
+    v.hidden = false;
+    v.innerHTML = studyRateHtml(!!thenRound);
+    $$('#exview input[type=range]').forEach(function (r) { r.style.setProperty('--p', (r.value * 10) + '%'); });
+  }
+  function studySaveRatings() {
+    var note = $('#study-rate-note'), ratings = {}, missing = false;
+    $$('#exview input[type=range][data-rt]').forEach(function (r) {
+      if (r.classList.contains('untouched')) { missing = true; return; }
+      ratings[r.getAttribute('data-rt')] = +r.value;
+    });
+    if (missing || !studyRatingsComplete(ratings)) { if (note) note.textContent = 'Move every slider, including the ones that stay at 0.'; return; }
+    STUDY_TOPIC_IDS.forEach(function (id) { C.ratings[id] = ratings[id]; C.start[id] = ratings[id]; C.last[id] = 0; });
+    studyRatesSave(STUDY_PID, ratings);
+    S.studyRate = false;
+    if (S.studyAfterRate) { S.studyAfterRate = false; studyStartRound(); return; }
+    var v = $('#exview');
+    if (v) v.innerHTML = '<div class="exh"><div><h2>Ratings saved</h2><p class="soft small">Saved for ' + esc(STUDY_PID) + '. Open the round link in this same browser.</p></div></div><div class="exbody"><div class="excard narrow center"><h3 class="exbig">Ratings saved</h3><p class="soft">The round uses these ratings. They stay as you set them.</p></div></div>';
+  }
+  function studyBoot() {
+    fresh();
+    document.body.classList.add('study');
+    $('#login').hidden = true;
+    $('#intro').hidden = true;
+    if (!STUDY_PID) { renderAll(); studyFail('This study link needs a participant code (pid).'); return; }
+    studySeedMaterial();
+    renderAll();
+    setFocus(false);
+    applyLayout();
+    if (STUDY_DEMO && !STUDY) { studyStartDemo(); return; }
+    if (!STUDY) { studyShowRate(false); return; }
+    if (!STUDY_SET || !STUDY_TOPICS.length) { studyFail('This study link needs set=1 or set=2.'); return; }
+    if (!STUDY_ROUND) { studyFail('This study link needs a round number (round).'); return; }
+    if (!studyRatingsComplete(C.ratings)) { studyShowRate(true); return; }
+    studyStartRound();
+  }
   function acctBoot() {
+    if (STUDY_ON) { studyBoot(); return; }
     REAL = lsGet(RK) === '1'; syncReal();
     var resumed = false;
     try { var live = sessionStorage.getItem('hifi-test-live'); resumed = !!(live && live !== '1' && testResume(live)); } catch (e) { resumed = false; }
@@ -198,6 +280,7 @@
     if (t.closest('#test-back')) { testBack(); return; }
     if (t.closest('#test-go')) { testSubmit(); return; }
     if (t.closest('#b-export')) { testExport(); return; }
+    if (t.closest('#study-rate-go')) { studySaveRatings(); return; }
     if (t.closest('#b-signout')) { acctOut(); return; }
   });
   document.addEventListener('keydown', function (e) {

@@ -404,3 +404,9 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
 .exrate2 { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line2); text-align: left; }
 .exrwhy, .exrsum { margin: 0; } .exrsum.ok { color: #14532d; font-weight: 600; }
 .exrask { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+
+/* Pilot frame: one full-screen practice surface. Chat, sidebar and the buttons that leave the round stay hidden. */
+body.study #intro, body.study #login, body.study #left, body.study #chat, body.study #viewer, body.study #split, body.study .top, body.study .rtog, body.study .exdev, body.study .exdevbox { display: none !important; }
+body.study { overflow: hidden; }
+body.study #app, body.study .mainc, body.study .ws, body.study #editor { height: 100%; min-width: 0; }
+body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; }

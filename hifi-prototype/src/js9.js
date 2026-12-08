@@ -46,7 +46,7 @@
   }
   /* A study link opens one module and leaves the other one out. */
   function openStudyModule() {
-    if (!STUDY || !S || !S.started) return;
+    if (STUDY_ON || !STUDY || !S || !S.started) return;
     if (STUDY === 'optimized') {
       S.gqOn = false;
       if (!S.exOn) exOpen();
@@ -92,7 +92,7 @@
       var btn = state === 'locked'
         ? '<button type="button" class="btn small" disabled>Locked</button>'
         : '<button type="button" class="btn small' + (state === 'done' ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (state === 'done' ? 'Do again' : 'Do this') + '</button>';
-      return '<div class="gqitem ' + state + '" role="listitem"><span class="gqnum">q' + (i + 1) + '</span><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (state === 'done' ? ' · done' : '') + '</span>' + btn + '</div>';
+      return '<div class="gqitem ' + state + '" role="listitem"><span class="gqnum">q' + (i + 1) + '</span><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (state === 'done' ? ' · done' : '') + '</span>' + btn + '</div>';
     }).join('');
     return '<div class="gqback"><button type="button" class="btn small" data-graph="bubbles">All types</button></div><div class="gqlist ordered" role="list" aria-label="' + esc(b.name) + ', questions in order">' + rows + '</div>';
   }
@@ -103,7 +103,7 @@
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
       var was = done[e.id];
-      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">2 min' + (was ? ' · done' : '') + '</span><button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button></div>';
+      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span><button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button></div>';
     }).join('') + '</div>';
   }
   function graphInner() {
@@ -121,8 +121,8 @@
     var list = '';
     if (sn) {
       var r = sn.tid ? C.ratings[sn.tid] : null;
-      cap = '<b>' + esc(sn.name) + '</b>' + (sn.kind === 'topic' ? ' · ' + (r == null ? 'not rated' : 'rated ' + fmt(r) + '/10') : ' · file') + (sn.kind === 'file' ? ' <button class="btn small" data-graph="open" data-fid="' + sn.fid + '">Open file</button>' : '');
-      if (S.gqOn && sn.kind === 'topic' && sn.tid === 'chain') {
+      cap = '<b>' + esc(sn.name) + '</b>' + (STUDY_ON ? '' : (sn.kind === 'topic' ? ' · ' + (r == null ? 'not rated' : 'rated ' + fmt(r) + '/10') : ' · file')) + (sn.kind === 'file' && !STUDY_ON ? ' <button class="btn small" data-graph="open" data-fid="' + sn.fid + '">Open file</button>' : '');
+      if (S.gqOn && sn.kind === 'topic' && sn.tid === 'chain' && !STUDY_ON) {
         var bub = S.gqBubble && chainBubbleById(S.gqBubble);
         cap += bub ? ' · ' + esc(bub.name) : ' · choose a type';
         list = bub ? chainBubbleList(bub.id) : chainBubblesHtml();
@@ -138,7 +138,7 @@
   }
   function graphHtml() { return graphHead() + graphInner(); }
   function graphToggle(on) {
-    if (STUDY === 'optimized') return;
+    if (STUDY_ON || STUDY === 'optimized') return;
     S.gOn = on === undefined ? !S.gOn : !!on; S.gNode = null;
     if (!S.gOn && openPick()) exTimerPause();
     if (STUDY === 'free') S.gqOn = true;
@@ -148,7 +148,7 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return; var o;
-    if (t.closest('#b-graph')) { if (STUDY === 'optimized') return; graphToggle(); return; }
+    if (t.closest('#b-graph')) { if (STUDY_ON || STUDY === 'optimized') return; graphToggle(); return; }
     if ((o = t.closest('[data-gnode]'))) { graphSelect(o.getAttribute('data-gnode')); return; }
     if ((o = t.closest('[data-graph]'))) {
       var a = o.getAttribute('data-graph');
@@ -157,7 +157,7 @@
       else if (a === 'questions') { if (STUDY === 'free' || !graphQuestionNode()) return; S.gqOn = !S.gqOn; if (!S.gqOn) S.gqBubble = null; graphRefresh(); announce(S.gqOn ? 'Graph question is on. Choose your own questions.' : 'Graph question is off. The graph is files and topics only.'); }
       else if (a === 'bubble') { S.gqBubble = o.getAttribute('data-bid'); graphRefresh(); }
       else if (a === 'bubbles') { S.gqBubble = null; graphRefresh(); }
-      else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (chainAskAllowed(qid)) exStartFree(qid); }
+      else if (a === 'ask') { var qid = o.getAttribute('data-qid'); if (STUDY_ON || chainAskAllowed(qid)) exStartFree(qid); }
     }
   });
   document.addEventListener('keydown', function (e) {
