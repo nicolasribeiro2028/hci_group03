@@ -701,6 +701,7 @@
   });
   document.addEventListener('keydown', function (e) {
     var t = e.target;
+    if (e.key === 'Escape' && STUDY_ON) { e.preventDefault(); return; }
     if (e.key === 'Escape' && $('#ov')) { closeModal(); return; }
     if (e.key === 'Tab' && $('#ov')) {
       var fs = $$('#ov button:not(:disabled), #ov input:not(:disabled), #ov [href]').filter(function (x) { return x.offsetParent !== null; });

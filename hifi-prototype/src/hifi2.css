@@ -121,15 +121,16 @@
 
 /* ---- graph ---- */
 .exbody.road:has(.exgraph) { overflow: hidden; align-items: stretch; min-height: 0; padding: 12px 16px 16px; }
-.exgraph { width: 100%; height: 100%; min-height: 0; display: flex; }
-.exgraph .gwrap.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 18px; width: 100%; height: 100%; overflow: hidden; padding: 0; }
+.exgraph { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+.exgraph > .exprog { flex: none; width: min(100%, 560px); margin: 0 auto 12px; }
+.exgraph .gwrap.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 18px; width: 100%; flex: 1; min-height: 0; height: auto; overflow: hidden; padding: 0; }
 .exgraph .gmain { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .exgraph .gmain .gsvg { flex: 1; width: 100%; max-height: none; min-height: 0; }
 .exgraph .gside { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-left: 1px solid var(--line2); padding-left: 16px; }
 .exgraph .gside .gcap { text-align: left; justify-content: flex-start; min-height: 0; margin-bottom: 8px; }
 .exgraph .gside .gqlist, .exgraph .gside .gqbubbles { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
 @media (max-width: 800px) { .exgraph .gwrap.split { grid-template-columns: 1fr; } .exgraph .gside { border-left: 0; padding-left: 0; border-top: 1px solid var(--line2); padding-top: 12px; } }
-.gwrap { padding: 12px 18px 18px; display: grid; gap: 10px; overflow-y: auto; }
+.gwrap { padding: 12px 18px 18px; display: grid; gap: 10px; overflow-y: auto; align-content: start; }
 .gsvg, .gsvg:focus, .gsvg:focus-visible, .ghit, .ghit:focus, .ghit:focus-visible { outline: none; }
 .gsvg { width: 100%; max-height: 62vh; overflow: hidden; }
 .gline { stroke: var(--line); stroke-width: 1.5; }
@@ -146,6 +147,7 @@
 .gkey .gdot { width: 12px; height: 12px; min-width: 12px; flex: none; border-radius: 50%; display: inline-block; }
 .exgraph .gmain { justify-content: center; }
 .exgraph .gmain .gsvg { flex: 0 1 auto; width: min(100%, 640px); height: auto; max-height: 58%; }
+.exgraph .glab { font-size: 18px; }
 .exgraph .gkey { font-size: 18px; gap: 36px; margin-top: 18px; color: var(--ink); }
 .exgraph .gkey .gdot { width: 22px; height: 22px; min-width: 22px; }
 .gkey .gdf { background: var(--ink); } .gkey .gdt { background: var(--blue); }
@@ -162,8 +164,8 @@
 .gqitem.done p, .gqitem.locked p { color: var(--soft); }
 .gqitem.locked { opacity: .55; }
 .gqback { display: flex; }
-.gqbubbles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-.gqbubble { display: grid; gap: 4px; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font: inherit; color: var(--ink); }
+.gqbubbles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.gqbubble { display: grid; gap: 6px; align-content: start; height: auto; text-align: left; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font: inherit; color: var(--ink); }
 .gqbubble b { font-size: 14px; }
 .gqbubble span { font-size: 12px; color: var(--soft); line-height: 1.35; }
 .gqbubble:hover { border-color: var(--ink); }
@@ -405,8 +407,11 @@ button.srcline.src-ok:hover, button.srcline.src-ok:focus-visible { color: var(--
 .exrwhy, .exrsum { margin: 0; } .exrsum.ok { color: #14532d; font-weight: 600; }
 .exrask { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; }
 
+/* Exercise mode covers the main column only. Hide the sidebar so it cannot sit beside the graph. */
+body.ex-on #left, body.ex-on #split { display: none !important; }
+
 /* Pilot frame: one full-screen practice surface. Chat, sidebar and the buttons that leave the round stay hidden. */
-body.study #intro, body.study #login, body.study #left, body.study #chat, body.study #viewer, body.study #split, body.study .top, body.study .rtog, body.study .exdev, body.study .exdevbox { display: none !important; }
+body.study #intro, body.study #login, body.study #left, body.study #chat, body.study #viewer, body.study #split, body.study .top, body.study .rtog, body.study #real-toggle, body.study .exdev, body.study .exdevbox, body.study #b-graph, body.study #b-practice, body.study #b-appmode, body.study #b-export, body.study #b-side, body.study #b-profile, body.study #b-slides, body.study #b-addctx, body.study [data-ex="exit"], body.study [data-ex="cancel"], body.study [data-ex="menu"], body.study #exmenu, body.study [data-graph="close"] { display: none !important; }
 body.study { overflow: hidden; }
 body.study #app, body.study .mainc, body.study .ws, body.study #editor { height: 100%; min-width: 0; }
 body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; }

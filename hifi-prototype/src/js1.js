@@ -131,6 +131,7 @@
   var STUDY = (/[?&]condition=(optimized|free)/i.exec(QS) || [])[1];
   if (STUDY) STUDY = STUDY.toLowerCase();
   var STUDY_ON = /(?:^|[?&])study(?:[=&]|$)/.test(QS);
+  if (STUDY_ON) document.body.classList.add('study');
   var STUDY_PID = decodeURIComponent((/[?&]pid=([^&]*)/i.exec(QS) || [])[1] || '').replace(/\+/g, ' ').trim();
   var STUDY_SET = (/[?&]set=([12])/.exec(QS) || [])[1] || '';
   var STUDY_ROUND = (/[?&]round=(\d+)/.exec(QS) || [])[1] || '';

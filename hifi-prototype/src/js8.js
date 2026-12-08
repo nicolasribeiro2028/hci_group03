@@ -141,6 +141,16 @@
     { id: 'power', name: 'Power inside', note: 'The inside is a power, so you differentiate that too.', ids: ['c7', 'c13', 'c2', 'c9', 'c5'] },
     { id: 'mix', name: 'Chain with another rule', note: 'The chain rule together with the product rule.', ids: ['c20', 'c4', 'c21', 'c22', 'c23'] }
   ];
+  function chainTypeOf(id) {
+    for (var i = 0; i < CHAIN_BUBBLES.length; i++) if (CHAIN_BUBBLES[i].ids.indexOf(id) >= 0) return { type: i + 1, typeName: CHAIN_BUBBLES[i].name };
+    return null;
+  }
+  function withType(obj, id) {
+    var t = chainTypeOf(id);
+    if (t) { obj.type = t.type; obj.typeName = t.typeName; }
+    if (S.ex) obj.session = S.ex.way === 'open' ? 'open-world' : 'directed';
+    return obj;
+  }
   /* Everything technical (why the planner chose a stop, the estimated chance of success, which solver ran) is kept out of the
      student's screen on purpose. Add ?dev to the address to see it while testing. */
   var DEV = /[?&]dev(=|&|$)/.test(location.search);
@@ -306,7 +316,7 @@
   document.addEventListener('visibilitychange', function () { if (S.ex && (S.ex.study || S.ex.demo)) return; if (document.hidden) exTimerPause(); else exTimerResume(); });
   setInterval(function () {
     if (!S || !S.ex) return;
-    if (S.ex.study) studyTimeUp();
+    sessionTimeUp();
     var c = $('#exclock'); if (!c) return;
     c.textContent = exClockText();
     var used = shownElapsed(), total = S.ex.time * 60, f = $('#extfill'), tu = $('#extimeup');
@@ -316,24 +326,24 @@
   function exInput() { var s = S.ex, tp = Object.keys(s.topics).filter(function (k) { return s.topics[k]; }); var usedMin = studyRoundClock() ? studyElapsed() / 60 : s.used; return { remaining: s.time - usedMin, topics: tp, source: s.source, rat: s.rat0 || C.ratings, speed: s.speed || 1, hist: s.hist.map(function (h) { return { id: h.id, r: h.r }; }) }; }
   function exGraphPage() {
     S.gqOn = true;
-    var clock = (S.ex && (S.ex.study || S.ex.demo)) ? '<p class="exclock soft small" id="exclock">' + exClockText() + '</p>' : '';
-    return exHead('Pick a topic, then a question. Answer, pause, or ask for a hint on the question.') + '<div class="exbody road"><div class="exgraph">' + clock + graphInner() + '</div></div>';
+    var prog = (S.ex && (S.ex.study || S.ex.way === 'open')) ? progressHtml(S.ex, null) : '';
+    return exHead('Pick a topic, then a question. Answer, pause, or ask for a hint on the question.') + '<div class="exbody road"><div class="exgraph">' + prog + graphInner() + '</div></div>';
   }
   function studyLog(type, extra) {
     var s = S.ex;
     if (!s || !s.study || !s.log || !s.round0) return;
-    var ev = { ms: Math.max(0, Math.round(Date.now() - s.round0)), type: type };
+    var ev = { t: Math.max(0, Math.round(Date.now() - s.round0)), type: type };
     if (extra) Object.keys(extra).forEach(function (k) { if (extra[k] !== undefined) ev[k] = extra[k]; });
     s.log.events.push(ev);
   }
-  function studySolverName(s) { if (!s || !s.solver) return ''; return s.solver === 'gurobi' ? 'Gurobi' : 'in-page search'; }
-  function studyResultName(kind) { return kind === 'clean' || kind === 'retry' ? 'no help' : kind === 'hint' ? 'hint' : kind === 'solution' ? 'solution' : 'skipped'; }
-  function studyOpened(e) { if (e && S.ex && S.ex.study) studyLog('exercise opened', { id: e.id, topic: e.topic, difficulty: e.d }); }
+  function studyResultName(kind) { return kind === 'clean' || kind === 'retry' ? 'no_help' : kind === 'hint' ? 'hint' : kind === 'solution' ? 'solution' : 'skipped'; }
+  function studyOpened(e) { if (e && S.ex && S.ex.study) studyLog('exercise_opened', withType({ id: e.id, topic: e.topic, difficulty: e.d }, e.id)); }
   function studyExport() {
+    /* Download only. Do not close the round or clear ratings, unlike testExport. */
     var s = S.ex; if (!s || !s.log) return;
     var ratings = {};
     STUDY_TOPIC_IDS.forEach(function (id) { if (typeof C.ratings[id] === 'number') ratings[id] = C.ratings[id]; });
-    var payload = { pid: STUDY_PID, condition: STUDY, set: Number(STUDY_SET), round: Number(STUDY_ROUND), ratings: ratings, solver: studySolverName(s), startedAt: s.startedAt || null, events: s.log.events };
+    var payload = { pid: STUDY_PID, condition: STUDY, session: s.way === 'open' ? 'open-world' : 'directed', set: Number(STUDY_SET) || 0, round: Number(STUDY_ROUND) || 0, ratings: ratings, solver: s.solver || '', startedAt: s.startedAt || null, events: s.log.events };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var a = document.createElement('a'), pid = String(STUDY_PID || 'participant').replace(/[^\w.-]+/g, '') || 'participant';
     a.href = URL.createObjectURL(blob);
@@ -345,7 +355,7 @@
     s.round0 = Date.now();
     s.startedAt = new Date().toISOString();
     s.log = { events: [] };
-    studyLog('round start');
+    studyLog('round_start');
   }
   function studyTimeUp() {
     var s = S.ex;
@@ -353,8 +363,21 @@
     if (studyElapsed() < s.time * 60) return;
     s.phase = 'timeup';
     s.view = 'ex';
-    studyLog('round end');
+    S.exOn = true;
+    studyLog('round_end');
     exRender();
+  }
+  function sessionTimeUp() {
+    var s = S.ex;
+    if (!s || s.demo || s.phase === 'timeup' || s.phase === 'setup') return;
+    if (s.study) { studyTimeUp(); return; }
+    if (!s.time || shownElapsed() < s.time * 60) return;
+    s.phase = 'timeup';
+    s.view = 'ex';
+    S.exOn = true;
+    exTimerPause();
+    exRender();
+    renderTop();
   }
   function studyArm(s) {
     var tp = {};
@@ -397,6 +420,7 @@
       if (!s.plan.length) { s.note = 'No exercise fits these topics.'; exRender(); return; }
       s.phase = 'plan';
       studyMarkStart(s);
+      studyLog('path_replanned', { ids: s.plan.map(function (it) { return it.id; }), solver: s.solver });
       exRender();
     });
   }
@@ -506,7 +530,7 @@
     renderTop();
     var i = $('#ex-in'); if (i) i.focus();
     announce('Question open. You chose this one.');
-    testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'opened', where: 'graph' });
+    testLog('exercise', withType({ id: e.id, topic: e.topic, question: e.q, action: 'opened', where: 'graph' }, e.id));
     studyOpened(e);
   }
   function exBackToGraph() {
@@ -525,7 +549,7 @@
     renderViewer(); renderTop();
     announce('Graph question is on. Pick another question.');
   }
-  function exExit() { if (S.ex && (S.ex.study || S.ex.demo)) return; exTimerPause(); S.exOn = false; exRender(); renderTop(); }
+  function exExit() { if (STUDY_ON || (S.ex && S.ex.study)) return; exTimerPause(); S.exOn = false; exRender(); renderTop(); }
   function exBuild() {
     var s = S.ex, inp = exInput();
     if (s.busy) return;
@@ -549,7 +573,7 @@
     if (!s.study && !s.demo) exTimerStart();
     s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null;
     exRender();
-    var e0 = exCur(); if (e0) { testLog('exercise', { id: e0.id, topic: e0.topic, question: e0.q, action: 'opened', where: 'path' }); studyOpened(e0); }
+    var e0 = exCur(); if (e0) { testLog('exercise', withType({ id: e0.id, topic: e0.topic, question: e0.q, action: 'opened', where: 'path' }, e0.id)); studyOpened(e0); }
     var i = $('#ex-in'); if (i) i.focus();
   }
   function exCur() { var s = S.ex; return s.plan[s.cur] ? xById(s.plan[s.cur].id) : null; }
@@ -558,14 +582,14 @@
     var f = parseFn(inp.value); s.input = inp.value;
     if (!inp.value.trim()) { s.fb = 'Write your answer first.'; exRender(true); return; }
     if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
-    if (same(f, e.fn)) { if (s.study) studyLog('answer checked', { id: e.id, correct: true }); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
-    s.tries++; if (s.study) studyLog('answer checked', { id: e.id, correct: false }); testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'checked', correct: false, where: s.mode === 'free' ? 'graph' : 'path' }); s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
+    if (same(f, e.fn)) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    s.tries++; if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: false }, e.id)); testLog('exercise', withType({ id: e.id, topic: e.topic, question: e.q, action: 'checked', correct: false, where: s.mode === 'free' ? 'graph' : 'path' }, e.id)); s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
   }
   var RES = { clean: [0.9, 1, 'Perfect. No help needed.'], retry: [0.8, 1, 'Got it on another try.'], hint: [0.7, 0.5, 'Solved with a hint.'], solution: [0.4, 0, 'Solution seen.'], skip: [0.1, 0, 'Skipped.'] };
   function exFinish(kind) {
     var s = S.ex, e = exCur(), r = RES[kind], tp = e.topic;
-    if (s.study) studyLog('exercise finished', { id: e.id, result: studyResultName(kind) });
-    testLog('exercise', { id: e.id, topic: e.topic, question: e.q, action: 'finished', result: kind, where: s.mode === 'free' ? 'graph' : 'path' });
+    if (s.study) studyLog('exercise_finished', withType({ id: e.id, topic: e.topic, result: studyResultName(kind) }, e.id));
+    testLog('exercise', withType({ id: e.id, topic: e.topic, question: e.q, action: 'finished', result: kind, where: s.mode === 'free' ? 'graph' : 'path' }, e.id));
     if (!s.study && !s.demo) exTimerPause();
     var sec = Math.min(s.cs, 1800); s.cs = 0; s.sec = (s.sec || 0) + sec; s.used = studyRoundClock() ? studyElapsed() / 60 : s.sec / 60;
     s.hist.push({ id: e.id, r: r[0], kind: kind, min: (s.mode === 'free' && !s.study && !s.demo) ? 2 : e.min, sec: Math.round(sec), at: s.study && s.round0 ? Math.round(studyElapsed() * 1000) : undefined });
@@ -598,7 +622,7 @@
       s.changes = { after: e.id, kind: kind, added: added, removed: removed, reordered: reordered };
       if (s.phase === 'timeup') return;
       s.plan = kept.concat(rest.items); s.solver = rest.solver; s.solverInfo = rest.info;
-      if (s.study) studyLog('path re-planned', { ids: s.plan.map(function (x) { return x.id; }) });
+      if (s.study) studyLog('path_replanned', { ids: rest.items.map(function (x) { return x.id; }), solver: rest.solver });
       s.res.dev = note; s.res.adjusted = !!(added.length || removed.length || reordered); s.res.more = !!newNext; s.res.pending = false; exRender();
     });
   }
@@ -612,7 +636,7 @@
     if (!s.res.more) { if (s.study) return; s.phase = 'done'; exRender(); return; }
     s.cur++; s.tries = 0; s.hint = false; s.sol = false; s.input = ''; s.fb = ''; s.res = null;
     if (!s.study && !s.demo) exTimerStart();
-    exRender(); var e1 = exCur(); if (e1) { testLog('exercise', { id: e1.id, topic: e1.topic, question: e1.q, action: 'opened', where: 'path' }); studyOpened(e1); } var i = $('#ex-in'); if (i) i.focus();
+    exRender(); var e1 = exCur(); if (e1) { testLog('exercise', withType({ id: e1.id, topic: e1.topic, question: e1.q, action: 'opened', where: 'path' }, e1.id)); studyOpened(e1); } var i = $('#ex-in'); if (i) i.focus();
   }
 
   /* ---------------- rendering ---------------- */
@@ -620,7 +644,7 @@
     return '<div class="seg" role="group">' + items.map(function (it) { return '<button type="button" class="' + (String(it[0]) === String(on) ? 'on' : '') + '" data-ex="' + attr + '" data-v="' + it[0] + '" aria-pressed="' + (String(it[0]) === String(on)) + '">' + esc(it[1]) + '</button>'; }).join('') + '</div>';
   }
   function exHead(sub) {
-    if (S.ex && (S.ex.study || S.ex.demo)) return '<div class="exh"><div><h2 tabindex="-1">Practice</h2></div></div>';
+    if (S.ex && (STUDY_ON || S.ex.study)) return '<div class="exh"><div><h2 tabindex="-1">Practice</h2></div></div>';
     if (S.ex && S.ex.mode === 'free') return '<div class="exh"><div><h2 tabindex="-1">Exercise mode</h2>' + (sub ? '<p class="soft small">' + esc(sub) + '</p>' : '') + '</div><span class="spacer"></span><button class="btn small" data-ex="cancel">Cancel</button><button class="btn small" data-ex="exit">Back to chat</button></div>';
     var ph = S.ex && S.ex.phase, inPath = ph === 'run' && S.ex.view === 'path', b = '';
     if (ph === 'run') {
@@ -659,7 +683,7 @@
       '<h3 class="exbig">Plan your practice</h3>' +
       '<div class="exsetupgrid">' +
       '<div class="exsetupcol">' + wayPick +
-      '<div class="exsec"><span class="exlab">Time</span>' + seg('time', [[5, '5 min'], [10, '10 min'], [20, '20 min']], s.time) + '</div>' +
+      '<div class="exsec"><span class="exlab">Time</span>' + seg('time', [[5, '5 min'], [7, '7 min'], [10, '10 min']], s.time) + '</div>' +
       '<div class="exsec"><span class="exlab">Exercises from</span>' + seg('src', [['both', 'Mine and AI'], ['up', 'Mine only'], ['ai', 'AI only']], s.source) + '</div>' +
       (s.note ? '<p class="exwarn" role="alert">' + esc(s.note) + '</p>' : '') +
       '<button class="btn dark exbigbtn" data-ex="' + (openWay ? 'start-open' : 'build') + '"' + (s.busy || !picked ? ' disabled' : '') + '>' + (s.busy ? 'Starting…' : 'Start') + '</button></div>' +
@@ -803,11 +827,11 @@
         '</div>' +
         (!ok ? '<span class="small exsolline">' + esc(e.sol) + '</span>' : '') + '</div>' +
         (r.cheer ? '<p class="excheer">✦ ' + esc(r.cheer) + '</p>' : '') +
-        (r.adjusted && !s.study ? '<p class="exadj">✦ Your path was adjusted' + (s.changes && changeSummary(s.changes) ? ': ' + esc(changeSummary(s.changes)) : '') + '. ' + exSeeChanges(s) + '</p>' : (s.study && r.adjusted ? '<p class="exadj">✦ Your path was adjusted' + (s.changes && changeSummary(s.changes) ? ': ' + esc(changeSummary(s.changes)) : '') + '.</p>' : '')) + (DEV && !STUDY_ON && r.dev ? '<p class="fine exdev">' + esc(r.dev) + '</p>' : '') +
+        (!STUDY_ON && r.adjusted ? '<p class="exadj">✦ Your path was adjusted' + (s.changes && changeSummary(s.changes) ? ': ' + esc(changeSummary(s.changes)) : '') + '. ' + exSeeChanges(s) + '</p>' : '') + (!STUDY_ON && DEV && r.dev ? '<p class="fine exdev">' + esc(r.dev) + '</p>' : '') +
         (s.demo || (s.study && !r.free && !r.more) ? '' : '<div class="row" style="margin-top:14px"><button class="btn dark exbigbtn" data-ex="' + (r.free ? 'freepick' : 'next') + '"' + (r.pending ? ' disabled' : '') + '>' + (r.pending ? 'One moment…' : r.free ? 'Choose another' : r.more ? 'Next' : 'Finish session') + '</button></div>');
     }
     main += '</div>';
-    return exHead(s.mode === 'free' ? 'You chose this question.' : '') + '<div class="exbody run"><div class="exrunwrap">' + progressHtml(s, r) + main + (DEV ? '<p class="fine exdev">' + solverNote().replace(/<[^>]+>/g, '') + '</p>' : '') + '</div></div>';
+    return exHead(s.mode === 'free' ? 'You chose this question.' : '') + '<div class="exbody run"><div class="exrunwrap">' + progressHtml(s, r) + main + (DEV && !STUDY_ON ? '<p class="fine exdev">' + solverNote().replace(/<[^>]+>/g, '') + '</p>' : '') + '</div></div>';
   }
   function exDone() {
     var s = S.ex, solved = s.hist.filter(function (h) { return h.r >= 0.5; }).length, clean = s.hist.filter(function (h) { return h.kind === 'clean' || h.kind === 'retry'; }).length, tp = {};
@@ -826,12 +850,16 @@
       '<h4 class="exrh">Your ratings</h4><p class="soft small exrnote">Ratings change slowly: they depend on how hard the exercises were compared with your rating. You decide what to keep.</p><div class="exlvls">' + rows + '</div><div class="row" style="gap:8px;margin-top:18px;justify-content:center"><button class="btn dark exbigbtn" data-ex="again">New path</button><button class="btn" style="height:44px" data-ex="exit">Back to chat</button></div></div></div>';
   }
   function exTimeUp() {
-    return exHead('') + '<div class="exbody"><div class="excard narrow center"><div class="extrophy" aria-hidden="true">⚑</div><h3 class="exbig">Time is up</h3><p class="soft">This round is over.</p><div class="row" style="gap:8px;margin-top:18px;justify-content:center"><button class="btn dark exbigbtn" data-ex="export-log">Export log</button></div></div></div>';
+    var next = S.ex && S.ex.study
+      ? '<button class="btn dark exbigbtn" data-ex="export-log">Export log</button>'
+      : '<button class="btn" style="height:44px" data-ex="exit">Back to chat</button>';
+    return exHead('') + '<div class="exbody"><div class="excard narrow center"><div class="extrophy" aria-hidden="true">⚑</div><h3 class="exbig">Ended exercise</h3><p class="soft">The time for this exercise is over.</p><div class="row" style="gap:8px;margin-top:18px;justify-content:center">' + next + '</div></div></div>';
   }
   function exRender(keepFocus) {
-    if (S && S.studyRate) return;
+    if (S && S.studyRate) { document.body.classList.remove('ex-on'); return; }
     var v = $('#exview'); if (!v) return;
     v.hidden = !S.exOn;
+    document.body.classList.toggle('ex-on', !!S.exOn);
     var b = $('#b-practice'); if (b) b.classList.toggle('on', !!S.exOn);
     if (!S.exOn) return;
     var had = keepFocus && document.activeElement && document.activeElement.id === 'ex-in', pos = had ? document.activeElement.selectionStart : 0;
@@ -847,7 +875,8 @@
     var mm0 = $('#exmenu'); if (mm0 && !mm0.hidden && !(e.target.closest && e.target.closest('[data-ex=menu]'))) mm0.hidden = true;
     var o = e.target.closest && e.target.closest('[data-ex]'); if (!o || !S.ex && o.dataset.ex !== 'open') return;
     var a = o.getAttribute('data-ex'), v = o.getAttribute('data-v'), s = S.ex;
-    if (s && (s.study || s.demo) && (a === 'exit' || a === 'cancel' || a === 'finish' || a === 'again' || a === 'pause' || a === 'menu' || a === 'path' || a === 'rate' || a === 'back')) return;
+    if (s && s.phase === 'timeup' && a !== 'export-log' && !(a === 'exit' && !STUDY_ON)) return;
+    if ((STUDY_ON || (s && s.study)) && (a === 'exit' || a === 'cancel' || a === 'finish' || a === 'again' || a === 'pause' || a === 'menu' || a === 'path' || a === 'rate' || a === 'back')) return;
     if (a === 'exit') exExit();
     else if (a === 'way') { s.way = v; s.note = ''; exRender(); }
     else if (a === 'start-open') exStartOpen();
@@ -861,9 +890,16 @@
     else if (a === 'start') exStart();
     else if (a === 'submit') exSubmit();
     else if (a === 'pause') { s.paused = !s.paused; if (s.paused) exTimerPause(); else exTimerResume(); exRender(true); }
-    else if (a === 'hint') { s.hint = true; var eh = exCur(); if (eh) { if (s.study) studyLog('hint', { id: eh.id }); testLog('exercise', { id: eh.id, topic: eh.topic, question: eh.q, action: 'hint', where: s.mode === 'free' ? 'graph' : 'path' }); } exRender(true); }
-    else if (a === 'sol') { s.sol = true; s.hint = true; var esol = exCur(); if (esol) { if (s.study) studyLog('solution', { id: esol.id }); testLog('exercise', { id: esol.id, topic: esol.topic, question: esol.q, action: 'solution', where: s.mode === 'free' ? 'graph' : 'path' }); } exRender(true); }
-    else if (a === 'skip') { var esk = exCur(); if (esk && s.study) studyLog('skip', { id: esk.id }); exFinish('skip'); }
+    else if (a === 'hint') { s.hint = true; var eh = exCur(); if (eh) { if (s.study) studyLog('hint', withType({ id: eh.id, topic: eh.topic }, eh.id)); testLog('exercise', withType({ id: eh.id, topic: eh.topic, question: eh.q, action: 'hint', where: s.mode === 'free' ? 'graph' : 'path' }, eh.id)); } exRender(true); }
+    else if (a === 'sol') {
+      if (s.res) return;
+      var esol = exCur(); if (!esol) return;
+      s.sol = true; s.hint = true;
+      if (s.study) { studyLog('solution', withType({ id: esol.id, topic: esol.topic }, esol.id)); studyLog('answer_checked', withType({ id: esol.id, topic: esol.topic, correct: false }, esol.id)); }
+      testLog('exercise', withType({ id: esol.id, topic: esol.topic, question: esol.q, action: 'solution', where: s.mode === 'free' ? 'graph' : 'path' }, esol.id));
+      exFinish('solution');
+    }
+    else if (a === 'skip') { var esk = exCur(); if (esk && s.study) studyLog('skip', withType({ id: esk.id, topic: esk.topic }, esk.id)); exFinish('skip'); }
     else if (a === 'next') exNext();
     else if (a === 'freepick') exBackToGraph();
     else if (a === 'again') { var keep = { time: s.time, source: s.source, topics: s.topics }; S.ex = exNew(); S.ex.time = keep.time; S.ex.source = keep.source; S.ex.topics = keep.topics; exRender(); }
@@ -871,11 +907,7 @@
     else if (a === 'finish') { if (!s.hist.length) { exTimerPause(); exResetToSetup(); } else { exTimerPause(); s.phase = 'done'; s.view = 'ex'; exRender(); } }
     else if (a === 'path') { exTimerPause(); s.view = 'path'; exRender(); }
     else if (a === 'pathback') { s.view = 'ex'; exTimerResume(); exRender(); var inp0 = $('#ex-in'); if (inp0) inp0.focus(); }
-    else if (a === 'cancel') {
-      if (s.mode === 'free') { exBackToGraph(); return; }
-      if (s.phase === 'run' && s.hist.length) modal('<div class="mhead"><div><h2 id="mtitle">Discard this session?</h2><p class="lead">Your path is dropped and you go back to the start. Ratings you already earned stay. To keep what you did, use "Finish session" instead.</p></div><button class="xbtn" id="m-x" aria-label="Close">×</button></div><div class="mfoot"><button class="btn ghost" id="p-cancel">Keep going</button><button class="btn dark" id="ex-cancel-ok">Discard session</button></div>');
-      else exResetToSetup();
-    }
+    else if (a === 'cancel') { exTimerPause(); exResetToSetup(); }
     else if (a === 'samples') { defsFor('calc').forEach(function (d) { addFile(d, 'sample'); }); S.ex = exNew(); exRender(); setTimeout(function () { exWaitTopics(0); }, 300); }
     else if (a === 'calc') { S.ctx = 'calc'; C = S.courses.calc; S.ex = exNew(); renderAll(); exRender(); }
     else if (a === 'material') { S.exOn = false; S.side = 'all'; exRender(); renderLeft(); }
@@ -889,14 +921,18 @@
     if (!STUDY_ON || !S || !S.ex || !S.ex.study || !S.ex.round0 || S.ex.phase === 'timeup') return;
     var el = e.target.closest && e.target.closest('button, [data-gnode]');
     if (!el) return;
-    var what = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-    if (!what) what = el.getAttribute('data-ex') || el.getAttribute('data-graph') || 'element';
-    studyLog('click', { what: what });
+    var label = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!label) label = el.getAttribute('data-ex') || el.getAttribute('data-graph') || el.getAttribute('data-gnode') || 'element';
+    studyLog('click', { label: label });
   }, true);
   document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('#exview .mk')) e.preventDefault(); });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && (STUDY_ON || (S.ex && S.ex.study))) { e.preventDefault(); return; }
     if (e.target.id === 'ex-in' && e.key === 'Enter') { e.preventDefault(); exSubmit(); }
-    if (e.key === 'Escape' && S.exOn && !$('#ov')) { if (S.ex && (S.ex.study || S.ex.demo)) return; var mm1 = $('#exmenu'); if (mm1 && !mm1.hidden) { mm1.hidden = true; return; } exExit(); }
+    if (e.key === 'Escape' && S.exOn && !$('#ov')) { var mm1 = $('#exmenu'); if (mm1 && !mm1.hidden) { mm1.hidden = true; return; } exExit(); }
   });
-  document.addEventListener('input', function (e) { if (e.target.id === 'ex-in' && S.ex) S.ex.input = e.target.value; });
+  document.addEventListener('input', function (e) {
+    if (!S.ex) return;
+    if (e.target.id === 'ex-in') S.ex.input = e.target.value;
+  });
   window.__ex = { bank: EXB, plan: xPlan, planner: exPlanner, ability: xAbility, S: function () { return S.ex; }, open: exOpen };

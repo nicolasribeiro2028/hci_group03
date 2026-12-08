@@ -75,6 +75,7 @@
 
   document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('.mk')) e.preventDefault(); });
   document.addEventListener('keydown', function (e) {
+    if (STUDY_ON) return;
     if (!(e.metaKey || e.ctrlKey) || e.altKey || $('#ov') || $('#intro') && !$('#intro').hidden) return;
     if (e.key === 'b' || e.key === 'B') { e.preventDefault(); S.side = S.side ? null : 'all'; renderLeft(); }
     else if (e.key === '\\') { e.preventDefault(); S.vmin = !S.vmin; renderViewer(); }
