@@ -45,9 +45,9 @@ Each participant gets a code and a group before the session. The group sets whic
 
 1. Book a quiet room for 45 minutes.
 2. Start the prototype and check that it opens. Close all other tabs and notifications.
-3. Check that the participant code and group are filled in on the observation sheet.
+3. Check that the participant code, the group and the study links are filled in on the observation sheet.
 4. Open the form in a new, empty response and type the participant code. The group is selected later, at the first "Please stop here" page.
-5. Open one new private browser window for this participant and use it for every link of the session. A new window loads no earlier data, and keeping the same window keeps the ratings of step 3 for both rounds. Close the window only after the session.
+5. Open one new private browser window for this participant and use it for every link of the session. A new window loads no earlier data, and keeping the same window keeps the self-ratings (session script, step 3) for both rounds. Close the window only after the session.
 6. Put the paper and the pen next to the laptop.
 
 ## Session script
@@ -72,21 +72,21 @@ The participant fills in Appendix B.
 
 The facilitator opens the self-rating link in the participant's window.
 
-**Say:** "This is the app. Please rate how well you know each of these topics, from 0 to 10. There is no right answer, just give your honest guess."
+**Say:** "This is the app. Please rate how well you know each of these topics, from 0 to 10. There is no right answer, just give your honest guess. Please move every slider, even if your answer is 0."
 
-The participant sets the self-rating of each topic in the app. The app saves it in the session log.
+The participant sets the self-rating of each of the five topics and clicks Save ratings. The button only turns on when every slider has been moved. The app then shows "Ratings saved" and keeps the ratings for both rounds, where they appear in the session log.
 
 ### Step 4: Pre-test (3 min)
 
 **Say:** "Now there are six short exercises in the form. You can use the paper and the pen, but no calculator. If you do not know an answer, just leave it empty, that is completely fine. They help us see how much the app helps you practise later."
 
-The participant answers the pre-test of both topic sets (Appendix C). The facilitator does not help and does not say whether an answer is correct.
+The participant answers the pre-test of both topic sets (Appendix C). The facilitator does not help and does not say whether an answer is correct. The form then stops at the first "Please stop here" page, and the participant waits there.
 
 ### Step 5: Demo of the exercise screen (1 min)
 
 The facilitator opens the demo link, which shows one exercise on basic derivative rules that belongs to neither topic set, and shows it while saying:
 
-**Say:** "In both rounds you will practise on this screen. You type your answer here, the buttons above help you write powers and brackets, and Check tells you whether it is right. If you are stuck you can ask for a Hint, see the Solution, or Skip the exercise. The timer here shows how much time is left."
+**Say:** "In both rounds you will practise on this screen. You type your answer here, the buttons above help you write powers and brackets, and Check tells you whether it is right. If you are stuck you can ask for a Hint, see the Solution, or Skip the exercise. The bar at the top shows how much of the 7 minutes has passed, and your stars for finished exercises appear above it."
 
 The facilitator does not show the path or the graph during the demo.
 
@@ -94,15 +94,21 @@ The facilitator does not show the path or the graph during the demo.
 
 The facilitator first reads the instructions of the condition of round 1, and only then opens the study link of round 1. The 7-minute clock starts when the link opens, so the instructions must not use up practice time.
 
-**Say for condition A:** "In this round you practise *[topic 1]* and *[topic 2]*. The app builds a path of exercises for you and adapts it after each exercise. Press Start and follow the path. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
+The four versions below cover every combination of condition and topic set in the participant assignment table. Read the one that matches the round.
 
-**Say for condition B:** "In this round you practise *[topic 1]* and *[topic 2]*. You choose the exercises yourself: click a topic in the map, then pick any exercise you like, in any order. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
+**Say for condition A on set 1:** "In this round you practise the product and quotient rule and the chain rule. The app builds a path of exercises for you and adapts it after each exercise. Press Start and follow the path. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
 
-During the 7 minutes the facilitator sits beside the participant, does not comment, and notes observations on the sheet (Appendix F). When the time is up:
+**Say for condition A on set 2:** "In this round you practise tangent lines and optimization. The app builds a path of exercises for you and adapts it after each exercise. Press Start and follow the path. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
+
+**Say for condition B on set 1:** "In this round you practise the product and quotient rule and the chain rule. You choose the exercises yourself: click a topic in the graph, then pick any exercise you like, in any order. After each exercise, click Choose another to go back to the graph. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
+
+**Say for condition B on set 2:** "In this round you practise tangent lines and optimization. You choose the exercises yourself: click a topic in the graph, then pick any exercise you like, in any order. After each exercise, click Choose another to go back to the graph. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
+
+During the 7 minutes the facilitator sits beside the participant, does not comment, and notes observations on the sheet (Appendix F). When the time is up, the app shows a "Time is up" screen and the facilitator says:
 
 **Say:** "Time is up, thank you. Please stop here."
 
-The facilitator exports the session log of the round (see Data recorded), then:
+The facilitator clicks Export log on that screen and checks that the file was downloaded (see Data recorded). In the form, the facilitator then continues from the "Please stop here" page: after round 1 by selecting the participant's group and clicking Next, after round 2 by clicking Next. Then:
 
 **Say:** "Now there are three short exercises in the form, on the topics you just practised. Same as before: paper and pen, no calculator, and leaving one empty is fine. After that, a few questions about this round."
 
@@ -110,7 +116,7 @@ The participant answers the post-test of that topic set (Appendix C) and the que
 
 ### Step 7: Second round (10 min)
 
-The facilitator repeats step 6 with the instructions of the other condition and the other topic set: first the instructions, then the study link of round 2.
+The facilitator repeats step 6 with the instructions of the other condition and the other topic set: first the instructions, then the study link of round 2. The form has stopped at the second "Please stop here" page in the meantime.
 
 ### Step 8: Preference, interview and debrief (2.5 min)
 
@@ -132,7 +138,7 @@ The participant answers the final questions in the form (Appendix E). The facili
 
 | Variable | Source | How it is recorded |
 |---|---|---|
-| Age, gender, field, semester | Form | Appendix B |
+| Age, gender, field, semester, last course with derivatives | Form | Appendix B |
 | Self-rating per topic | Session log | Set in the app in step 3 |
 | Pre-test and post-test scores | Form | One point per correct item, 0 to 3 per set |
 | Exercises completed, solved without help | Session log | Per exercise: result and help used |
