@@ -33,7 +33,10 @@ Each participant gets a code and a group before the session. The group sets whic
 ## Materials
 
 - A laptop with the prototype running locally (`./run.sh` in `hifi-prototype/`), a mouse, and a charger.
-- The study links for each group and round (see `prototype-requirements.md`).
+- The study links for the participant, written out on the observation sheet before the session (examples for the pilot are in `hifi-prototype/NOTES.md`). Condition A is `condition=optimized` and condition B is `condition=free`:
+  - Self-rating: `http://localhost:8765/?study&pid=<code>`
+  - Demo: `http://localhost:8765/?study&pid=<code>&demo=1`
+  - Each round: `http://localhost:8765/?study&pid=<code>&condition=<optimized or free>&set=<1 or 2>&round=<1 or 2>`
 - The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). At the start the facilitator selects the group, and the form then shows the post-test of the right topic set after each round.
 - Paper and a pen for the participant during the tests. No calculator, phone or app is used during the tests.
 - The observation sheet (Appendix F), on paper or on a second device.
@@ -44,7 +47,7 @@ Each participant gets a code and a group before the session. The group sets whic
 2. Start the prototype and check that it opens. Close all other tabs and notifications.
 3. Check that the participant code and group are filled in on the observation sheet.
 4. Open the form in a new, empty response and select the group.
-5. Open the study link of round 1 in a fresh browser profile or private window, so that no earlier data are loaded.
+5. Open one new private browser window for this participant and use it for every link of the session. A new window loads no earlier data, and keeping the same window keeps the ratings of step 3 for both rounds. Close the window only after the session.
 6. Put the paper and the pen next to the laptop.
 
 ## Session script
@@ -67,6 +70,8 @@ The participant fills in Appendix B.
 
 ### Step 3: Self-rating in the app (1 min)
 
+The facilitator opens the self-rating link in the participant's window.
+
 **Say:** "This is the app. Please rate how well you know each of these topics, from 0 to 10. There is no right answer, just give your honest guess."
 
 The participant sets the self-rating of each topic in the app. The app saves it in the session log.
@@ -79,7 +84,7 @@ The participant answers the pre-test of both topic sets (Appendix C). The facili
 
 ### Step 5: Demo of the exercise screen (1 min)
 
-The facilitator opens one exercise on basic derivative rules, which belongs to neither topic set, and shows it while saying:
+The facilitator opens the demo link, which shows one exercise on basic derivative rules that belongs to neither topic set, and shows it while saying:
 
 **Say:** "In both rounds you will practise on this screen. You type your answer here, the buttons above help you write powers and brackets, and Check tells you whether it is right. If you are stuck you can ask for a Hint, see the Solution, or Skip the exercise. The timer here shows how much time is left."
 
@@ -87,7 +92,7 @@ The facilitator does not show the path or the graph during the demo.
 
 ### Step 6: First round (10 min)
 
-The facilitator opens the study link of round 1 for the participant's group and reads the instructions of that condition.
+The facilitator first reads the instructions of the condition of round 1, and only then opens the study link of round 1. The 7-minute clock starts when the link opens, so the instructions must not use up practice time.
 
 **Say for condition A:** "In this round you practise *[topic 1]* and *[topic 2]*. The app builds a path of exercises for you and adapts it after each exercise. Press Start and follow the path. You have 7 minutes. Your goal is to practise these two topics so that you can solve a few short exercises on them afterwards. Again, those exercises show us how well the app helped you, not how good you are. I will tell you when the time is up."
 
@@ -105,7 +110,7 @@ The participant answers the post-test of that topic set (Appendix C) and the que
 
 ### Step 7: Second round (10 min)
 
-The facilitator opens the study link of round 2 and repeats step 6 with the instructions of the other condition and the other topic set.
+The facilitator repeats step 6 with the instructions of the other condition and the other topic set: first the instructions, then the study link of round 2.
 
 ### Step 8: Preference, interview and debrief (2.5 min)
 
@@ -139,7 +144,7 @@ The participant answers the final questions in the form (Appendix E). The facili
 | Preference and reasons | Form | Appendix E |
 | Interview answers, observations | Observation sheet | Short notes by the facilitator |
 
-- **Session logs** are exported after each round and saved as `<code>_round<n>_<condition>_set<s>.json`, for example `P01_round1_A_set1.json`.
+- **Session logs** are exported with the Export log button on the end screen of each round. The app names each file `<code>_round<n>_<condition>_set<s>.json`, with `optimized` for condition A and `free` for condition B, for example `P01_round1_optimized_set1.json`.
 - **Scoring the tests:** an answer counts as correct if it equals the answer key (Appendix C), including equivalent forms such as −3/4 and −0.75. Empty answers count as 0.
 - **Learning gain** for a round is the post-test score minus the pre-test score on the topic set of that round.
 - Only participant codes appear in the data. No names, audio or video are recorded.
