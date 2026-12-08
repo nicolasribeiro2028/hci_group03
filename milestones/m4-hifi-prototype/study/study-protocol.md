@@ -37,7 +37,7 @@ Each participant gets a code and a group before the session. The group sets whic
   - Self-rating: `http://localhost:8765/?study&pid=<code>`
   - Demo: `http://localhost:8765/?study&pid=<code>&demo=1`
   - Each round: `http://localhost:8765/?study&pid=<code>&condition=<optimized or free>&set=<1 or 2>&round=<1 or 2>`
-- The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). At the start the facilitator selects the group, and the form then shows the post-test of the right topic set after each round.
+- The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). The form stops at a "Please stop here" page before each round. At the first one the facilitator selects the group, and the form then shows the post-test of the right topic set after each round. The form is created with `create-form.gs` in this folder (instructions at the top of the file).
 - Paper and a pen for the participant during the tests. No calculator, phone or app is used during the tests.
 - The observation sheet (Appendix F), on paper or on a second device.
 
@@ -46,7 +46,7 @@ Each participant gets a code and a group before the session. The group sets whic
 1. Book a quiet room for 45 minutes.
 2. Start the prototype and check that it opens. Close all other tabs and notifications.
 3. Check that the participant code and group are filled in on the observation sheet.
-4. Open the form in a new, empty response and select the group.
+4. Open the form in a new, empty response and type the participant code. The group is selected later, at the first "Please stop here" page.
 5. Open one new private browser window for this participant and use it for every link of the session. A new window loads no earlier data, and keeping the same window keeps the ratings of step 3 for both rounds. Close the window only after the session.
 6. Put the paper and the pen next to the laptop.
 
