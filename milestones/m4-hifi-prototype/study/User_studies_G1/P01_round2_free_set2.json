@@ -1,0 +1,373 @@
+{
+  "pid": "P01",
+  "condition": "free",
+  "session": "open-world",
+  "set": 2,
+  "round": 2,
+  "ratings": {
+    "basic": 8,
+    "pq": 8,
+    "chain": 8,
+    "tangent": 5,
+    "optim": 8
+  },
+  "solver": "",
+  "startedAt": "2026-12-09T13:12:26.568Z",
+  "events": [
+    {
+      "t": 1,
+      "type": "round_start"
+    },
+    {
+      "t": 4325,
+      "type": "click",
+      "label": "Calculus I – Lecture 4: Applications of derivatives.pdf, file"
+    },
+    {
+      "t": 5596,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 7345,
+      "type": "click",
+      "label": "Calculus I – Lecture 4: Applications of derivatives.pdf, file"
+    },
+    {
+      "t": 12052,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 19886,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 21228,
+      "type": "click",
+      "label": "Calculus I – Lecture 4: Applications of derivatives.pdf, file"
+    },
+    {
+      "t": 32054,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 44555,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 44574,
+      "type": "exercise_opened",
+      "id": "o0",
+      "topic": "optim",
+      "difficulty": 2,
+      "session": "open-world"
+    },
+    {
+      "t": 64158,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 64159,
+      "type": "answer_checked",
+      "id": "o0",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 64159,
+      "type": "exercise_finished",
+      "id": "o0",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 66496,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 77781,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 77785,
+      "type": "exercise_opened",
+      "id": "o14",
+      "topic": "optim",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 115674,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 115674,
+      "type": "hint",
+      "id": "o14",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 137391,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 137391,
+      "type": "answer_checked",
+      "id": "o14",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 137391,
+      "type": "exercise_finished",
+      "id": "o14",
+      "topic": "optim",
+      "result": "hint",
+      "session": "open-world"
+    },
+    {
+      "t": 140876,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 148500,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 157492,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 157498,
+      "type": "exercise_opened",
+      "id": "t9",
+      "topic": "tangent",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 160093,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 160093,
+      "type": "hint",
+      "id": "t9",
+      "topic": "tangent",
+      "session": "open-world"
+    },
+    {
+      "t": 177927,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 177928,
+      "type": "answer_checked",
+      "id": "t9",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 177928,
+      "type": "exercise_finished",
+      "id": "t9",
+      "topic": "tangent",
+      "result": "hint",
+      "session": "open-world"
+    },
+    {
+      "t": 180291,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 190736,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 197362,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 197365,
+      "type": "exercise_opened",
+      "id": "o5",
+      "topic": "optim",
+      "difficulty": 5,
+      "session": "open-world"
+    },
+    {
+      "t": 278502,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 278502,
+      "type": "answer_checked",
+      "id": "o5",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 278502,
+      "type": "exercise_finished",
+      "id": "o5",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 279805,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 294222,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 297672,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 297674,
+      "type": "exercise_opened",
+      "id": "t17",
+      "topic": "tangent",
+      "difficulty": 7,
+      "session": "open-world"
+    },
+    {
+      "t": 320667,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 320668,
+      "type": "answer_checked",
+      "id": "t17",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 320668,
+      "type": "exercise_finished",
+      "id": "t17",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 321867,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 324799,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 324802,
+      "type": "exercise_opened",
+      "id": "t16",
+      "topic": "tangent",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 353404,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 353404,
+      "type": "answer_checked",
+      "id": "t16",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 353404,
+      "type": "exercise_finished",
+      "id": "t16",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 354276,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 403135,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 403138,
+      "type": "exercise_opened",
+      "id": "t12",
+      "topic": "tangent",
+      "difficulty": 4,
+      "session": "open-world"
+    },
+    {
+      "t": 413905,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 413905,
+      "type": "answer_checked",
+      "id": "t12",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 413905,
+      "type": "exercise_finished",
+      "id": "t12",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 416430,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 420998,
+      "type": "round_end"
+    }
+  ]
+}
