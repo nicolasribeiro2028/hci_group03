@@ -1,0 +1,330 @@
+{
+  "pid": "P05",
+  "condition": "optimized",
+  "session": "directed",
+  "set": 1,
+  "round": 1,
+  "ratings": {
+    "basic": 6,
+    "pq": 6,
+    "chain": 6,
+    "tangent": 2,
+    "optim": 3
+  },
+  "solver": "gurobi",
+  "startedAt": "2026-12-09T14:28:33.642Z",
+  "events": [
+    {
+      "t": 1,
+      "type": "round_start"
+    },
+    {
+      "t": 1,
+      "type": "path_replanned",
+      "ids": [
+        "q2",
+        "c15",
+        "q18",
+        "c18"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 26306,
+      "type": "click",
+      "label": "Start"
+    },
+    {
+      "t": 26309,
+      "type": "exercise_opened",
+      "id": "q2",
+      "topic": "pq",
+      "difficulty": 5,
+      "session": "directed"
+    },
+    {
+      "t": 69792,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 69793,
+      "type": "answer_checked",
+      "id": "q2",
+      "topic": "pq",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 69793,
+      "type": "exercise_finished",
+      "id": "q2",
+      "topic": "pq",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 69933,
+      "type": "path_replanned",
+      "ids": [
+        "q16",
+        "c18",
+        "q19"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 70889,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 70890,
+      "type": "exercise_opened",
+      "id": "q16",
+      "topic": "pq",
+      "difficulty": 7,
+      "session": "directed"
+    },
+    {
+      "t": 110026,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 110027,
+      "type": "answer_checked",
+      "id": "q16",
+      "topic": "pq",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 110027,
+      "type": "exercise_finished",
+      "id": "q16",
+      "topic": "pq",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 111012,
+      "type": "path_replanned",
+      "ids": [
+        "c17",
+        "c5",
+        "c4",
+        "c19",
+        "q7",
+        "q19",
+        "q4"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 113249,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 113250,
+      "type": "exercise_opened",
+      "id": "c17",
+      "topic": "chain",
+      "difficulty": 7,
+      "session": "directed"
+    },
+    {
+      "t": 135503,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 135503,
+      "type": "answer_checked",
+      "id": "c17",
+      "topic": "chain",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 135503,
+      "type": "exercise_finished",
+      "id": "c17",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 136110,
+      "type": "path_replanned",
+      "ids": [
+        "q19",
+        "c5",
+        "c19",
+        "q4",
+        "c4",
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 138175,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 138176,
+      "type": "exercise_opened",
+      "id": "q19",
+      "topic": "pq",
+      "difficulty": 7,
+      "session": "directed"
+    },
+    {
+      "t": 173894,
+      "type": "click",
+      "label": "Insert ÷"
+    },
+    {
+      "t": 212688,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 228847,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 228848,
+      "type": "answer_checked",
+      "id": "q19",
+      "topic": "pq",
+      "correct": false,
+      "session": "directed"
+    },
+    {
+      "t": 307694,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 307694,
+      "type": "answer_checked",
+      "id": "q19",
+      "topic": "pq",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 307694,
+      "type": "exercise_finished",
+      "id": "q19",
+      "topic": "pq",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 307822,
+      "type": "path_replanned",
+      "ids": [
+        "c4",
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 308725,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 308726,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "difficulty": 8,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 369237,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 369238,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 369238,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 369364,
+      "type": "path_replanned",
+      "ids": [
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 370186,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 370187,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "difficulty": 9,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 411447,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 411447,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 411447,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 411564,
+      "type": "path_replanned",
+      "ids": [],
+      "solver": "gurobi"
+    },
+    {
+      "t": 420709,
+      "type": "round_end"
+    }
+  ]
+}
