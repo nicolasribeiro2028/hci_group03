@@ -1,0 +1,514 @@
+{
+  "pid": "P02",
+  "condition": "free",
+  "session": "open-world",
+  "set": 2,
+  "round": 1,
+  "ratings": {
+    "basic": 7,
+    "pq": 6.5,
+    "chain": 8.5,
+    "tangent": 3.5,
+    "optim": 5
+  },
+  "solver": "",
+  "startedAt": "2026-12-09T14:14:16.978Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 6637,
+      "type": "click",
+      "label": "Calculus I – Lecture 4: Applications of derivatives.pdf, file"
+    },
+    {
+      "t": 9713,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 11704,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 13507,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 14933,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 18721,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 18748,
+      "type": "exercise_opened",
+      "id": "t4",
+      "topic": "tangent",
+      "difficulty": 2,
+      "session": "open-world"
+    },
+    {
+      "t": 35199,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 35200,
+      "type": "answer_checked",
+      "id": "t4",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 35200,
+      "type": "exercise_finished",
+      "id": "t4",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 37087,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 40467,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 40469,
+      "type": "exercise_opened",
+      "id": "t14",
+      "topic": "tangent",
+      "difficulty": 5,
+      "session": "open-world"
+    },
+    {
+      "t": 60261,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 60261,
+      "type": "answer_checked",
+      "id": "t14",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 60261,
+      "type": "exercise_finished",
+      "id": "t14",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 62359,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 65317,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 65319,
+      "type": "exercise_opened",
+      "id": "t6",
+      "topic": "tangent",
+      "difficulty": 5,
+      "session": "open-world"
+    },
+    {
+      "t": 88985,
+      "type": "answer_checked",
+      "id": "t6",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 88985,
+      "type": "exercise_finished",
+      "id": "t6",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 90465,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 95306,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 100897,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 100902,
+      "type": "exercise_opened",
+      "id": "o4",
+      "topic": "optim",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 118208,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 120409,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 120409,
+      "type": "hint",
+      "id": "o4",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 136416,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 136416,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 136416,
+      "type": "exercise_finished",
+      "id": "o4",
+      "topic": "optim",
+      "result": "hint",
+      "session": "open-world"
+    },
+    {
+      "t": 138103,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 140981,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 140990,
+      "type": "exercise_opened",
+      "id": "o11",
+      "topic": "optim",
+      "difficulty": 4,
+      "session": "open-world"
+    },
+    {
+      "t": 150795,
+      "type": "answer_checked",
+      "id": "o11",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 150795,
+      "type": "exercise_finished",
+      "id": "o11",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 152388,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 157236,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 157238,
+      "type": "exercise_opened",
+      "id": "o13",
+      "topic": "optim",
+      "difficulty": 5,
+      "session": "open-world"
+    },
+    {
+      "t": 170256,
+      "type": "answer_checked",
+      "id": "o13",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 170256,
+      "type": "exercise_finished",
+      "id": "o13",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 171907,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 173267,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 178223,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 182778,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 182780,
+      "type": "exercise_opened",
+      "id": "o2",
+      "topic": "optim",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 206029,
+      "type": "answer_checked",
+      "id": "o2",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 206029,
+      "type": "exercise_finished",
+      "id": "o2",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 208119,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 213854,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 213860,
+      "type": "exercise_opened",
+      "id": "o16",
+      "topic": "optim",
+      "difficulty": 7,
+      "session": "open-world"
+    },
+    {
+      "t": 234758,
+      "type": "answer_checked",
+      "id": "o16",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 234758,
+      "type": "exercise_finished",
+      "id": "o16",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 236544,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 243495,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 243497,
+      "type": "exercise_opened",
+      "id": "o17",
+      "topic": "optim",
+      "difficulty": 7,
+      "session": "open-world"
+    },
+    {
+      "t": 255364,
+      "type": "answer_checked",
+      "id": "o17",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 255364,
+      "type": "exercise_finished",
+      "id": "o17",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 256734,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 258886,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 271245,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 276625,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 279947,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 279948,
+      "type": "exercise_opened",
+      "id": "t17",
+      "topic": "tangent",
+      "difficulty": 7,
+      "session": "open-world"
+    },
+    {
+      "t": 300385,
+      "type": "answer_checked",
+      "id": "t17",
+      "topic": "tangent",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 317326,
+      "type": "answer_checked",
+      "id": "t17",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 317326,
+      "type": "exercise_finished",
+      "id": "t17",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 319206,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 321425,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 321431,
+      "type": "exercise_opened",
+      "id": "t18",
+      "topic": "tangent",
+      "difficulty": 7,
+      "session": "open-world"
+    },
+    {
+      "t": 343058,
+      "type": "answer_checked",
+      "id": "t18",
+      "topic": "tangent",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 360930,
+      "type": "answer_checked",
+      "id": "t18",
+      "topic": "tangent",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 394932,
+      "type": "answer_checked",
+      "id": "t18",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 394932,
+      "type": "exercise_finished",
+      "id": "t18",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 396342,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 420013,
+      "type": "round_end"
+    }
+  ]
+}
