@@ -1,0 +1,364 @@
+{
+  "pid": "P06",
+  "condition": "optimized",
+  "session": "directed",
+  "set": 1,
+  "round": 2,
+  "ratings": {
+    "basic": 5,
+    "pq": 6,
+    "chain": 5,
+    "tangent": 5.5,
+    "optim": 6
+  },
+  "solver": "gurobi",
+  "startedAt": "2026-12-11T14:51:55.771Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 0,
+      "type": "path_replanned",
+      "ids": [
+        "c13",
+        "c2",
+        "q2",
+        "c14",
+        "c15"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 22302,
+      "type": "click",
+      "label": "Start"
+    },
+    {
+      "t": 22303,
+      "type": 2,
+      "id": "c13",
+      "topic": "chain",
+      "difficulty": 4,
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 69275,
+      "type": 2,
+      "id": "c13",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 69275,
+      "type": 2,
+      "id": "c13",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 69391,
+      "type": "path_replanned",
+      "ids": [
+        "c18",
+        "c16",
+        "c9",
+        "c3"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 71494,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 71495,
+      "type": "exercise_opened",
+      "id": "c18",
+      "topic": "chain",
+      "difficulty": 6,
+      "session": "directed"
+    },
+    {
+      "t": 93857,
+      "type": "answer_checked",
+      "id": "c18",
+      "topic": "chain",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 93857,
+      "type": "exercise_finished",
+      "id": "c18",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 94397,
+      "type": "path_replanned",
+      "ids": [
+        "c17",
+        "c5",
+        "q19",
+        "c19",
+        "q16",
+        "c4",
+        "q4"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 96835,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 96835,
+      "type": "exercise_opened",
+      "id": "c17",
+      "topic": "chain",
+      "difficulty": 7,
+      "session": "directed"
+    },
+    {
+      "t": 133492,
+      "type": "answer_checked",
+      "id": "c17",
+      "topic": "chain",
+      "correct": false,
+      "session": "directed"
+    },
+    {
+      "t": 157994,
+      "type": "answer_checked",
+      "id": "c17",
+      "topic": "chain",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 157994,
+      "type": "exercise_finished",
+      "id": "c17",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 158252,
+      "type": "path_replanned",
+      "ids": [
+        "q16",
+        "q19",
+        "c5",
+        "c19",
+        "c4"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 161122,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 161123,
+      "type": "exercise_opened",
+      "id": "q16",
+      "topic": "pq",
+      "difficulty": 7,
+      "session": "directed"
+    },
+    {
+      "t": 216091,
+      "type": "answer_checked",
+      "id": "q16",
+      "topic": "pq",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 216091,
+      "type": "exercise_finished",
+      "id": "q16",
+      "topic": "pq",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 216207,
+      "type": "path_replanned",
+      "ids": [
+        "c5",
+        "c19",
+        "c4",
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 219189,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 219190,
+      "type": 2,
+      "id": "c5",
+      "topic": "chain",
+      "difficulty": 7,
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 253388,
+      "type": 2,
+      "id": "c5",
+      "topic": "chain",
+      "correct": false,
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 269991,
+      "type": 2,
+      "id": "c5",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 269991,
+      "type": 2,
+      "id": "c5",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Power inside",
+      "session": "directed"
+    },
+    {
+      "t": 270087,
+      "type": "path_replanned",
+      "ids": [
+        "c4",
+        "c19",
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 272358,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 272358,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "difficulty": 8,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 342133,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 342134,
+      "type": 3,
+      "id": "c4",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 342226,
+      "type": "path_replanned",
+      "ids": [
+        "c22"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 344598,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 344598,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "difficulty": 9,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 415560,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "correct": false,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 417810,
+      "type": "click",
+      "label": "Solution"
+    },
+    {
+      "t": 417810,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 417810,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "correct": false,
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 417810,
+      "type": 3,
+      "id": "c22",
+      "topic": "chain",
+      "result": "solution",
+      "typeName": "Chain with another rule",
+      "session": "directed"
+    },
+    {
+      "t": 417900,
+      "type": "path_replanned",
+      "ids": [],
+      "solver": "gurobi"
+    },
+    {
+      "t": 420810,
+      "type": "round_end"
+    }
+  ]
+}

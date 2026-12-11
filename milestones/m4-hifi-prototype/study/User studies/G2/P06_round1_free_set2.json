@@ -1,0 +1,479 @@
+{
+  "pid": "P06",
+  "condition": "free",
+  "session": "open-world",
+  "set": 2,
+  "round": 1,
+  "ratings": {
+    "basic": 5,
+    "pq": 6,
+    "chain": 5,
+    "tangent": 5.5,
+    "optim": 6
+  },
+  "solver": "",
+  "startedAt": "2026-12-11T14:38:57.383Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 4524,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 9232,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 9240,
+      "type": "exercise_opened",
+      "id": "o0",
+      "topic": "optim",
+      "difficulty": 2,
+      "session": "open-world"
+    },
+    {
+      "t": 18027,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 18027,
+      "type": "answer_checked",
+      "id": "o0",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 18027,
+      "type": "exercise_finished",
+      "id": "o0",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 19706,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 27799,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 27801,
+      "type": "exercise_opened",
+      "id": "o4",
+      "topic": "optim",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 40988,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 40988,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 79564,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 79564,
+      "type": "hint",
+      "id": "o4",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 106632,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 109987,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 111375,
+      "type": "click",
+      "label": "Solution"
+    },
+    {
+      "t": 111376,
+      "type": "solution",
+      "id": "o4",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 111376,
+      "type": "answer_checked",
+      "id": "o4",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 111376,
+      "type": "exercise_finished",
+      "id": "o4",
+      "topic": "optim",
+      "result": "solution",
+      "session": "open-world"
+    },
+    {
+      "t": 119672,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 121490,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 121493,
+      "type": "exercise_opened",
+      "id": "o8",
+      "topic": "optim",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 126250,
+      "type": "answer_checked",
+      "id": "o8",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 138830,
+      "type": "answer_checked",
+      "id": "o8",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 138830,
+      "type": "exercise_finished",
+      "id": "o8",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 140945,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 149666,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 149668,
+      "type": "exercise_opened",
+      "id": "o14",
+      "topic": "optim",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 187500,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 187500,
+      "type": "answer_checked",
+      "id": "o14",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 187500,
+      "type": "exercise_finished",
+      "id": "o14",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 189278,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 201360,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 201362,
+      "type": "exercise_opened",
+      "id": "o15",
+      "topic": "optim",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 215928,
+      "type": "answer_checked",
+      "id": "o15",
+      "topic": "optim",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 215928,
+      "type": "exercise_finished",
+      "id": "o15",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 217641,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 219579,
+      "type": "click",
+      "label": "Tangent lines, topic"
+    },
+    {
+      "t": 225220,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 225230,
+      "type": "exercise_opened",
+      "id": "t1",
+      "topic": "tangent",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 251240,
+      "type": "answer_checked",
+      "id": "t1",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 251240,
+      "type": "exercise_finished",
+      "id": "t1",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 252873,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 256781,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 256783,
+      "type": "exercise_opened",
+      "id": "t10",
+      "topic": "tangent",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 266527,
+      "type": "answer_checked",
+      "id": "t10",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 266527,
+      "type": "exercise_finished",
+      "id": "t10",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 268919,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 274049,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 274051,
+      "type": "exercise_opened",
+      "id": "t15",
+      "topic": "tangent",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 289198,
+      "type": "answer_checked",
+      "id": "t15",
+      "topic": "tangent",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 307527,
+      "type": "answer_checked",
+      "id": "t15",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 307527,
+      "type": "exercise_finished",
+      "id": "t15",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 310921,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 319133,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 319135,
+      "type": "exercise_opened",
+      "id": "t16",
+      "topic": "tangent",
+      "difficulty": 6,
+      "session": "open-world"
+    },
+    {
+      "t": 361699,
+      "type": "answer_checked",
+      "id": "t16",
+      "topic": "tangent",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 361699,
+      "type": "exercise_finished",
+      "id": "t16",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 364046,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 377161,
+      "type": "click",
+      "label": "Optimization, topic"
+    },
+    {
+      "t": 383046,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 383048,
+      "type": "exercise_opened",
+      "id": "o3",
+      "topic": "optim",
+      "difficulty": 5,
+      "session": "open-world"
+    },
+    {
+      "t": 404462,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 404462,
+      "type": "hint",
+      "id": "o3",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 408532,
+      "type": "click",
+      "label": "Solution"
+    },
+    {
+      "t": 408532,
+      "type": "solution",
+      "id": "o3",
+      "topic": "optim",
+      "session": "open-world"
+    },
+    {
+      "t": 408532,
+      "type": "answer_checked",
+      "id": "o3",
+      "topic": "optim",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 408532,
+      "type": "exercise_finished",
+      "id": "o3",
+      "topic": "optim",
+      "result": "solution",
+      "session": "open-world"
+    },
+    {
+      "t": 420011,
+      "type": "round_end"
+    }
+  ]
+}
