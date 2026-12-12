@@ -1,0 +1,417 @@
+{
+  "pid": "P07",
+  "condition": "free",
+  "session": "open-world",
+  "set": 1,
+  "round": 2,
+  "ratings": {
+    "basic": 10,
+    "pq": 10,
+    "chain": 10,
+    "tangent": 10,
+    "optim": 8
+  },
+  "solver": "",
+  "startedAt": "2026-12-12T19:06:11.843Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 6031,
+      "type": "click",
+      "label": "Chain rule, topic"
+    },
+    {
+      "t": 28478,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 28491,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "difficulty": 2,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 45801,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 68880,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 75635,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 79348,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 79349,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 79349,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 82314,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 84812,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 84826,
+      "type": 1,
+      "id": "c10",
+      "topic": "chain",
+      "difficulty": 2,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 99255,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 105563,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 106623,
+      "type": 1,
+      "id": "c10",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 106623,
+      "type": 1,
+      "id": "c10",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 108340,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 111404,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 111411,
+      "type": "exercise_opened",
+      "id": "c11",
+      "topic": "chain",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 117028,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 128996,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 130762,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 132228,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 132228,
+      "type": "answer_checked",
+      "id": "c11",
+      "topic": "chain",
+      "correct": false,
+      "session": "open-world"
+    },
+    {
+      "t": 140764,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 140764,
+      "type": "answer_checked",
+      "id": "c11",
+      "topic": "chain",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 140764,
+      "type": "exercise_finished",
+      "id": "c11",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 143004,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 150814,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 150821,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "difficulty": 10,
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 164358,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 173277,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 178094,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 197045,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 206716,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 226176,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 242188,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 266854,
+      "type": "click",
+      "label": "Insert ("
+    },
+    {
+      "t": 273205,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 285521,
+      "type": "click",
+      "label": "Insert )"
+    },
+    {
+      "t": 287698,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 287698,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 289611,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 299169,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 299176,
+      "type": "exercise_opened",
+      "id": "c12",
+      "topic": "chain",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 323005,
+      "type": "answer_checked",
+      "id": "c12",
+      "topic": "chain",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 323005,
+      "type": "exercise_finished",
+      "id": "c12",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 325315,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 329337,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 329343,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "difficulty": 3,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 360425,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 360426,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 360426,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 363034,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 369306,
+      "type": "click",
+      "label": "Product and quotient rule, topic"
+    },
+    {
+      "t": 382405,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 382412,
+      "type": "exercise_opened",
+      "id": "q5",
+      "topic": "pq",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 401543,
+      "type": "answer_checked",
+      "id": "q5",
+      "topic": "pq",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 401543,
+      "type": "exercise_finished",
+      "id": "q5",
+      "topic": "pq",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 405324,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 407975,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 407982,
+      "type": "exercise_opened",
+      "id": "q9",
+      "topic": "pq",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 420216,
+      "type": "round_end"
+    }
+  ]
+}
