@@ -1,0 +1,472 @@
+{
+  "pid": "P04",
+  "condition": "optimized",
+  "session": "directed",
+  "set": 2,
+  "round": 2,
+  "ratings": {
+    "basic": 2,
+    "pq": 2,
+    "chain": 2,
+    "tangent": 1,
+    "optim": 1
+  },
+  "solver": "gurobi",
+  "startedAt": "2026-12-12T20:23:54.280Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 0,
+      "type": "path_replanned",
+      "ids": [
+        "o0",
+        "t8",
+        "o7",
+        "o9",
+        "t7",
+        "t4",
+        "t9"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 9413,
+      "type": "click",
+      "label": "Start"
+    },
+    {
+      "t": 9415,
+      "type": "exercise_opened",
+      "id": "o0",
+      "topic": "optim",
+      "difficulty": 2,
+      "session": "directed"
+    },
+    {
+      "t": 43871,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 43871,
+      "type": "answer_checked",
+      "id": "o0",
+      "topic": "optim",
+      "correct": false,
+      "session": "directed"
+    },
+    {
+      "t": 46345,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 46346,
+      "type": "hint",
+      "id": "o0",
+      "topic": "optim",
+      "session": "directed"
+    },
+    {
+      "t": 76887,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 76888,
+      "type": "answer_checked",
+      "id": "o0",
+      "topic": "optim",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 76888,
+      "type": "exercise_finished",
+      "id": "o0",
+      "topic": "optim",
+      "result": "hint",
+      "session": "directed"
+    },
+    {
+      "t": 77899,
+      "type": "path_replanned",
+      "ids": [
+        "o7",
+        "o6",
+        "o18",
+        "t4",
+        "t8",
+        "o9",
+        "t7"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 80349,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 80350,
+      "type": "exercise_opened",
+      "id": "o7",
+      "topic": "optim",
+      "difficulty": 2,
+      "session": "directed"
+    },
+    {
+      "t": 94657,
+      "type": "answer_checked",
+      "id": "o7",
+      "topic": "optim",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 94657,
+      "type": "exercise_finished",
+      "id": "o7",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 95861,
+      "type": "path_replanned",
+      "ids": [
+        "o9",
+        "t4",
+        "o8",
+        "t7",
+        "t8",
+        "o18",
+        "t9",
+        "o10"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 98341,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 98342,
+      "type": "exercise_opened",
+      "id": "o9",
+      "topic": "optim",
+      "difficulty": 3,
+      "session": "directed"
+    },
+    {
+      "t": 118879,
+      "type": "answer_checked",
+      "id": "o9",
+      "topic": "optim",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 118879,
+      "type": "exercise_finished",
+      "id": "o9",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 120240,
+      "type": "path_replanned",
+      "ids": [
+        "t10",
+        "o8",
+        "o18",
+        "o19",
+        "t9",
+        "t1",
+        "o1"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 123970,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 123971,
+      "type": "exercise_opened",
+      "id": "t10",
+      "topic": "tangent",
+      "difficulty": 3,
+      "session": "directed"
+    },
+    {
+      "t": 196074,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 196074,
+      "type": "hint",
+      "id": "t10",
+      "topic": "tangent",
+      "session": "directed"
+    },
+    {
+      "t": 245576,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 245577,
+      "type": "answer_checked",
+      "id": "t10",
+      "topic": "tangent",
+      "correct": false,
+      "session": "directed"
+    },
+    {
+      "t": 265733,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 265734,
+      "type": "answer_checked",
+      "id": "t10",
+      "topic": "tangent",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 265734,
+      "type": "exercise_finished",
+      "id": "t10",
+      "topic": "tangent",
+      "result": "hint",
+      "session": "directed"
+    },
+    {
+      "t": 266273,
+      "type": "path_replanned",
+      "ids": [
+        "t9",
+        "t1",
+        "t12",
+        "o18",
+        "o19",
+        "o1"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 270284,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 270285,
+      "type": "exercise_opened",
+      "id": "t9",
+      "topic": "tangent",
+      "difficulty": 3,
+      "session": "directed"
+    },
+    {
+      "t": 305837,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 305837,
+      "type": "answer_checked",
+      "id": "t9",
+      "topic": "tangent",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 305837,
+      "type": "exercise_finished",
+      "id": "t9",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 306101,
+      "type": "path_replanned",
+      "ids": [
+        "o8",
+        "t12",
+        "o18",
+        "t5",
+        "o19"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 310060,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 310061,
+      "type": "exercise_opened",
+      "id": "o8",
+      "topic": "optim",
+      "difficulty": 3,
+      "session": "directed"
+    },
+    {
+      "t": 316277,
+      "type": "click",
+      "label": "Hint"
+    },
+    {
+      "t": 316277,
+      "type": "hint",
+      "id": "o8",
+      "topic": "optim",
+      "session": "directed"
+    },
+    {
+      "t": 332625,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 332626,
+      "type": "answer_checked",
+      "id": "o8",
+      "topic": "optim",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 332626,
+      "type": "exercise_finished",
+      "id": "o8",
+      "topic": "optim",
+      "result": "hint",
+      "session": "directed"
+    },
+    {
+      "t": 332777,
+      "type": "path_replanned",
+      "ids": [
+        "o19",
+        "t12",
+        "t5"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 334942,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 334943,
+      "type": "exercise_opened",
+      "id": "o19",
+      "topic": "optim",
+      "difficulty": 4,
+      "session": "directed"
+    },
+    {
+      "t": 357468,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 357468,
+      "type": "answer_checked",
+      "id": "o19",
+      "topic": "optim",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 357468,
+      "type": "exercise_finished",
+      "id": "o19",
+      "topic": "optim",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 357590,
+      "type": "path_replanned",
+      "ids": [
+        "t5",
+        "o14"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 359527,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 359528,
+      "type": "exercise_opened",
+      "id": "t5",
+      "topic": "tangent",
+      "difficulty": 4,
+      "session": "directed"
+    },
+    {
+      "t": 382263,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 382263,
+      "type": "answer_checked",
+      "id": "t5",
+      "topic": "tangent",
+      "correct": true,
+      "session": "directed"
+    },
+    {
+      "t": 382263,
+      "type": "exercise_finished",
+      "id": "t5",
+      "topic": "tangent",
+      "result": "no_help",
+      "session": "directed"
+    },
+    {
+      "t": 382381,
+      "type": "path_replanned",
+      "ids": [
+        "t2"
+      ],
+      "solver": "gurobi"
+    },
+    {
+      "t": 384168,
+      "type": "click",
+      "label": "Next"
+    },
+    {
+      "t": 384170,
+      "type": "exercise_opened",
+      "id": "t2",
+      "topic": "tangent",
+      "difficulty": 5,
+      "session": "directed"
+    },
+    {
+      "t": 420605,
+      "type": "round_end"
+    }
+  ]
+}
