@@ -1,0 +1,233 @@
+{
+  "pid": "P03",
+  "condition": "free",
+  "session": "open-world",
+  "set": 1,
+  "round": 2,
+  "ratings": {
+    "basic": 6,
+    "pq": 6,
+    "chain": 6,
+    "tangent": 3,
+    "optim": 4
+  },
+  "solver": "",
+  "startedAt": "2026-12-12T17:55:57.408Z",
+  "events": [
+    {
+      "t": 0,
+      "type": "round_start"
+    },
+    {
+      "t": 4920,
+      "type": "click",
+      "label": "Chain rule, topic"
+    },
+    {
+      "t": 21676,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 21691,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "difficulty": 10,
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 236778,
+      "type": "click",
+      "label": "Insert xⁿ"
+    },
+    {
+      "t": 331317,
+      "type": "click",
+      "label": "Skip"
+    },
+    {
+      "t": 331317,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 331317,
+      "type": 3,
+      "id": "c23",
+      "topic": "chain",
+      "result": "skipped",
+      "typeName": "Chain with another rule",
+      "session": "open-world"
+    },
+    {
+      "t": 337057,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 339935,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 339940,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "difficulty": 2,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 350918,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "correct": false,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 357878,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 358633,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 358633,
+      "type": 1,
+      "id": "c0",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 360105,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 363326,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 363333,
+      "type": "exercise_opened",
+      "id": "c11",
+      "topic": "chain",
+      "difficulty": 3,
+      "session": "open-world"
+    },
+    {
+      "t": 379483,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 380643,
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "t": 380644,
+      "type": "answer_checked",
+      "id": "c11",
+      "topic": "chain",
+      "correct": true,
+      "session": "open-world"
+    },
+    {
+      "t": 380644,
+      "type": "exercise_finished",
+      "id": "c11",
+      "topic": "chain",
+      "result": "no_help",
+      "session": "open-world"
+    },
+    {
+      "t": 382415,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 385217,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 385222,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "difficulty": 3,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 397104,
+      "type": "click",
+      "label": "Insert xⁿ"
+    },
+    {
+      "t": 400489,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "correct": true,
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 400489,
+      "type": 1,
+      "id": "c6",
+      "topic": "chain",
+      "result": "no_help",
+      "typeName": "Linear inside",
+      "session": "open-world"
+    },
+    {
+      "t": 402423,
+      "type": "click",
+      "label": "Choose another"
+    },
+    {
+      "t": 405693,
+      "type": "click",
+      "label": "Do this"
+    },
+    {
+      "t": 405698,
+      "type": 2,
+      "id": "c13",
+      "topic": "chain",
+      "difficulty": 4,
+      "typeName": "Power inside",
+      "session": "open-world"
+    },
+    {
+      "t": 416969,
+      "type": "click",
+      "label": "Insert x²"
+    },
+    {
+      "t": 420212,
+      "type": "round_end"
+    }
+  ]
+}
