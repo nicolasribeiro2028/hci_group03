@@ -1,0 +1,184 @@
+%% This file is adapted from: https://www.overleaf.com/latex/templates/acm-conference-proceedings-primary-article-template/wbvnghjbzwpc
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+\documentclass[sigconf, nonacm]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+
+\usepackage{lipsum}
+
+
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{HCI Group XX -- User Study Report}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+
+\author{Author 1}
+\affiliation{%
+  \institution{ETH Zürich}
+  \city{Zürich}
+  \country{Switzerland}
+}
+
+\author{Author 2}
+\affiliation{%
+  \institution{ETH Zürich}
+  \city{Zürich}
+  \country{Switzerland}
+}
+
+\author{Author 4}
+\affiliation{%
+  \institution{ETH Zürich}
+  \city{Zürich}
+  \country{Switzerland}
+}
+
+\author{Author 5}
+\affiliation{%
+  \institution{ETH Zürich}
+  \city{Zürich}
+  \country{Switzerland}
+}
+
+\author{Author 6}
+\affiliation{%
+  \institution{ETH Zürich}
+  \city{Zürich}
+  \country{Switzerland}
+}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+\renewcommand{\shortauthors}{HCI Group XX}
+
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+
+\section{Introduction}
+
+This section has some LaTeX tips, but you should replace the contents of each section with your own work.
+Please refer to the instructions for what should go inside of each section.
+
+
+\subsection{Subsections}
+
+Subsections can be useful for keeping things organized.
+
+
+\subsection{Adding Figures}
+
+The ``\verb|figure|'' environment should be used for figures. To span both columns, use figure* instead of figure and \verb|\textwidth| instead of \verb|\linewidth|. 
+
+\begin{figure}[h]
+  \centering
+ \includegraphics[width=\linewidth]{sample-franklin}
+  \caption{1907 Franklin Model D roadster. Photograph by Harris \&
+    Ewing, Inc. [Public domain], via Wikimedia
+    Commons. (\url{https://goo.gl/VLCRBB}).}
+  \Description{A woman and a girl in white dresses sit in an open car.}
+\end{figure}
+
+% You can make a figure span the entire page by using figure* instead of figure and \verb|\textwidth| instead of \verb|\linewidth|. 
+% i.e., \begin{figure*}  ... \includegraphics[width=\textwidth] ...
+
+
+\subsection{Tables}
+
+\begin{table}[h]
+  \caption{Example Table}
+  \label{tab:results}
+  \begin{tabular}{lrr}
+    \toprule
+    Condition & Time (s) & Score \\
+    \midrule
+    Baseline    & 48.2 (9.1) & 62.5 (11.3) \\
+    Condition 1       & 41.7 (8.4) & 71.0 (9.8)  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+You can include tables like this example.
+You may find it useful to use a graphical interface to create a table and then export the raw LaTeX (e.g., using this website: \url{https://www.tablesgenerator.com/latex_tables}).
+
+
+\subsection{References}
+
+To include references, you can add the BibTex to references.bib and then reference them in your text like this~\cite{wobbrock2011art, braun2006thematic, fitts1954}.
+
+
+\section{Study Design}
+
+\lipsum[1-6]  % This creates three paragraphs of gibberish
+
+
+\section{Results}
+
+\lipsum[1-10]
+
+
+\section{Discussion} 
+
+\lipsum[1-3]
+
+\section{Limitations}
+
+\lipsum[1-2]
+
+
+\section{Future Work}
+
+\lipsum[1-2]
+
+
+\section{Conclusion}
+
+\lipsum[1]
+
+
+
+
+%%
+%% The acknowledgments section is defined using the "acks" environment
+%% (and NOT an unnumbered section). This ensures the proper
+%% identification of the section in the article metadata, and the
+%% consistent spelling of the heading.
+% \begin{acks}
+% % To Robert, for the bagels and explaining CMYK and color spaces.
+% \end{acks}
+
+
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.

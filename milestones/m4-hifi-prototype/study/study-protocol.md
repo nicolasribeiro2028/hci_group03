@@ -23,12 +23,12 @@ Both conditions use the same exercise screen, feedback, time budget and look. On
 
 Each participant gets a code and a group before the session. The group sets which condition comes first and which topic set goes with each condition. Pilot participants get the codes PP1 and PP2 and the groups G1 and G2. Their data are not part of the analysis.
 
-| Code | Group | Round 1 | Round 2 |
-|---|---|---|---|
-| P01, P05 | G1 | A on set 1 | B on set 2 |
-| P02, P06 | G2 | B on set 2 | A on set 1 |
-| P03, P07 | G3 | A on set 2 | B on set 1 |
-| P04, P08 | G4 | B on set 1 | A on set 2 |
+| Code     | Group | Round 1    | Round 2    |
+| -------- | ----- | ---------- | ---------- |
+| P01, P05 | G1    | A on set 1 | B on set 2 |
+| P02, P06 | G2    | B on set 2 | A on set 1 |
+| P03, P07 | G3    | A on set 2 | B on set 1 |
+| P04, P08 | G4    | B on set 1 | A on set 2 |
 
 ## Materials
 

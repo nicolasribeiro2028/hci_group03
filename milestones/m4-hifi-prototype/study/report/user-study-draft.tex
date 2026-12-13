@@ -1,0 +1,161 @@
+%% Based on the course template (ACM conference proceedings, sigconf, nonacm).
+\documentclass[sigconf, nonacm]{acmart}
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\newcommand{\pv}[1]{\textit{p}~=~#1}
+
+\begin{document}
+
+\title{HCI Group 03 -- User Study Report (Draft)}
+\subtitle{Guided Path vs.\ Open World: Who Should Choose the Next Practice Exercise?\\ Draft for the TA: full results, outline of the other sections}
+
+\author{Franco Fierro Brandes}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+\author{Nicolas Ribeiro}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+\author{Noah Faoro}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+\author{Rafael Bragança Oliveira}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+\author{Reto Russmann}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+\author{Valentin Fontana}
+\affiliation{\institution{ETH Zürich}\city{Zürich}\country{Switzerland}}
+
+\renewcommand{\shortauthors}{HCI Group 03}
+
+\maketitle
+
+\section{Introduction (outline)}
+\begin{itemize}
+  \item \textbf{Motivation:} needfinding showed that students under time pressure want to learn, not only finish, and that deciding what to practise costs time. In Milestone~3 an integer program (Gurobi) plans a path of exercises for a time budget and re-plans after every answer; it beat simple rules in simulation, but not yet with real students.
+  \item \textbf{Goal:} does an optimized, predefined path help students practise more efficiently than choosing freely, without learning less, and how does each feel?
+  \item \textbf{Interfaces} (Figure~\ref{fig:ui}): same prototype, 7-minute round, same exercise bank, exercise screen and look; only the way of choosing differs. A, guided path: the planner's path, next exercise in one click. B, open world: topic graph, any exercise in any order.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[height=4.4cm]{figures/ui-guided}\hfill
+  \includegraphics[height=4.4cm]{figures/ui-open}\hfill
+  \includegraphics[height=4.4cm]{figures/ui-exercise}
+  \caption{The two conditions in the study version of the prototype. Left: A, guided path, built by the optimizer and read from Start upwards. Middle: B, open world, where the student selects a topic in the graph and picks any exercise from its list. Right: the exercise screen shared by both conditions, here with a hint after a wrong answer.}
+  \Description{Three screenshots: a vertical path of numbered exercise stops grouped by topic, a topic graph with a list of exercises and Do this buttons, and an exercise card with answer field, math keys, Check button, a hint, and Solution and Skip buttons.}
+  \label{fig:ui}
+\end{figure*}
+
+\section{Study Design (outline)}
+\begin{itemize}
+  \item \textbf{Apparatus:} one laptop with the prototype running locally (Gurobi), online form, paper and pen for the tests, one facilitator per session following a written script.
+  \item \textbf{Independent variable:} how the next exercise is chosen (A: planner, B: student). Within-subjects; topic set~1 (product/quotient, chain rule) and set~2 (tangent lines, optimization); order and set counterbalanced over four groups of two.
+  \item \textbf{Dependent variables:} from the session log: exercises completed and solved without help, hints, time and clicks spent choosing, difficulty vs.\ self-rating, topic switches. Learning gain (post $-$ pre, three items per set). Five 7-point ratings after each round. Preference and two interview questions.
+  \item \textbf{Hypotheses:} H1 A: more exercises completed and solved without help. H2 A: less time and fewer clicks choosing. H3 B: more sense of control. H4 A: less mental demand. H5 learning gain in A at least as high as in B.
+  \item \textbf{Procedure:} introduction and consent, background, self-rating, pre-test, demo, two rounds (instructions, 7 minutes, post-test, questionnaire), preference, interview, debrief. Two pilot sessions on 8 December; the setup has many steps because the app and the form record all data, so we kept it and recorded a training video for the facilitators.
+  \item \textbf{Participants:} 8 students not taking HCI (age $M=22.5$, $SD=2.27$, 19--25; 7 men, 1 woman; 6 computer science or cyber security, 1 chemistry, 1 mathematics).
+  \item \textbf{Analysis:} as in the lecture: Wilcoxon signed-rank for ratings and test scores; for log measures Shapiro--Wilk on the differences, then paired t-test or Wilcoxon; Cohen's $d$ and $r$ as effect sizes; $\alpha=.05$; thematic summary of the comments. 85 chain-rule log events with an overwritten event name were recovered from their other fields.
+\end{itemize}
+
+\section{Results}
+
+\begin{table*}[t]
+  \caption{Results per condition: mean (SD) over $n=8$ participants, test statistic, two-sided $p$ and effect size. $t$: paired t-test (differences normal by Shapiro--Wilk), effect size Cohen's $d$. $W$: Wilcoxon signed-rank test (ratings, test scores and non-normal measures), effect size $r$. Ratings are from 1 to 7.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Measure & A: guided & B: open & Statistic & $p$ & Effect size \\
+    \midrule
+    Exercises completed & 9.0 (3.3) & 6.9 (2.7) & $t(7)=1.07$ &.318 & $d=0.38$ \\
+    Solved without help & 8.1 (3.3) & 5.8 (2.4) & $t(7)=1.39$ &.208 & $d=0.49$ \\
+    Hints used & 0.8 (1.0) & 1.0 (1.2) & $t(7)=-0.34$ &.741 & $d=0.12$ \\
+    Time choosing per round (s) & 33.1 (6.9) & 92.8 (39.3) & $t(7)=-3.80$ &\textbf{.007} & $d=1.34$ \\
+    \quad to the first exercise (s) & 12.6 (7.9) & 22.7 (11.1) & $t(7)=-1.65$ &.142 & $d=0.59$ \\
+    \quad between exercises (s) & 2.4 (0.8) & 10.9 (4.5) & $W=0.0$ &\textbf{.008} & $r=.89$ \\
+    Clicks per exercise reached & 1.0 (0.0) & 2.4 (0.4) & $W=0.0$ &\textbf{.008} & $r=.89$ \\
+    Clicks per round & 18.1 (9.1) & 30.8 (7.3) & $t(7)=-2.76$ &\textbf{.028} & $d=0.98$ \\
+    Difficulty (1--10) & 5.8 (1.5) & 4.5 (0.6) & $t(7)=2.20$ &.064 & $d=0.78$ \\
+    Difficulty $-$ self-rating & $-$0.1 (1.8) & $-$1.1 (2.7) & $t(7)=1.44$ &.193 & $d=0.51$ \\
+    Topic switches & 3.6 (2.0) & 1.4 (0.9) & $t(7)=2.35$ &.051 & $d=0.83$ \\
+    Learning gain (0--3) & 1.0 (0.8) & $-$0.1 (1.0) & $W=0.0$ &.062 & $r=.72$ \\
+    \midrule
+    Perceived learning & 3.5 (2.1) & 4.0 (1.6) & $W=5.5$ &.688 & $r=.19$ \\
+    Mental demand & 3.5 (1.9) & 3.4 (2.1) & $W=11.5$ &.781 & $r=.15$ \\
+    Sense of control & 2.6 (0.9) & 6.1 (1.2) & $W=0.0$ &\textbf{.008} & $r=.89$ \\
+    Right exercises for me & 4.3 (1.8) & 4.3 (2.3) & $W=10.0$ &1.000 & $r=.04$ \\
+    Easy to decide what's next & 6.8 (0.7) & 5.1 (1.6) & $W=0.0$ &\textbf{.031} & $r=.78$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/performance}
+  \caption{Behaviour and learning per participant (lines connect the two rounds of one participant), with box plots and the test and $p$ from Table~\ref{tab:results}.}
+  \Description{Six paired box plots comparing A and B: exercises completed, solved without help, time spent choosing, clicks to reach an exercise, difficulty relative to the self-rating, and learning gain.}
+  \label{fig:performance}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/questionnaire}
+  \caption{Questionnaire ratings after each round, from 1 (strongly disagree) to 7 (strongly agree), with Wilcoxon signed-rank $p$.}
+  \Description{Five paired box plots of the questionnaire items for A and B: learned something, mental demand, in control, right exercises, easy to decide.}
+  \label{fig:questionnaire}
+\end{figure*}
+
+\paragraph{Efficiency (H1, H2)}
+Table~\ref{tab:results} and Figure~\ref{fig:performance} summarise the results. With the guided path, participants completed 9.0 exercises per round on average ($SD=3.3$) and with open world 6.9 ($SD=2.7$), and they solved 8.1 against 5.8 without help. Paired t-tests showed that neither difference was significant, $t(7)=1.07$, \pv{.318}, $d=0.38$ and $t(7)=1.39$, \pv{.208}, $d=0.49$, so H1 is not supported. A large part of the variance came from the topic sets: rounds on set~2 completed 10.0 exercises on average against 5.9 on set~1, whatever the condition. Order had no visible effect (7.9 in round~1, 8.0 in round~2).
+
+Choosing, however, differed clearly. Participants spent less time choosing per round with the guided path ($M=33.1$\,s, $SD=6.9$) than with open world ($M=92.8$\,s, $SD=39.3$). A paired t-test showed that this difference was significant, $t(7)=-3.80$, \pv{.007}, $d=1.34$, and it went the same way for all eight participants. Most of it came from moving on after an exercise, which took 2.4\,s against 10.9\,s, and each exercise took 1.0 click to reach against 2.4. These two measures were not normally distributed; Wilcoxon signed-rank tests showed that both differences were significant ($W=0$, \pv{.008}, $r=.89$ each). Participants also clicked less per round with the guided path, $t(7)=-2.76$, \pv{.028}, $d=0.98$. These results support H2. In open world, participants worked on easier exercises (difficulty 4.5 against 5.8, $t(7)=2.20$, \pv{.064}), on average about one point below their own rating while the planner chose exercises close to it (\pv{.193}), and switched topics less often (1.4 against 3.6, \pv{.051}). None of these three differences was significant, although their effect sizes were medium to large.
+
+\paragraph{Learning (H5)}
+Learning gain was 1.0 with the guided path and $-$0.1 with open world; a Wilcoxon signed-rank test showed that the difference was not significant, $W=0$, \pv{.062}, $r=.72$, although no participant gained more with open world. The pre-tests limit this comparison: by chance, five of the eight open-world rounds started from a full pre-test score (3/3) against one of eight guided rounds, so most open-world rounds had no room to improve. H5 is supported descriptively, but the data cannot show that the path teaches more.
+
+\paragraph{Experience (H3, H4)}
+Participants felt much more in control with open world ($M=6.1$) than with the guided path ($M=2.6$). A Wilcoxon signed-rank test showed that this difference was significant, $W=0$, \pv{.008}, $r=.89$, with all eight participants rating open world higher, which supports H3. Deciding what to do next was easier with the guided path (6.8 against 5.1, $W=0$, \pv{.031}, $r=.78$). Mental demand was the same in both conditions (3.5 against 3.4, $W=11.5$, \pv{.781}), so H4 is not supported. Perceived learning and ``working on the right exercises for me'' did not differ (Figure~\ref{fig:questionnaire}). Five participants preferred the guided path and three open world.
+
+\paragraph{Qualitative feedback}
+Four themes stood out. \emph{The path removes decisions and keeps the focus on solving:} ``it also helped me focus more on the actual topic since I did not have to choose myself'' (P06), and ``considering there was a time constraint, having a planned path was nicer'' (P03), who would choose themselves when practising on their own time. P04 liked that the path ``forces me to work on the things [I'm] struggling at''. \emph{Choosing gives control, but students choose by surface cues:} P01 preferred open world because ``I prefer studying/learning when I have more control over it''. In the facilitators' notes, P02 said he felt ``a bit constrained since he cannot choose''. Asked how they decided, participants started with the easy exercises (P04, P07, P08), chose ``arbitrarily'' (P01) or by the estimated time shown next to each exercise (P02, P04, P06, P08). P08 found ``too many choices''. \emph{The logic of the path is invisible:} several participants saw no order in it (``they seemed randomized'', P03; ``a bit arbitrary'', P02) or found it repetitive (P01), and P05 asked for ``more explanation on why we are going through this specific path''. \emph{The graph needed learning:} P01, P04 and P06 first did not know where to click in it.
+
+\section{Discussion (outline)}
+\begin{itemize}
+  \item Main result: a trade-off. The path saves time and clicks and makes deciding easy (H2); open world gives much more control (H3). Both consistent for all participants.
+  \item No difference in mental demand (H4) or exercises completed (H1): the 60\,s saved is about one exercise, and topic sets varied far more than conditions.
+  \item In open world students picked easy exercises and judged difficulty by the displayed time, in line with research on study-time allocation ~\cite{metcalfe2005rpl}; the planner kept exercises at their level (desirable difficulties~\cite{bjork1994memory}). Learning gain points the same way, but the ceiling effect prevents a conclusion.
+  \item Control and preference fit autonomy (self-determination theory~\cite{ryan2000sdt}); ``too many choices'' recalls choice overload~\cite{iyengar2000choice}. The path may suit time pressure, free choice open study time (P03), as with the deadline-driven persona.
+  \item The optimizer's benefit is hidden: participants rated ``right exercises'' equally and saw the path as random, so the path should explain its choices.
+\end{itemize}
+
+\section{Limitations (outline)}
+\begin{itemize}
+  \item Small, mostly male CS sample; uncorrected tests over many measures.
+  \item Derivatives were easy for many (ceiling effects); three test items, no retention test, only 7-minute rounds.
+  \item Topic sets differed strongly in speed (counterbalanced, but noisy); graph usability and displayed times may add to B's choosing cost.
+  \item Different facilitators per group; the log repair is our reconstruction; P01's session took about an hour because of setup and explanation (practice rounds still 7 minutes).
+\end{itemize}
+
+\section{Future Work (outline)}
+\begin{itemize}
+  \item A hybrid: path by default with the option to choose or steer it (P02's ``adjuster''), plus a short reason for each exercise; open world grouped by difficulty (P08).
+  \item Harder material or learners still learning it, more test items with a delayed retention test, longer sessions, a larger and more diverse sample.
+\end{itemize}
+
+\section{Conclusion (outline)}
+\begin{itemize}
+  \item The optimizer saved every participant time and clicks and made deciding easier without measurable learning costs, but reduced control for everyone; three of eight still preferred to choose.
+  \item Take-home: optimizing the order of practice is not enough; the plan must show why and leave room to steer.
+\end{itemize}
+
+\section*{Declaration of AI Use}
+We used Claude (Anthropic) through Claude Code to help analyse the session logs and form responses, and to draft and edit parts of this report. The study design, data collection, interpretation and conclusions are ours, and we reviewed all AI-assisted text.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
