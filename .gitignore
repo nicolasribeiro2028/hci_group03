@@ -14,6 +14,9 @@ Thumbs.db
 app-building/master.local.json
 app-building/agent/log.md
 
+# local lecture slides for demos
+slides for demo/
+
 # Common build/dependency dirs (uncomment once implementation stack is chosen)
 # node_modules/
 # __pycache__/

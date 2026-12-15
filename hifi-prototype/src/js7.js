@@ -43,7 +43,7 @@
     var saved = acctUsers()[email];
     if (saved && saved.courses) { S = acctClean(saved); C = S.courses[S.ctx] || S.courses[Object.keys(S.courses)[0]]; }
     else { fresh(); if (email === DEMO) demoSeed(); }
-    dropHci(); lsSet(AK, email); lastSaved = '';
+    dropHci(); refreshRealNotes(); lsSet(AK, email); lastSaved = '';
     if (email === DEMO && C.chats[0] && C.chats[0].msgs.length === 1 && /^Hi! You have already taken/.test(C.chats[0].msgs[0].text || '')) C.chats[0].msgs[0] = demoGreeting();   /* a demo saved by an earlier version gets the current greeting */
     $('#login').hidden = true; $('#login').removeAttribute('inert');
     renderAll(); setFocus(false); applyLayout();
@@ -190,7 +190,7 @@
   function testEnter() {
     lastSaved = '';
     try { sessionStorage.setItem('hifi-test-live', (S.test && S.test.email) || ''); } catch (e) { }
-    dropHci();
+    dropHci(); refreshRealNotes();
     $('#login').hidden = true; $('#login').removeAttribute('inert');
     $('#intro').hidden = true;
     renderAll(); setFocus(false); applyLayout();
@@ -322,10 +322,10 @@
     return (n < 0 ? rest : rest.slice(0, n)).trim() || null;
   }
   function realAsk(question) {
-    var ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
+    var notes = notesFor(), ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
     var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Local agent replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
-    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notesFor() }) })
+    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notes }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         (function poll() {
@@ -334,7 +334,7 @@
             var rep = replyFor(j.text || '', d.id);
             if (!rep) { setTimeout(poll, 1000); return; }
             wait.waiting = false; wait.text = rep; wait.real = true;
-            wait.note = 'Real reply from the reply agent. It is not matched to your slides.'; realWait = null; renderMsgs();
+            wait.note = slideNote(rep, notes); realWait = null; renderMsgs();
           }).catch(function () { setTimeout(poll, 1500); });
         })();
       }).catch(function () { fail('The question could not be saved. Is the Node server running?'); });
@@ -432,6 +432,7 @@
       f.pages = pages.length;
       f.extracting = false;
       if (C.files.indexOf(f) >= 0) renderLeft();
+      offerReadySkills();
     }).catch(function () {
       f.pageText = [];
       f.extracting = false;
@@ -441,10 +442,220 @@
   }
   function extractSavedUploads() {
     if (!S) return;
+    offerReadySkills();
     Object.keys(S.courses).forEach(function (k) {
       S.courses[k].files.forEach(function (f) {
         if (f.defId || f.pageText || !f.blobKey) return;
         blobGet(f.blobKey).then(function (b) { if (b) extractUpload(f, b); }).catch(function () { });
       });
     });
+  }
+  function slideNote(rep, notes) {
+    var names = (notes || []).map(function (n) { return n.name; }).filter(Boolean);
+    var used = names.filter(function (n) { return rep.indexOf(n) >= 0 || rep.indexOf(n.replace(/\.pdf$/i, '')) >= 0; });
+    if (used.length) return 'From your slides: ' + used.join(', ') + '.';
+    if (names.length && /not in the material|not in them|do not define|do not cover|these slides do not/i.test(rep)) return 'Checked your slides (' + names.join(', ') + '). This is not in them.';
+    if (names.length) return 'Checked your slides: ' + names.join(', ') + '.';
+    return 'Real reply from the reply agent. No slides were attached.';
+  }
+  function refreshRealNotes() {
+    if (!S) return;
+    Object.keys(S.courses).forEach(function (k) {
+      var c = S.courses[k], notes = (c.files || []).filter(function (f) { return f.status === 'added'; }).map(function (f) { return { name: f.name }; });
+      (c.chats || []).forEach(function (ch) {
+        (ch.msgs || []).forEach(function (m) { if (m.real && m.text && (!m.note || /not matched/.test(m.note))) m.note = slideNote(m.text, notes); });
+      });
+    });
+  }
+  function tidySkill(s) {
+    s = String(s || '').replace(/\s+/g, ' ').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '').trim();
+    if (s.length < 3 || s.length > 42 || /^(page|slide|week|the|and|for)$/i.test(s)) return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function offerReadySkills() {
+    if (!S) return;
+    Object.keys(S.courses).forEach(function (k) {
+      var c = S.courses[k], batch = [];
+      (c.files || []).forEach(function (f) {
+        if (f.taskOffered || f.defId || !f.pageText || !f.pageText.length) return;
+        f.taskOffered = true; batch.push(f);
+      });
+      if (batch.length) proposeSlideOffer(c, batch);
+    });
+  }
+  function slideFileIds(files) { return files.map(function (f) { return f.id; }).join(','); }
+  function idList(ids) { return String(ids || '').split(',').filter(Boolean); }
+  function skillsAlreadyOffered(ids) {
+    var list = idList(ids);
+    if (list.some(function (id) { var f = fileById(id); return f && f.skillsDrafted; })) return true;
+    return (C.suggested || []).some(function (s) { return list.indexOf(s.fileId) >= 0; });
+  }
+  function filesReadyForQuestions(ids) {
+    var list = idList(ids);
+    if (list.some(function (id) { var f = fileById(id); return f && ((f.topics || []).length || f.skillsDrafted); })) return true;
+    if ((C.suggested || []).some(function (s) { return list.indexOf(s.fileId) >= 0; })) return true;
+    return !!(C.suggested || []).length;
+  }
+  function slideOfferActs(ids) {
+    var acts = [];
+    if (!skillsAlreadyOffered(ids)) acts.push({ label: 'Add skills', act: 'draftskills', arg: ids, dark: true });
+    acts.push({ label: 'Make exercise questions', act: 'draftquestions', arg: ids, dark: true });
+    return acts;
+  }
+  function proposeSlideOffer(c, files) {
+    var ids = slideFileIds(files), names = files.map(function (f) { return f.name; }).join(' and ');
+    var msg = { r: 'ai', offer: true, text: 'I read ' + names + '. Check the slides. I can add skills or make short-answer exercise questions from them.', acts: slideOfferActs(ids) };
+    var ch = c.chats[c.chat] || c.chats[0];
+    if (c === C) post(msg); else if (ch) ch.msgs.push(msg);
+    if (c === C) renderLeft();
+  }
+  var slideWait = null;
+  function parseTask(text) {
+    var s = String(text || '').replace(/```json|```/g, '').trim(), i = s.indexOf('{'), j = s.lastIndexOf('}');
+    if (i < 0 || j < i) return null;
+    try { return JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; }
+  }
+  function normQuote(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function pageHasQuote(f, page, quote) {
+    var nq = normQuote(quote); if (nq.length < 12) return false;
+    var p = (f.pageText || []).filter(function (x) { return x.page === page; })[0];
+    return !!(p && normQuote(p.text).indexOf(nq) >= 0);
+  }
+  function taskNotes(ids) {
+    return String(ids || '').split(',').map(fileById).filter(Boolean).map(function (f) {
+      var pages = (f.pageText || []).map(function (p) { return p && p.text ? 'p.' + p.page + ': ' + p.text : ''; }).filter(Boolean);
+      return { name: f.name, note: pages.join(' | ') };
+    });
+  }
+  function acceptedSkillNames(ids) {
+    var names = [];
+    String(ids || '').split(',').forEach(function (id) {
+      var f = fileById(id); if (!f) return;
+      (f.topics || []).forEach(function (tid) {
+        var t = C.topics.filter(function (x) { return x.id === tid; })[0];
+        if (t && names.indexOf(t.name) < 0) names.push(t.name);
+      });
+      (C.suggested || []).forEach(function (s) { if (s.fileId === id && names.indexOf(s.name) < 0) names.push(s.name); });
+    });
+    if (!names.length) (C.suggested || []).forEach(function (s) { if (names.indexOf(s.name) < 0) names.push(s.name); });
+    return names;
+  }
+  function askSlideTask(kind, ids) {
+    if (slideWait) return;
+    var notes = taskNotes(ids);
+    if (!notes.length) { toast('Those slides are not ready yet.'); return; }
+    var skills = acceptedSkillNames(ids);
+    var task = kind === 'skills'
+      ? 'List exactly 3 skills these slides teach. A skill is a concept a student could practice. Not an author, a date, the course title, or a file name.'
+      : 'Write 3 short-answer exercise questions, one for each of these skills: ' + skills.join(', ') + '. Each question needs 3 or 4 alternatives a student can copy, and exactly one of them is correct. Copy each quote from the named page.';
+    var wait = { r: 'ai', text: kind === 'skills' ? 'Reading the slides for skills…' : 'Reading the slides for exercise questions…', waiting: true };
+    deliver(chat(), wait); slideWait = wait; renderMsgs();
+    var fail = function (msg) { wait.waiting = false; wait.text = msg; slideWait = null; renderMsgs(); };
+    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, question: task, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notes }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        (function poll() {
+          if (slideWait !== wait) return;
+          fetch('/log', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+            var rep = replyFor(j.text || '', d.id);
+            if (!rep) { setTimeout(poll, 1000); return; }
+            slideWait = null; wait.waiting = false;
+            if (kind === 'skills') applySkillDraft(wait, ids, rep); else applyQuestionDraft(wait, ids, rep);
+          }).catch(function () { setTimeout(poll, 1500); });
+        })();
+      }).catch(function () { fail('The slides could not be sent. Is the Node server running?'); });
+  }
+  function applySkillDraft(wait, ids, rep) {
+    var data = parseTask(rep), names = data && Array.isArray(data.skills) ? data.skills : [];
+    var fileId = String(ids).split(',')[0];
+    var clean = [];
+    names.forEach(function (n) {
+      n = tidySkill(n);
+      if (!n || clean.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) return;
+      if ((C.topics || []).some(function (t) { return t.name.toLowerCase() === n.toLowerCase(); })) return;
+      clean.push(n);
+    });
+    clean = clean.slice(0, 3);
+    if (!clean.length) { wait.text = 'I could not pick skills from these slides. Add the ones you want under Skills.'; wait.acts = null; renderMsgs(); return; }
+    idList(ids).forEach(function (id) { var f = fileById(id); if (f) f.skillsDrafted = true; });
+    C.suggested = clean.map(function (name) { return { name: name, fileId: fileId }; });
+    wait.text = 'I suggest these skills: ' + clean.join(', ') + '. Add the ones you want, then make exercise questions.';
+    wait.offer = true; wait.acts = slideOfferActs(ids);
+    chat().msgs.forEach(function (m) {
+      if (!m.offer || !m.acts) return;
+      var arg = (m.acts.filter(function (a) { return a.arg; })[0] || {}).arg;
+      if (arg && idList(ids).some(function (id) { return idList(arg).indexOf(id) >= 0; })) m.acts = slideOfferActs(arg);
+    });
+    renderLeft(); renderMsgs();
+  }
+  function applyQuestionDraft(wait, ids, rep) {
+    var data = parseTask(rep), raw = data && Array.isArray(data.questions) ? data.questions : [], files = String(ids).split(',').map(fileById).filter(Boolean);
+    if (!C.pendingQ) C.pendingQ = {};
+    var kept = 0;
+    raw.forEach(function (q) {
+      if (!q || typeof q.q !== 'string') return;
+      var skillName = String(q.skill || '').trim();
+      var skill = C.topics.filter(function (t) { return t.name.toLowerCase() === skillName.toLowerCase(); })[0];
+      var suggested = (C.suggested || []).some(function (s) { return s.name.toLowerCase() === skillName.toLowerCase(); });
+      if (!skill && !suggested) return;
+      var page = +q.page, quote = String(q.quote || ''), file = null;
+      files.forEach(function (f) { if (!file && pageHasQuote(f, page, quote)) file = f; });
+      if (!file) return;
+      var answers = (Array.isArray(q.answers) ? q.answers : [q.answers]).map(function (a) { return String(a || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      var choices = (Array.isArray(q.choices) ? q.choices : []).map(function (a) { return String(a || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean).slice(0, 4);
+      var tags = (Array.isArray(q.tags) ? q.tags : []).map(function (t) { return String(t || '').trim().toLowerCase(); }).filter(function (t) { return /^[a-z0-9][a-z0-9 -]{1,24}$/.test(t); }).slice(0, 4);
+      if (answers.length && choices.indexOf(answers[0]) < 0) choices.unshift(answers[0]);
+      choices = choices.filter(function (c, i) { return choices.indexOf(c) === i; }).slice(0, 4);
+      if (!answers.length || choices.length < 2 || tags.length < 2) return;
+      var id = 'pq' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var stem = q.q.replace(/\s+/g, ' ').trim();
+      C.pendingQ[id] = { skill: skill ? skill.name : skillName, topicId: skill ? skill.id : '', fileId: file.id, q: stem, choices: choices, answers: answers, hint: String(q.hint || '').trim(), sol: String(q.sol || '').trim(), d: Math.max(1, Math.min(10, +q.d || 4)), tags: tags };
+      kept++;
+    });
+    if (!kept) { wait.text = 'I could not keep a question. Each one needs a quote copied from its page.'; wait.acts = null; renderMsgs(); return; }
+    wait.review = true; wait.offer = true;
+    wait.text = 'These questions are ready. Accept the ones to keep. You can open Exercise mode later.';
+    wait.acts = reviewQuestionActs();
+    renderMsgs();
+  }
+  function reviewQuestionActs() {
+    return Object.keys(C.pendingQ || {}).map(function (id) {
+      var q = C.pendingQ[id];
+      return [{ label: 'Accept ' + q.skill, act: 'takeq', arg: id, dark: true }, { label: 'Dismiss ' + q.skill, act: 'dropq', arg: id }];
+    }).reduce(function (a, b) { return a.concat(b); }, []);
+  }
+  function touchQuestionReview() {
+    var m = null; chat().msgs.forEach(function (x) { if (x.review) m = x; });
+    if (!m) return;
+    var left = Object.keys(C.pendingQ || {});
+    if (!left.length) { m.text = 'Those questions are settled.'; m.review = false; m.offer = false; m.acts = null; }
+    else m.acts = reviewQuestionActs();
+    renderMsgs();
+  }
+  function takeQuestion(id) {
+    var q = C.pendingQ && C.pendingQ[id]; if (!q) return;
+    var topicId = q.topicId;
+    if (!topicId) { addNamedSkill(q.fileId, q.skill); var t = C.topics.filter(function (x) { return x.name.toLowerCase() === q.skill.toLowerCase(); })[0]; topicId = t && t.id; }
+    if (!topicId) return;
+    if (!C.exercises) C.exercises = [];
+    C.exercises.push({ id: 'ux' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), topic: topicId, d: q.d, min: 1, src: 'up', el: q.tags, q: q.q, choices: q.choices || [], answers: q.answers, hint: q.hint, sol: q.sol, kind: 'text' });
+    delete C.pendingQ[id];
+    toast('Questions added to the exercise section.');
+    touchQuestionReview();
+  }
+  function dropQuestion(id) {
+    if (C.pendingQ) delete C.pendingQ[id];
+    touchQuestionReview();
+  }
+  function addNamedSkill(fileId, name) {
+    name = String(name || '').trim(); if (!name) return false;
+    var known = C.topics.some(function (t) { return t.name.toLowerCase() === name.toLowerCase(); });
+    if (!known) {
+      var id = 'sk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      C.topics.push({ id: id, name: name, slide: null });
+      var f = fileById(fileId); if (f) { f.topics = f.topics || []; if (f.topics.indexOf(id) < 0) f.topics.push(id); }
+      if (S.test && C.ratings[id] == null) { C.ratings[id] = 0; C.start[id] = 0; }
+    }
+    if (C.suggested) C.suggested = C.suggested.filter(function (s) { return s.name.toLowerCase() !== name.toLowerCase(); });
+    return !known;
   }

@@ -603,6 +603,10 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 #left .topic .t2 { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
 #left .topic .t2 .bar { flex: 1; }
 #left .topic .val { min-width: 54px; text-align: right; font-size: 14px; color: var(--soft); }
+#left .sug { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; }
+#left .sug span { flex: 1; min-width: 0; font-size: 14px; }
+#left .sugbtn { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+#left .sugbtn:hover { background: var(--fill); }
 
 /* ---- graph ---- */
 .exbody.road:has(.exgraph) { overflow: hidden; align-items: stretch; min-height: 0; padding: 12px 16px 16px; }
@@ -728,6 +732,13 @@ button.sent:hover .cite, button.sent.cited .cite { background: #b38600; color: #
 .excurtop { display: flex; align-items: center; gap: 12px; }
 .exchip { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
 .exq { font-size: 26px; line-height: 1.3; margin: 14px 0 20px; font-weight: 500; }
+.qpick { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; }
+.qpick span { flex: 1; font-size: 15px; }
+.qpick .sugbtn { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.qpick .sugbtn:hover { background: var(--fill); }
+.exalts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; user-select: text; }
+.exalts li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 16px; line-height: 1.35; }
+.exalts span { display: inline-block; min-width: 1.2em; font-weight: 700; }
 .exans { display: grid; gap: 10px; }
 .mkeys { display: flex; gap: 6px; flex-wrap: wrap; }
 .exview .mk { min-width: 36px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; padding: 0 8px; }
@@ -909,6 +920,17 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
 .brandmark { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; padding-right: 14px; border-right: 1px solid var(--line2); }
 .brandmark .brandsvg { width: 30px; height: 30px; }
 .wordmark { font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--ink); }
+
+/* Sign-in and the first-run setup share one card: light page, white panel, ink and yellow. */
+#login, #intro { background: #f4f5f7; align-items: flex-start; justify-content: center; padding: 40px 16px 48px; }
+#login .ibox, #intro .ibox { background: #fff; border: 1px solid #e6e8ec; border-radius: 18px; box-shadow: 0 12px 40px rgba(27, 31, 42, .08); padding: 28px 32px 24px; margin: auto; color: #1B1F2A; }
+#login .ititle, #intro .ititle { color: #1B1F2A; }
+#login .btn.dark, #intro .btn.dark { background: #1B1F2A; border-color: #1B1F2A; color: #fff; }
+#login .btn.dark:hover, #intro .btn.dark:hover { background: #000; border-color: #000; }
+#login .inp:focus, #login .inp:focus-visible, #intro .area:focus, #intro .area:focus-visible, #intro .inp:focus, #intro .inp:focus-visible { outline: 0; border-color: #1B1F2A; box-shadow: 0 0 0 3px rgba(245, 197, 24, .45); }
+#intro .how b { background: #F5C518; color: #1B1F2A; }
+#intro .pc:hover { background: #fff8dc; border-color: #e2b400; }
+#intro .pc.on { background: #F5C518; color: #1B1F2A; border-color: #e2b400; font-weight: 600; }
 .msg.ai .av { font-size: 0; color: transparent; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22256%22%20fill%3D%22%231B1F2A%22/%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%280.7%29%20translate%28-284.6837058467675%20-235.79073538308126%29%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2244%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%3Cpath%20d%3D%22M110%20410%20C118%20300%20140%20130%20178%20130%20C216%20130%20240%20400%20282%20400%20C318%20400%20352%20270%20380%20200%22/%3E%20%20%20%3Cpath%20d%3D%22M328.8837255553983%20227.40668690126844%20L380%20200%20L398.11406983831955%20255.09882461443692%22/%3E%20%20%20%3Ccircle%20cx%3D%22419.367411693535%22%20cy%3D%22101.58147076616254%22%20r%3D%2262%22%20fill%3D%22%23F5C518%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
 </style>
 
@@ -941,6 +963,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
 
 <div id="intro">
   <div class="ibox">
+    <div class="brandhero"><svg class="brandsvg" role="img" aria-label="NUDGE" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#1B1F2A"/><g transform="translate(256 256) scale(0.7) translate(-284.6837058467675 -235.79073538308126)" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">   <path d="M110 410 C118 300 140 130 178 130 C216 130 240 400 282 400 C318 400 352 270 380 200"/>   <path d="M328.8837255553983 227.40668690126844 L380 200 L398.11406983831955 255.09882461443692"/>   <circle cx="419.367411693535" cy="101.58147076616254" r="62" fill="#F5C518" stroke="none"/></g></svg></div>
     <div class="ititle" id="ititle">Hey, ready to study?</div>
     <p class="isub" id="isub">Practice with help that comes only from your own course slides.</p>
     <ul class="how" id="how">
@@ -1244,7 +1267,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     }
     greet(S.courses.calc); greet(S.courses.linalg);
   }
-  var PAST = ['Calculus I', 'Calculus II', 'Linear Algebra', 'Statistics', 'Probability', 'Discrete Mathematics', 'Differential Equations', 'Numerical Methods'];
+  var PAST = ['Calculus I', 'Calculus II', 'Linear Algebra', 'Statistics', 'Probability', 'Discrete Mathematics', 'Differential Equations', 'Numerical Methods', 'HCI'];
   var NONE = 'None of these';
   function greetText() {
         return 'Hi! Add your course material to get started. I can answer without it, but I cannot point to your slides.';
@@ -1334,7 +1357,11 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     if (!C.topics.length && C.empty) {
       h += '<div class="small" style="margin-bottom:8px"><strong>We could not find any topics.</strong> The file may be a scan or have very little text. Add another file, or list the topics you want to work on.</div>' +
         '<input class="inp" id="manual" placeholder="Type a topic and press Enter" aria-label="Add a topic">';
-    } else if (!C.topics.length && C.loading === 0) h += '<div class="small soft">Add a file in Material and its topics show up here.</div>';
+    } else if (!C.topics.length && C.loading === 0 && !(C.suggested && C.suggested.length)) h += '<div class="small soft">Add a file in Material and its topics show up here.</div>';
+    if (C.suggested && C.suggested.length) h += '<div class="small soft" style="margin-bottom:6px">Suggested from your new slides.</div>' + C.suggested.map(function (s) {
+      var arg = esc(s.fileId + '|' + s.name);
+      return '<div class="sug"><span>' + esc(s.name) + '</span><button type="button" class="sugbtn" data-act="addskill" data-arg="' + arg + '" aria-label="Add ' + esc(s.name) + '" title="Add">+</button><button type="button" class="sugbtn" data-act="dropskill" data-arg="' + arg + '" aria-label="Dismiss ' + esc(s.name) + '" title="Dismiss">×</button></div>';
+    }).join('');
     h += C.topics.map(function (t) {
       var r = C.ratings[t.id], on = chat().mode && chat().mode.topic === t.id;
       return '<div class="topic' + (on ? ' on' : '') + '"><button type="button" class="tmain" data-topic="' + t.id + '"><span class="t1"><span' + (on ? ' style="font-weight:600"' : '') + '>' + esc(t.name) + (C.own[t.id] ? '<span class="own">On my own</span>' : '') + '</span></span>' +
@@ -1511,7 +1538,17 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
       if (m.note) o += '<div class="bnote">' + esc(m.note) + '</div>';
       if (m.sents) o += evidenceHtml(m, i);
       if (m.result) o += '<div class="result"><b>' + esc(m.result.line) + '</b><div class="rd2">' + esc(m.result.sub) + '</div></div>';
-      if (m.acts && i === ch.msgs.length - 1 && !pending) o += '<div class="acts">' + m.acts.map(function (a) { return '<button class="btn small' + (a.dark ? ' dark' : '') + '" data-act="' + a.act + '"' + (a.arg != null ? ' data-arg="' + esc(a.arg) + '"' : '') + '>' + esc(a.label) + '</button>'; }).join('') + '</div>';
+      if (m.acts && (m.offer || i === ch.msgs.length - 1) && !pending) o += '<div class="acts">' + m.acts.filter(function (a) {
+        if (a.act === 'dropq') return false;
+        return !(a.act === 'draftskills' && (String(m.text || '').indexOf('I suggest these skills') === 0 || skillsAlreadyOffered(a.arg)));
+      }).map(function (a) {
+        if (a.act === 'takeq') {
+          var pq = C.pendingQ && C.pendingQ[a.arg], nm = pq ? pq.skill : String(a.label || '').replace(/^Accept /, '');
+          return '<div class="qpick"><span>' + esc(nm) + '</span><button type="button" class="sugbtn" data-act="takeq" data-arg="' + esc(a.arg) + '" aria-label="Accept ' + esc(nm) + '" title="Accept">+</button><button type="button" class="sugbtn" data-act="dropq" data-arg="' + esc(a.arg) + '" aria-label="Dismiss ' + esc(nm) + '" title="Dismiss">×</button></div>';
+        }
+        var off = a.act === 'draftquestions' && !filesReadyForQuestions(a.arg);
+        return '<button class="btn small' + (a.dark ? ' dark' : '') + '" data-act="' + a.act + '"' + (a.arg != null ? ' data-arg="' + esc(a.arg) + '"' : '') + (off ? ' disabled' : '') + '>' + esc(a.label) + '</button>';
+      }).join('') + '</div>';
       return o + '</div></div>';
     }).join('');
     if (pending) h += '<div class="msg ai enter" aria-hidden="true"><span class="av">AI</span><div class="bubble typing"><i></i><i></i><i></i></div></div>';
@@ -1850,6 +1887,23 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
       else if (a === 'exmode') exOpen();
       else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d, 'sample'); }); }
       else if (a === 'ask') { userSay(arg); answer(arg); }
+      else if (a === 'addskill' || a === 'addskills') {
+        var parts = a === 'addskills' ? String(arg || '').split('||') : [arg];
+        var fresh = [];
+        parts.forEach(function (p) { var i = String(p).indexOf('|'), nm = i < 0 ? p : p.slice(i + 1); if (addNamedSkill(i < 0 ? '' : p.slice(0, i), nm)) fresh.push(nm); });
+        renderLeft(); renderMsgs();
+        toast(fresh.length ? fresh.join(', ') + (fresh.length === 1 ? ' added to Skills.' : ' added to Skills.') : 'Those skills are already in Skills.');
+        if (a === 'addskills' && fresh.length) post({ r: 'ai', text: 'Skills updated. Rate them whenever you are ready.', acts: [{ label: 'Rate my knowledge', act: 'assess' }] });
+      }
+      else if (a === 'draftskills') askSlideTask('skills', arg);
+      else if (a === 'draftquestions') { if (!filesReadyForQuestions(arg)) return; askSlideTask('questions', arg); }
+      else if (a === 'takeq') takeQuestion(arg);
+      else if (a === 'dropq') dropQuestion(arg);
+      else if (a === 'dropskill') {
+        var di = String(arg || '').indexOf('|'), dn = di < 0 ? arg : arg.slice(di + 1);
+        if (C.suggested) C.suggested = C.suggested.filter(function (s) { return s.name.toLowerCase() !== String(dn || '').toLowerCase(); });
+        renderLeft();
+      }
       else if (a === 'retry') { var mr = chat().mode; if (mr && !mr.solved) { mr.heat = []; post({ r: 'ai', kick: 'Problem', strong: PROBLEMS[mr.pid].text, text: 'Your turn. Write your own attempt now. I will note that you saw the solution first.' }); $('#inp').focus(); } }
       else if (a === 'stopcheck') { chat().mode = null; post({ r: 'ai', text: 'Check stopped. Nothing was marked. You can try it again whenever you like.', acts: [{ label: 'Practice the chain rule', act: 'practice', arg: 'p1' }, { label: 'Practice the product rule', act: 'practice', arg: 'p2' }] }); renderLeft(); }
       else if (a === 'lecture') {
@@ -2046,7 +2100,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     var g = $('#b-graph'); if (g) g.hidden = STUDY_ON || STUDY === 'optimized';
     var inTest = !!(S && S.test);
     var xb = $('#b-export'); if (xb) xb.hidden = STUDY_ON || !inTest;
-    var ab = $('#b-appmode'); if (ab) ab.hidden = STUDY_ON || inTest || !S || !S.started;
+    var ab = $('#b-appmode'); if (ab) ab.hidden = true; /* application mode stays in the page; the header button is not shown */
     var who = $('#test-who'); if (who) { who.hidden = !inTest; if (inTest) who.textContent = S.test.email || S.test.name || ''; }
   }
   function offerProblems() {
@@ -2098,6 +2152,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     if (e.target.closest && e.target.closest('#b-exit')) { setFocus(false); return; }
     if (e.target.closest && e.target.closest('#b-practice')) {
       if (STUDY_ON || STUDY === 'free') return;
+      if (S.ctx !== 'calc') { toast('Exercise mode is only enabled for the Calculus class.'); return; }
       if (S.exOn) { exExit(); return; }
       exOpen();
     }
@@ -2341,7 +2396,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     var saved = acctUsers()[email];
     if (saved && saved.courses) { S = acctClean(saved); C = S.courses[S.ctx] || S.courses[Object.keys(S.courses)[0]]; }
     else { fresh(); if (email === DEMO) demoSeed(); }
-    dropHci(); lsSet(AK, email); lastSaved = '';
+    dropHci(); refreshRealNotes(); lsSet(AK, email); lastSaved = '';
     if (email === DEMO && C.chats[0] && C.chats[0].msgs.length === 1 && /^Hi! You have already taken/.test(C.chats[0].msgs[0].text || '')) C.chats[0].msgs[0] = demoGreeting();   /* a demo saved by an earlier version gets the current greeting */
     $('#login').hidden = true; $('#login').removeAttribute('inert');
     renderAll(); setFocus(false); applyLayout();
@@ -2488,7 +2543,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function testEnter() {
     lastSaved = '';
     try { sessionStorage.setItem('hifi-test-live', (S.test && S.test.email) || ''); } catch (e) { }
-    dropHci();
+    dropHci(); refreshRealNotes();
     $('#login').hidden = true; $('#login').removeAttribute('inert');
     $('#intro').hidden = true;
     renderAll(); setFocus(false); applyLayout();
@@ -2620,10 +2675,10 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     return (n < 0 ? rest : rest.slice(0, n)).trim() || null;
   }
   function realAsk(question) {
-    var ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
+    var notes = notesFor(), ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
     var fail = function (msg) { wait.waiting = false; wait.text = msg; wait.note = 'Local agent replies are on. Switch them off in the chat header to use scripted answers.'; realWait = null; renderMsgs(); };
-    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notesFor() }) })
+    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notes }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         (function poll() {
@@ -2632,7 +2687,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
             var rep = replyFor(j.text || '', d.id);
             if (!rep) { setTimeout(poll, 1000); return; }
             wait.waiting = false; wait.text = rep; wait.real = true;
-            wait.note = 'Real reply from the reply agent. It is not matched to your slides.'; realWait = null; renderMsgs();
+            wait.note = slideNote(rep, notes); realWait = null; renderMsgs();
           }).catch(function () { setTimeout(poll, 1500); });
         })();
       }).catch(function () { fail('The question could not be saved. Is the Node server running?'); });
@@ -2730,6 +2785,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
       f.pages = pages.length;
       f.extracting = false;
       if (C.files.indexOf(f) >= 0) renderLeft();
+      offerReadySkills();
     }).catch(function () {
       f.pageText = [];
       f.extracting = false;
@@ -2739,12 +2795,222 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   }
   function extractSavedUploads() {
     if (!S) return;
+    offerReadySkills();
     Object.keys(S.courses).forEach(function (k) {
       S.courses[k].files.forEach(function (f) {
         if (f.defId || f.pageText || !f.blobKey) return;
         blobGet(f.blobKey).then(function (b) { if (b) extractUpload(f, b); }).catch(function () { });
       });
     });
+  }
+  function slideNote(rep, notes) {
+    var names = (notes || []).map(function (n) { return n.name; }).filter(Boolean);
+    var used = names.filter(function (n) { return rep.indexOf(n) >= 0 || rep.indexOf(n.replace(/\.pdf$/i, '')) >= 0; });
+    if (used.length) return 'From your slides: ' + used.join(', ') + '.';
+    if (names.length && /not in the material|not in them|do not define|do not cover|these slides do not/i.test(rep)) return 'Checked your slides (' + names.join(', ') + '). This is not in them.';
+    if (names.length) return 'Checked your slides: ' + names.join(', ') + '.';
+    return 'Real reply from the reply agent. No slides were attached.';
+  }
+  function refreshRealNotes() {
+    if (!S) return;
+    Object.keys(S.courses).forEach(function (k) {
+      var c = S.courses[k], notes = (c.files || []).filter(function (f) { return f.status === 'added'; }).map(function (f) { return { name: f.name }; });
+      (c.chats || []).forEach(function (ch) {
+        (ch.msgs || []).forEach(function (m) { if (m.real && m.text && (!m.note || /not matched/.test(m.note))) m.note = slideNote(m.text, notes); });
+      });
+    });
+  }
+  function tidySkill(s) {
+    s = String(s || '').replace(/\s+/g, ' ').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, '').trim();
+    if (s.length < 3 || s.length > 42 || /^(page|slide|week|the|and|for)$/i.test(s)) return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function offerReadySkills() {
+    if (!S) return;
+    Object.keys(S.courses).forEach(function (k) {
+      var c = S.courses[k], batch = [];
+      (c.files || []).forEach(function (f) {
+        if (f.taskOffered || f.defId || !f.pageText || !f.pageText.length) return;
+        f.taskOffered = true; batch.push(f);
+      });
+      if (batch.length) proposeSlideOffer(c, batch);
+    });
+  }
+  function slideFileIds(files) { return files.map(function (f) { return f.id; }).join(','); }
+  function idList(ids) { return String(ids || '').split(',').filter(Boolean); }
+  function skillsAlreadyOffered(ids) {
+    var list = idList(ids);
+    if (list.some(function (id) { var f = fileById(id); return f && f.skillsDrafted; })) return true;
+    return (C.suggested || []).some(function (s) { return list.indexOf(s.fileId) >= 0; });
+  }
+  function filesReadyForQuestions(ids) {
+    var list = idList(ids);
+    if (list.some(function (id) { var f = fileById(id); return f && ((f.topics || []).length || f.skillsDrafted); })) return true;
+    if ((C.suggested || []).some(function (s) { return list.indexOf(s.fileId) >= 0; })) return true;
+    return !!(C.suggested || []).length;
+  }
+  function slideOfferActs(ids) {
+    var acts = [];
+    if (!skillsAlreadyOffered(ids)) acts.push({ label: 'Add skills', act: 'draftskills', arg: ids, dark: true });
+    acts.push({ label: 'Make exercise questions', act: 'draftquestions', arg: ids, dark: true });
+    return acts;
+  }
+  function proposeSlideOffer(c, files) {
+    var ids = slideFileIds(files), names = files.map(function (f) { return f.name; }).join(' and ');
+    var msg = { r: 'ai', offer: true, text: 'I read ' + names + '. Check the slides. I can add skills or make short-answer exercise questions from them.', acts: slideOfferActs(ids) };
+    var ch = c.chats[c.chat] || c.chats[0];
+    if (c === C) post(msg); else if (ch) ch.msgs.push(msg);
+    if (c === C) renderLeft();
+  }
+  var slideWait = null;
+  function parseTask(text) {
+    var s = String(text || '').replace(/```json|```/g, '').trim(), i = s.indexOf('{'), j = s.lastIndexOf('}');
+    if (i < 0 || j < i) return null;
+    try { return JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; }
+  }
+  function normQuote(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function pageHasQuote(f, page, quote) {
+    var nq = normQuote(quote); if (nq.length < 12) return false;
+    var p = (f.pageText || []).filter(function (x) { return x.page === page; })[0];
+    return !!(p && normQuote(p.text).indexOf(nq) >= 0);
+  }
+  function taskNotes(ids) {
+    return String(ids || '').split(',').map(fileById).filter(Boolean).map(function (f) {
+      var pages = (f.pageText || []).map(function (p) { return p && p.text ? 'p.' + p.page + ': ' + p.text : ''; }).filter(Boolean);
+      return { name: f.name, note: pages.join(' | ') };
+    });
+  }
+  function acceptedSkillNames(ids) {
+    var names = [];
+    String(ids || '').split(',').forEach(function (id) {
+      var f = fileById(id); if (!f) return;
+      (f.topics || []).forEach(function (tid) {
+        var t = C.topics.filter(function (x) { return x.id === tid; })[0];
+        if (t && names.indexOf(t.name) < 0) names.push(t.name);
+      });
+      (C.suggested || []).forEach(function (s) { if (s.fileId === id && names.indexOf(s.name) < 0) names.push(s.name); });
+    });
+    if (!names.length) (C.suggested || []).forEach(function (s) { if (names.indexOf(s.name) < 0) names.push(s.name); });
+    return names;
+  }
+  function askSlideTask(kind, ids) {
+    if (slideWait) return;
+    var notes = taskNotes(ids);
+    if (!notes.length) { toast('Those slides are not ready yet.'); return; }
+    var skills = acceptedSkillNames(ids);
+    var task = kind === 'skills'
+      ? 'List exactly 3 skills these slides teach. A skill is a concept a student could practice. Not an author, a date, the course title, or a file name.'
+      : 'Write 3 short-answer exercise questions, one for each of these skills: ' + skills.join(', ') + '. Each question needs 3 or 4 alternatives a student can copy, and exactly one of them is correct. Copy each quote from the named page.';
+    var wait = { r: 'ai', text: kind === 'skills' ? 'Reading the slides for skills…' : 'Reading the slides for exercise questions…', waiting: true };
+    deliver(chat(), wait); slideWait = wait; renderMsgs();
+    var fail = function (msg) { wait.waiting = false; wait.text = msg; slideWait = null; renderMsgs(); };
+    fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, question: task, context: (S.ctxs.filter(function (c) { return c.key === S.ctx; })[0] || {}).name || S.ctx, notes: notes }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        (function poll() {
+          if (slideWait !== wait) return;
+          fetch('/log', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+            var rep = replyFor(j.text || '', d.id);
+            if (!rep) { setTimeout(poll, 1000); return; }
+            slideWait = null; wait.waiting = false;
+            if (kind === 'skills') applySkillDraft(wait, ids, rep); else applyQuestionDraft(wait, ids, rep);
+          }).catch(function () { setTimeout(poll, 1500); });
+        })();
+      }).catch(function () { fail('The slides could not be sent. Is the Node server running?'); });
+  }
+  function applySkillDraft(wait, ids, rep) {
+    var data = parseTask(rep), names = data && Array.isArray(data.skills) ? data.skills : [];
+    var fileId = String(ids).split(',')[0];
+    var clean = [];
+    names.forEach(function (n) {
+      n = tidySkill(n);
+      if (!n || clean.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) return;
+      if ((C.topics || []).some(function (t) { return t.name.toLowerCase() === n.toLowerCase(); })) return;
+      clean.push(n);
+    });
+    clean = clean.slice(0, 3);
+    if (!clean.length) { wait.text = 'I could not pick skills from these slides. Add the ones you want under Skills.'; wait.acts = null; renderMsgs(); return; }
+    idList(ids).forEach(function (id) { var f = fileById(id); if (f) f.skillsDrafted = true; });
+    C.suggested = clean.map(function (name) { return { name: name, fileId: fileId }; });
+    wait.text = 'I suggest these skills: ' + clean.join(', ') + '. Add the ones you want, then make exercise questions.';
+    wait.offer = true; wait.acts = slideOfferActs(ids);
+    chat().msgs.forEach(function (m) {
+      if (!m.offer || !m.acts) return;
+      var arg = (m.acts.filter(function (a) { return a.arg; })[0] || {}).arg;
+      if (arg && idList(ids).some(function (id) { return idList(arg).indexOf(id) >= 0; })) m.acts = slideOfferActs(arg);
+    });
+    renderLeft(); renderMsgs();
+  }
+  function applyQuestionDraft(wait, ids, rep) {
+    var data = parseTask(rep), raw = data && Array.isArray(data.questions) ? data.questions : [], files = String(ids).split(',').map(fileById).filter(Boolean);
+    if (!C.pendingQ) C.pendingQ = {};
+    var kept = 0;
+    raw.forEach(function (q) {
+      if (!q || typeof q.q !== 'string') return;
+      var skillName = String(q.skill || '').trim();
+      var skill = C.topics.filter(function (t) { return t.name.toLowerCase() === skillName.toLowerCase(); })[0];
+      var suggested = (C.suggested || []).some(function (s) { return s.name.toLowerCase() === skillName.toLowerCase(); });
+      if (!skill && !suggested) return;
+      var page = +q.page, quote = String(q.quote || ''), file = null;
+      files.forEach(function (f) { if (!file && pageHasQuote(f, page, quote)) file = f; });
+      if (!file) return;
+      var answers = (Array.isArray(q.answers) ? q.answers : [q.answers]).map(function (a) { return String(a || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      var choices = (Array.isArray(q.choices) ? q.choices : []).map(function (a) { return String(a || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean).slice(0, 4);
+      var tags = (Array.isArray(q.tags) ? q.tags : []).map(function (t) { return String(t || '').trim().toLowerCase(); }).filter(function (t) { return /^[a-z0-9][a-z0-9 -]{1,24}$/.test(t); }).slice(0, 4);
+      if (answers.length && choices.indexOf(answers[0]) < 0) choices.unshift(answers[0]);
+      choices = choices.filter(function (c, i) { return choices.indexOf(c) === i; }).slice(0, 4);
+      if (!answers.length || choices.length < 2 || tags.length < 2) return;
+      var id = 'pq' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var stem = q.q.replace(/\s+/g, ' ').trim();
+      C.pendingQ[id] = { skill: skill ? skill.name : skillName, topicId: skill ? skill.id : '', fileId: file.id, q: stem, choices: choices, answers: answers, hint: String(q.hint || '').trim(), sol: String(q.sol || '').trim(), d: Math.max(1, Math.min(10, +q.d || 4)), tags: tags };
+      kept++;
+    });
+    if (!kept) { wait.text = 'I could not keep a question. Each one needs a quote copied from its page.'; wait.acts = null; renderMsgs(); return; }
+    wait.review = true; wait.offer = true;
+    wait.text = 'These questions are ready. Accept the ones to keep. You can open Exercise mode later.';
+    wait.acts = reviewQuestionActs();
+    renderMsgs();
+  }
+  function reviewQuestionActs() {
+    return Object.keys(C.pendingQ || {}).map(function (id) {
+      var q = C.pendingQ[id];
+      return [{ label: 'Accept ' + q.skill, act: 'takeq', arg: id, dark: true }, { label: 'Dismiss ' + q.skill, act: 'dropq', arg: id }];
+    }).reduce(function (a, b) { return a.concat(b); }, []);
+  }
+  function touchQuestionReview() {
+    var m = null; chat().msgs.forEach(function (x) { if (x.review) m = x; });
+    if (!m) return;
+    var left = Object.keys(C.pendingQ || {});
+    if (!left.length) { m.text = 'Those questions are settled.'; m.review = false; m.offer = false; m.acts = null; }
+    else m.acts = reviewQuestionActs();
+    renderMsgs();
+  }
+  function takeQuestion(id) {
+    var q = C.pendingQ && C.pendingQ[id]; if (!q) return;
+    var topicId = q.topicId;
+    if (!topicId) { addNamedSkill(q.fileId, q.skill); var t = C.topics.filter(function (x) { return x.name.toLowerCase() === q.skill.toLowerCase(); })[0]; topicId = t && t.id; }
+    if (!topicId) return;
+    if (!C.exercises) C.exercises = [];
+    C.exercises.push({ id: 'ux' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), topic: topicId, d: q.d, min: 1, src: 'up', el: q.tags, q: q.q, choices: q.choices || [], answers: q.answers, hint: q.hint, sol: q.sol, kind: 'text' });
+    delete C.pendingQ[id];
+    toast('Questions added to the exercise section.');
+    touchQuestionReview();
+  }
+  function dropQuestion(id) {
+    if (C.pendingQ) delete C.pendingQ[id];
+    touchQuestionReview();
+  }
+  function addNamedSkill(fileId, name) {
+    name = String(name || '').trim(); if (!name) return false;
+    var known = C.topics.some(function (t) { return t.name.toLowerCase() === name.toLowerCase(); });
+    if (!known) {
+      var id = 'sk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      C.topics.push({ id: id, name: name, slide: null });
+      var f = fileById(fileId); if (f) { f.topics = f.topics || []; if (f.topics.indexOf(id) < 0) f.topics.push(id); }
+      if (S.test && C.ratings[id] == null) { C.ratings[id] = 0; C.start[id] = 0; }
+    }
+    if (C.suggested) C.suggested = C.suggested.filter(function (s) { return s.name.toLowerCase() !== name.toLowerCase(); });
+    return !known;
   }
 
   /* ---------------- Exercise mode ----------------
@@ -2909,7 +3175,10 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function cl(x, a, b) { return Math.min(b, Math.max(a, x)); }
   function sg(x) { return 1 / (1 + Math.exp(-x)); }
   function lgt(p) { return Math.log(p / (1 - p)); }
-  function xById(id) { return EXB.filter(function (e) { return e.id === id; })[0]; }
+  function courseBank() { return EXB.concat((C && C.exercises) || []); }
+  function xById(id) { return courseBank().filter(function (e) { return e.id === id; })[0]; }
+  function topicLabel(id) { if (TNAME[id]) return TNAME[id]; var t = (C.topics || []).filter(function (x) { return x.id === id; })[0]; return t ? t.name : id; }
+  function topicMark(id) { return GLYPH[id] || '\u2022'; }
   function xSim(a, b) {
     if (a === b) return 1;
     var i = a.el.filter(function (t) { return b.el.indexOf(t) >= 0; }).length, u = a.el.length + b.el.length - i;
@@ -2934,7 +3203,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function xPlan(inp) {
     var sp = inp.speed || 1;   /* how fast this student is, from the time they actually took */
     var done = {}; inp.hist.forEach(function (h) { done[h.id] = 1; });
-    var cand = EXB.filter(function (e) { return !done[e.id] && inp.topics.indexOf(e.topic) >= 0 && e.min * sp <= inp.remaining && (inp.source === 'both' || e.src === inp.source); });
+    var cand = courseBank().filter(function (e) { return !done[e.id] && inp.topics.indexOf(e.topic) >= 0 && e.min * sp <= inp.remaining && (inp.source === 'both' || e.src === inp.source); });
     if (!cand.length) return { items: [], obj: 0 };
     var est = {}, last = inp.hist.length ? inp.hist[inp.hist.length - 1] : null, lastE = last ? xById(last.id) : null;
     var sev = last ? cl((0.5 - last.r) / 0.4, 0, 1) : 0;
@@ -2984,7 +3253,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   /* ---------------- state and flow ---------------- */
   /* Asks the local server to solve the integer program with Gurobi (solver/plan.py). If that is not available, searches in the page. */
   function exPlanner(inp) {
-    var body = JSON.stringify({ bank: EXB.map(function (e) { return { id: e.id, topic: e.topic, d: e.d, min: Math.round(e.min * (inp.speed || 1) * 100) / 100, src: e.src, el: e.el }; }), remaining: inp.remaining, topics: inp.topics, source: inp.source, rat: inp.rat, hist: inp.hist });
+    var body = JSON.stringify({ bank: courseBank().map(function (e) { return { id: e.id, topic: e.topic, d: e.d, min: Math.round(e.min * (inp.speed || 1) * 100) / 100, src: e.src, el: e.el }; }), remaining: inp.remaining, topics: inp.topics, source: inp.source, rat: inp.rat, hist: inp.hist });
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     return fetch('/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(to); if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || 'solver error'); }); return r.json(); })
@@ -3002,7 +3271,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function starKind(kind) { return kind === 'clean' || kind === 'retry' ? 'full' : kind === 'hint' ? 'half' : 'none'; }
   function starSvg(kind, cls) { return '<svg class="star ' + kind + ' ' + (cls || '') + '" viewBox="0 0 24 24" width="22" height="22" aria-label="' + (kind === 'full' ? 'Full star' : kind === 'half' ? 'Half star' : 'Empty star') + '"><path d="' + STARPATH + '"/></svg>'; }
   function levelBar(tp, a, b) {
-    return '<div class="exlvl"><span class="exlvln">' + esc(TNAME[tp]) + '</span><span class="exlvlbar"><i data-to="' + (b * 10) + '" style="width:' + (a * 10) + '%"></i></span><span class="exlvlv soft small">' + fmt(a) + (b > a ? ' → ' + fmt(b) : '') + ' of 10</span></div>';
+    return '<div class="exlvl"><span class="exlvln">' + esc(topicLabel(tp)) + '</span><span class="exlvlbar"><i data-to="' + (b * 10) + '" style="width:' + (a * 10) + '%"></i></span><span class="exlvlv soft small">' + fmt(a) + (b > a ? ' → ' + fmt(b) : '') + ' of 10</span></div>';
   }
   var LVL = [[0, 'Beginner'], [3, 'Getting there'], [5, 'Solid'], [7, 'Strong'], [9, 'Expert']];
   function lvlIdx(v) { var k = 0; LVL.forEach(function (l, i) { if (v >= l[0]) k = i; }); return k; }
@@ -3037,7 +3306,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     if (sw) p.push(sw + ' swapped'); if (net > 0) p.push('+' + net + ' ahead'); if (net < 0) p.push((-net) + ' removed'); if (c.reordered) p.push('reordered');
     return p.join(', ');
   }
-  function exTopicsAvail() { return C.topics.filter(function (t) { return EXB.some(function (e) { return e.topic === t.id; }); }); }
+  function exTopicsAvail() { return C.topics.filter(function (t) { return courseBank().some(function (e) { return e.topic === t.id; }); }); }
   function exNew() {
     var av = exTopicsAvail(), tp = {}; av.forEach(function (t) { tp[t.id] = false; });   /* nothing is selected until the student chooses */
     return { phase: 'setup', way: 'guided', time: 10, topics: tp, source: 'both', plan: [], hist: [], cur: 0, used: 0, sec: 0, cs: 0, t0: null, speed: 1, view: 'ex', changes: null, rat0: null, tries: 0, hint: false, sol: false, input: '', fb: '', res: null, note: '', ctx: S.ctx };
@@ -3308,7 +3577,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
       if (!r.items.length) { s.note = 'No exercise fits these settings. Try more time, another source or more topics.'; exRender(); return; }
       s.solver = r.solver; s.solverInfo = r.info;
       s.plan = r.items.map(function (it, i, a) { it.why = xWhy(it, i, a, inp); return it; });
-      var tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0), pool = EXB.filter(function (e) { return inp.topics.indexOf(e.topic) >= 0 && (s.source === 'both' || e.src === s.source); }), poolMin = pool.reduce(function (a, b) { return a + b.min; }, 0);
+      var tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0), pool = courseBank().filter(function (e) { return inp.topics.indexOf(e.topic) >= 0 && (s.source === 'both' || e.src === s.source); }), poolMin = pool.reduce(function (a, b) { return a + b.min; }, 0);
       s.limitNote = s.time - tot < 4 ? '' : poolMin < s.time ? 'Only ' + pool.length + ' exercises (' + poolMin + ' min) exist for these topics and this source, so the path cannot fill the time. Add topics or allow AI-generated exercises.' : 'The rest of the time is free: the planner left out exercises that nearly repeat ones already on the path, or that would teach you little right now.';
       exStart();
     });
@@ -3327,10 +3596,17 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function exCur() { var s = S.ex; return s.plan[s.cur] ? xById(s.plan[s.cur].id) : null; }
   function exSubmit() {
     var s = S.ex, e = exCur(), inp = $('#ex-in'); if (!e || s.res) return;
-    var f = parseFn(inp.value); s.input = inp.value;
+    s.input = inp.value;
     if (!inp.value.trim()) { s.fb = 'Write your answer first.'; exRender(true); return; }
-    if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
-    if (same(f, e.fn)) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    if (e.kind === 'text') {
+      var got = inp.value.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[a-d]\)\s*/, '');
+      var hit = (e.answers || []).some(function (a) { return String(a).replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[a-d]\)\s*/, '') === got; });
+      if (hit) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    } else {
+      var f = parseFn(inp.value);
+      if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
+      if (same(f, e.fn)) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    }
     s.tries++; if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: false }, e.id)); testLog('exercise', withType({ id: e.id, topic: e.topic, question: e.q, action: 'checked', correct: false, where: s.mode === 'free' ? 'graph' : 'path' }, e.id)); s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
   }
   var RES = { clean: [0.9, 1, 'Perfect. No help needed.'], retry: [0.8, 1, 'Got it on another try.'], hint: [0.7, 0.5, 'Solved with a hint.'], solution: [0.4, 0, 'Solution seen.'], skip: [0.1, 0, 'Skipped.'] };
@@ -3378,7 +3654,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     if ((kind === 'solution' || kind === 'skip') && xSim(cur, nx) > 0.4) return ', because it is related to the one you just missed.';
     return ', because your estimated level changed after this result.';
   }
-  function exTitle(e) { return e ? TNAME[e.topic] + ' (' + fd(e.min) + ')' : ''; }
+  function exTitle(e) { return e ? topicLabel(e.topic) + ' (' + fd(e.min) + ')' : ''; }
   function exNext() {
     var s = S.ex; if (!s.res) return;
     if (!s.res.more) { if (s.study) return; s.phase = 'done'; exRender(); return; }
@@ -3423,7 +3699,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     var unrated = av.some(function (t) { return C.ratings[t.id] == null; });   /* the planner needs the self-ratings to personalise the path */
     var pills = av.map(function (t) {
       var r = C.ratings[t.id];
-      return '<button type="button" class="expill' + (s.topics[t.id] ? ' on' : '') + '" data-ex="topic" data-v="' + t.id + '" aria-pressed="' + !!s.topics[t.id] + '">' + esc(TNAME[t.id]) + '<span class="expr" title="Your self-rating for this topic">' + (r == null ? 'not rated' : fmt(r) + '/10') + '</span></button>';
+      return '<button type="button" class="expill' + (s.topics[t.id] ? ' on' : '') + '" data-ex="topic" data-v="' + t.id + '" aria-pressed="' + !!s.topics[t.id] + '">' + esc(topicLabel(t.id)) + '<span class="expr" title="Your self-rating for this topic">' + (r == null ? 'not rated' : fmt(r) + '/10') + '</span></button>';
     }).join('');
     var openWay = s.way === 'open';
     var wayPick = STUDY ? '' : '<div class="exsec"><span class="exlab">How exercises are chosen</span>' + seg('way', [['guided', 'Guided route'], ['open', 'Open view']], s.way || 'guided') + '<p class="exhelp">' + (openWay ? 'You pick any exercise from the topic graph, in any order.' : 'The planner builds a path and updates it after each answer.') + '</p></div>';
@@ -3453,12 +3729,12 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     h += '<span class="stop start" style="left:' + pts[0].x + 'px;top:' + pts[0].y + 'px" aria-hidden="true">Start</span>';
     items.forEach(function (it, k) {
       var e = xById(it.id), p = pts[k + 1], right = p.x <= cx;
-      h += '<span class="stop' + (k === 0 ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + GLYPH[e.topic] + '</span>' +
-        '<span class="stoplab ' + (right ? 'r' : 'l') + '" style="left:' + (right ? p.x + 46 : p.x - 46 - 170) + 'px;top:' + (p.y - 26) + 'px" aria-hidden="true"><b>' + TNAME[e.topic] + '</b><span class="tz">' + esc(teaser(e)) + '</span>' + fd(e.min) + '</span>';
+      h += '<span class="stop' + (k === 0 ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + topicMark(e.topic) + '</span>' +
+        '<span class="stoplab ' + (right ? 'r' : 'l') + '" style="left:' + (right ? p.x + 46 : p.x - 46 - 170) + 'px;top:' + (p.y - 26) + 'px" aria-hidden="true"><b>' + topicLabel(e.topic) + '</b><span class="tz">' + esc(teaser(e)) + '</span>' + fd(e.min) + '</span>';
     });
     var f = pts[n + 1], more = budget - tot >= 5;   /* time is left: the path is not over, more stops appear as the student progresses */
     h += '<span class="stop finish' + (more ? ' more' : '') + '" style="left:' + f.x + 'px;top:' + f.y + 'px" aria-hidden="true">' + (more ? '…' : '⚑') + '</span><span class="stoplab r" style="left:' + (f.x + 46) + 'px;top:' + (f.y - 20) + 'px" aria-hidden="true"><b>' + (more ? 'More ahead' : 'Finish') + '</b>' + (more ? 'new stops appear as you go' : 'about ' + tot + ' min') + '</span></div>';
-    h += '<ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + TNAME[e.topic] + ', ' + fd(e.min) + '</li>'; }).join('') + '</ol>';
+    h += '<ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + topicLabel(e.topic) + ', ' + fd(e.min) + '</li>'; }).join('') + '</ol>';
     return h;
   }
   /* Second version (testing): stops of the same topic are grouped under one topic marker, so the topic name and symbol are not repeated,
@@ -3491,7 +3767,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     seq.forEach(function (q, i) {
       var p = pts[i];
       if (q.kind === 'start') h += '<span class="stop start' + (ctx && ctx.done ? ' done' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">Start</span>';
-      else if (q.kind === 'topic') h += '<span class="stop topic" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + GLYPH[q.topic] + '</span>' + lab(p, 30, '<b>' + TNAME[q.topic] + '</b>' + q.count + (q.count === 1 ? ' stop' : ' stops') + ' · ' + fm(q.min) + ' min', 22);
+      else if (q.kind === 'topic') h += '<span class="stop topic" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + topicMark(q.topic) + '</span>' + lab(p, 30, '<b>' + topicLabel(q.topic) + '</b>' + q.count + (q.count === 1 ? ' stop' : ' stops') + ' · ' + fm(q.min) + ' min', 22);
       else if (q.kind === 'ex') {
         var isDone = ctx && q.k < ctx.done, isCur = ctx && q.k === ctx.cur, isNew = ctx && ctx.fresh && ctx.fresh.indexOf(q.it.id) >= 0, hs = ctx && ctx.hist ? ctx.hist[q.k] : null;
         h += '<span class="stop sm' + (isDone ? ' done' : '') + (isCur ? ' cur' : '') + (q.k === nextIdx ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + (isDone ? '✓' : q.k + 1) + '</span>' +
@@ -3499,7 +3775,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
       }
       else h += '<span class="stop finish' + (more ? ' more' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + (more ? '…' : '⚑') + '</span>' + lab(p, 32, '<b>' + (more ? 'More ahead' : 'Finish') + '</b>' + (more ? 'new stops appear as you go' : 'about ' + fm(tot) + ' min'), 20);
     });
-    h += '</div><ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + TNAME[e.topic] + ', ' + fd(it.min) + (ctx && k < ctx.done ? ', done' : '') + '</li>'; }).join('') + '</ol>';
+    h += '</div><ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + topicLabel(e.topic) + ', ' + fd(it.min) + (ctx && k < ctx.done ? ', done' : '') + '</li>'; }).join('') + '</ol>';
     return h;
   }
   function devPlan(items) { /* for the team only (?dev): what the planner believes about each stop */
@@ -3517,7 +3793,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   /* The whole path during a session: what is done, where the student is, what is next, and what the last re-plan changed. */
   function changesHtml(s) {
     var c = s.changes; if (!c) return '';
-    var line = function (id) { var e = xById(id); return '<li>' + esc(TNAME[e.topic]) + ' · ' + esc(teaser(e)) + '</li>'; };
+    var line = function (id) { var e = xById(id); return '<li>' + esc(topicLabel(e.topic)) + ' · ' + esc(teaser(e)) + '</li>'; };
     var any = c.added.length || c.removed.length || c.reordered;
     return '<div class="exchg"><b>Since your last exercise</b><p class="small soft">Your result updates your level, and the stops still ahead are planned again.</p>' +
       (any ? (c.added.length ? '<div class="small"><span class="chgk add">Added</span><ul>' + c.added.map(line).join('') + '</ul></div>' : '') +
@@ -3538,7 +3814,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     var from = Math.max(0, doneCount - 3);
     if (from > 0) nodes.push('<span class="tkmore">+' + from + '</span>');
     for (var i = from; i < doneCount; i++) nodes.push('<span class="tk done" aria-label="Done">' + starSvg(starKind(s.hist[i] ? s.hist[i].kind : 'skip')) + '</span>');
-    ahead.forEach(function (it, k) { var e = xById(it.id), isNow = !r && k === 0; nodes.push('<span class="tk' + (isNow ? ' now' : '') + '" title="' + esc(TNAME[e.topic]) + '" aria-label="' + (isNow ? 'Now: ' : 'Next: ') + esc(TNAME[e.topic]) + '">' + GLYPH[e.topic] + '</span>'); });
+    ahead.forEach(function (it, k) { var e = xById(it.id), isNow = !r && k === 0; nodes.push('<span class="tk' + (isNow ? ' now' : '') + '" title="' + esc(topicLabel(e.topic)) + '" aria-label="' + (isNow ? 'Now: ' : 'Next: ') + esc(topicLabel(e.topic)) + '">' + topicMark(e.topic) + '</span>'); });
     if (n > doneCount + ahead.length) nodes.push('<span class="tkmore">…</span>');
     return '<div class="extrail" aria-label="Your path">' + nodes.join('<i class="tkl"></i>') + '</div>';
   }
@@ -3561,11 +3837,12 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function exRun() {
     var s = S.ex, e = exCur(), r = s.res;
     var keys = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['(', '('], [')', ')'], ['×', '*'], ['÷', '/']].map(function (k) { return '<button type="button" class="mk" data-ex="key" data-v="' + k[1] + '" aria-label="Insert ' + esc(k[0]) + '">' + k[0] + '</button>'; }).join('');
-    var main = '<div class="excur"><div class="excurtop"><span class="exchip"><span class="pgl">' + GLYPH[e.topic] + '</span>' + TNAME[e.topic] + '</span><span class="soft small">' + fd(e.min) + '</span></div><p class="exq">' + esc(e.q) + '</p>';
+    var alts = e.kind === 'text' && e.choices && e.choices.length ? '<ol class="exalts">' + e.choices.map(function (c, i) { return '<li><span>' + String.fromCharCode(65 + i) + '</span> ' + esc(c) + '</li>'; }).join('') + '</ol>' : '';
+    var main = '<div class="excur"><div class="excurtop"><span class="exchip"><span class="pgl">' + topicMark(e.topic) + '</span>' + topicLabel(e.topic) + '</span><span class="soft small">' + fd(e.min) + '</span></div><p class="exq">' + esc(e.q) + '</p>' + alts;
     if (!r) {
-      main += '<div class="exans"><div class="mkeys" role="group" aria-label="Math keys">' + keys + '</div><div class="row" style="gap:8px"><input class="inp" id="ex-in" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="' + esc(s.input) + '" style="height:44px"><button class="btn dark" style="height:44px;padding:0 22px" data-ex="submit">Check</button></div></div>';
+      main += '<div class="exans">' + (e.kind === 'text' ? '' : '<div class="mkeys" role="group" aria-label="Math keys">' + keys + '</div>') + '<div class="row" style="gap:8px"><input class="inp" id="ex-in" autocomplete="off" placeholder="' + (e.kind === 'text' ? 'Copy an alternative' : 'Your answer') + '" aria-label="Your answer" value="' + esc(s.input) + '" style="height:44px"><button class="btn dark" style="height:44px;padding:0 22px" data-ex="submit">Check</button></div></div>';
       if (s.fb) main += '<p class="exfb" role="status">' + esc(s.fb) + '</p>';
-      if (s.hint) main += '<div class="exhint"><b>Hint</b> ' + esc(HINTS[e.topic]) + '</div>';
+      if (s.hint) main += '<div class="exhint"><b>Hint</b> ' + esc(e.hint || HINTS[e.topic] || '') + '</div>';
       if (s.sol) main += '<div class="exhint sol"><b>Solution</b> ' + esc(e.sol) + '</div>';
       main += '<div class="row exsub"><button class="btn small ghost" data-ex="hint"' + (s.hint ? ' disabled' : '') + '>Hint</button>' + (s.study || s.demo ? '' : '<button class="btn small ghost" data-ex="pause">' + (s.paused ? 'Resume' : 'Pause') + '</button>') + '<button class="btn small ghost" data-ex="sol"' + (s.sol ? ' disabled' : '') + '>Solution</button><button class="btn small ghost" data-ex="skip">Skip</button></div>';
       if (s.paused) main += '<p class="exhelp">Paused. The timer is stopped until you resume.</p>';
@@ -3712,7 +3989,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     if (!S || !S.gNode) return null;
     var n = graphModel().byId[S.gNode];
     if (!n || n.kind !== 'topic') return null;
-    if (!topicAllowed(n.tid) || !EXB.some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
+    if (!topicAllowed(n.tid) || !courseBank().some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
     return n;
   }
   function graphInsideExercise() { return !!(S.exOn && S.ex && S.ex.view === 'graph'); }
@@ -3778,13 +4055,14 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   }
   /* Questions of one topic, easiest first. Chain rule uses the bubbles above instead. */
   function graphQuestionList(tid) {
-    var list = EXB.filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    var list = courseBank().filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
     if (!list.length) return '<p class="gcap">No questions for this topic yet.</p>';
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
       var was = done[e.id];
       var btn = (STUDY_ON && was) ? '' : '<button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button>';
-      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span>' + btn + '</div>';
+      var alts = e.choices && e.choices.length ? '<ol class="exalts">' + e.choices.map(function (c, i) { return '<li><span>' + String.fromCharCode(65 + i) + '</span> ' + esc(c) + '</li>'; }).join('') + '</ol>' : '';
+      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p>' + alts + '<span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span>' + btn + '</div>';
     }).join('') + '</div>';
   }
   function graphInner() {

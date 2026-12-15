@@ -26,7 +26,7 @@
     if (!S || !S.gNode) return null;
     var n = graphModel().byId[S.gNode];
     if (!n || n.kind !== 'topic') return null;
-    if (!topicAllowed(n.tid) || !EXB.some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
+    if (!topicAllowed(n.tid) || !courseBank().some(function (e) { return e.topic === n.tid && srcAllowed(e); })) return null;
     return n;
   }
   function graphInsideExercise() { return !!(S.exOn && S.ex && S.ex.view === 'graph'); }
@@ -92,13 +92,14 @@
   }
   /* Questions of one topic, easiest first. Chain rule uses the bubbles above instead. */
   function graphQuestionList(tid) {
-    var list = EXB.filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    var list = courseBank().filter(function (e) { return e.topic === tid && srcAllowed(e); }).slice().sort(function (a, b) { return a.d - b.d || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
     if (!list.length) return '<p class="gcap">No questions for this topic yet.</p>';
     var done = S.gqDone || {};
     return '<div class="gqlist" role="list" aria-label="Questions you can choose">' + list.map(function (e) {
       var was = done[e.id];
       var btn = (STUDY_ON && was) ? '' : '<button type="button" class="btn small' + (was ? '' : ' dark') + '" data-graph="ask" data-qid="' + esc(e.id) + '">' + (was ? 'Do again' : 'Do this') + '</button>';
-      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p><span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span>' + btn + '</div>';
+      var alts = e.choices && e.choices.length ? '<ol class="exalts">' + e.choices.map(function (c, i) { return '<li><span>' + String.fromCharCode(65 + i) + '</span> ' + esc(c) + '</li>'; }).join('') + '</ol>' : '';
+      return '<div class="gqitem' + (was ? ' done' : '') + '" role="listitem"><p>' + esc(e.q) + '</p>' + alts + '<span class="gqmeta">' + fd(e.min) + (was ? ' · done' : '') + '</span>' + btn + '</div>';
     }).join('') + '</div>';
   }
   function graphInner() {

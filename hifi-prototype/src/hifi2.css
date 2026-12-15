@@ -118,6 +118,10 @@
 #left .topic .t2 { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
 #left .topic .t2 .bar { flex: 1; }
 #left .topic .val { min-width: 54px; text-align: right; font-size: 14px; color: var(--soft); }
+#left .sug { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; }
+#left .sug span { flex: 1; min-width: 0; font-size: 14px; }
+#left .sugbtn { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+#left .sugbtn:hover { background: var(--fill); }
 
 /* ---- graph ---- */
 .exbody.road:has(.exgraph) { overflow: hidden; align-items: stretch; min-height: 0; padding: 12px 16px 16px; }
@@ -243,6 +247,13 @@
 .excurtop { display: flex; align-items: center; gap: 12px; }
 .exchip { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
 .exq { font-size: 26px; line-height: 1.3; margin: 14px 0 20px; font-weight: 500; }
+.qpick { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; }
+.qpick span { flex: 1; font-size: 15px; }
+.qpick .sugbtn { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.qpick .sugbtn:hover { background: var(--fill); }
+.exalts { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; user-select: text; }
+.exalts li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 16px; line-height: 1.35; }
+.exalts span { display: inline-block; min-width: 1.2em; font-weight: 700; }
 .exans { display: grid; gap: 10px; }
 .mkeys { display: flex; gap: 6px; flex-wrap: wrap; }
 .exview .mk { min-width: 36px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; padding: 0 8px; }
@@ -424,4 +435,15 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
 .brandmark { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; padding-right: 14px; border-right: 1px solid var(--line2); }
 .brandmark .brandsvg { width: 30px; height: 30px; }
 .wordmark { font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--ink); }
+
+/* Sign-in and the first-run setup share one card: light page, white panel, ink and yellow. */
+#login, #intro { background: #f4f5f7; align-items: flex-start; justify-content: center; padding: 40px 16px 48px; }
+#login .ibox, #intro .ibox { background: #fff; border: 1px solid #e6e8ec; border-radius: 18px; box-shadow: 0 12px 40px rgba(27, 31, 42, .08); padding: 28px 32px 24px; margin: auto; color: #1B1F2A; }
+#login .ititle, #intro .ititle { color: #1B1F2A; }
+#login .btn.dark, #intro .btn.dark { background: #1B1F2A; border-color: #1B1F2A; color: #fff; }
+#login .btn.dark:hover, #intro .btn.dark:hover { background: #000; border-color: #000; }
+#login .inp:focus, #login .inp:focus-visible, #intro .area:focus, #intro .area:focus-visible, #intro .inp:focus, #intro .inp:focus-visible { outline: 0; border-color: #1B1F2A; box-shadow: 0 0 0 3px rgba(245, 197, 24, .45); }
+#intro .how b { background: #F5C518; color: #1B1F2A; }
+#intro .pc:hover { background: #fff8dc; border-color: #e2b400; }
+#intro .pc.on { background: #F5C518; color: #1B1F2A; border-color: #e2b400; font-weight: 600; }
 .msg.ai .av { font-size: 0; color: transparent; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22256%22%20fill%3D%22%231B1F2A%22/%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%280.7%29%20translate%28-284.6837058467675%20-235.79073538308126%29%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2244%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%3Cpath%20d%3D%22M110%20410%20C118%20300%20140%20130%20178%20130%20C216%20130%20240%20400%20282%20400%20C318%20400%20352%20270%20380%20200%22/%3E%20%20%20%3Cpath%20d%3D%22M328.8837255553983%20227.40668690126844%20L380%20200%20L398.11406983831955%20255.09882461443692%22/%3E%20%20%20%3Ccircle%20cx%3D%22419.367411693535%22%20cy%3D%22101.58147076616254%22%20r%3D%2262%22%20fill%3D%22%23F5C518%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
