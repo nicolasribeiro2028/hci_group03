@@ -151,18 +151,29 @@
     }
   }
   /* public: mark a quote. hint = page to try first. */
-  function markQuote(quote, kind, text, hint, keepMin) {
-    var f = C.files.filter(function (x) { return x.status === 'added' && x.kind === 'pdf'; })[0]; if (!f) return Promise.resolve(false);
+  function markQuote(quote, kind, text, hint, keepMin, fid) {
+    var target = fid ? fileById(fid) : null;
+    var f = (target && target.status === 'added' && target.kind === 'pdf')
+      ? target
+      : C.files.filter(function (x) { return x.status === 'added' && x.kind === 'pdf'; })[0];
+    if (!f) return Promise.resolve(false);
+    if (!quote && hint) {
+      C.pdfPage = hint; C.cited = null;
+      openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return Promise.resolve(true);
+    }
     return pdfUrl(f).then(pdfLoad).then(function () { return findQuote(quote, hint); }).then(function (r) {
-      if (!r) { toast('Not found in your slides. That is what a "not in your slides" answer would look like.'); return false; }
+      if (!r) {
+        if (fid && hint) { C.pdfPage = hint; C.cited = null; openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return true; }
+        toast('Not found in your slides. That is what a "not in your slides" answer would look like.'); return false;
+      }
       C.pdfPage = r.page; C.cited = { pdf: true, slide: 'P' + r.page, page: r.page, quote: quote, kind: kind || 's', text: text || quote, scrolled: false };
       openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return true;
     });
   }
   /* click or hover on a sentence in the chat: normal slide or PDF quote */
   function evidenceGo(o, keepMin) {
-    var v = o.getAttribute('data-evid').split('|'), txt = o.getAttribute('data-evt'), q = o.getAttribute('data-evq');
-    if (/^P/.test(v[0])) { markQuote(q, v[2], txt, +v[0].slice(1), keepMin); return; }
+    var v = o.getAttribute('data-evid').split('|'), txt = o.getAttribute('data-evt'), q = o.getAttribute('data-evq'), fid = o.getAttribute('data-evf');
+    if (/^P/.test(v[0])) { markQuote(q, v[2], txt, +v[0].slice(1), keepMin, fid); return; }
     var ps = (o.getAttribute('data-evps') || '').split(',').filter(Boolean).map(Number);
     showEvidence(+v[0], +v[1], v[2], txt, keepMin, ps.length ? ps : null);
   }

@@ -321,6 +321,89 @@
     var rest = text.slice(i + marker.length).replace(/^\n/, ''), n = rest.search(/\n## /);
     return (n < 0 ? rest : rest.slice(0, n)).trim() || null;
   }
+  function matchUploadFile(name) {
+    var added = C.files.filter(function (f) { return f.status === 'added'; });
+    if (!name) return added.length === 1 ? added[0] : null;
+    var norm = function (s) { return String(s || '').trim().toLowerCase().replace(/\.pdf$/i, ''); };
+    var target = norm(name);
+    var exact = added.filter(function (f) { return norm(f.name) === target; })[0];
+    if (exact) return exact;
+    return added.filter(function (f) { return norm(f.name).indexOf(target) >= 0 || target.indexOf(norm(f.name)) >= 0; })[0] || null;
+  }
+  function findPageForQuote(f, page, quote) {
+    var nq = normQuote(quote);
+    if (!f || !f.pageText || !f.pageText.length || nq.length < 6) return null;
+    if (page >= 1) {
+      var p = f.pageText.filter(function (x) { return x.page === page; })[0];
+      if (p && normQuote(p.text).indexOf(nq) >= 0) return page;
+    }
+    for (var i = 0; i < f.pageText.length; i++) {
+      if (normQuote(f.pageText[i].text).indexOf(nq) >= 0) return f.pageText[i].page;
+    }
+    return null;
+  }
+  function findBuiltinSlide(f, page, quote) {
+    var slides = f && f.slides ? f.slides : [];
+    if (!slides.length) return null;
+    var nq = normQuote(quote);
+    if (nq.length >= 6) {
+      for (var i = 0; i < slides.length; i++) {
+        var sl = SLIDES[slides[i]];
+        if (!sl) continue;
+        for (var j = 0; j < sl.p.length; j++) {
+          if (normQuote(sl.p[j]).indexOf(nq) >= 0) return { slide: slides[i], p: j };
+        }
+        if (normQuote(sl.t + ' ' + sl.p.join(' ')).indexOf(nq) >= 0) return { slide: slides[i], p: 0 };
+      }
+    }
+    if (page >= 1 && slides.indexOf(page) >= 0) return { slide: page, p: 0 };
+    return null;
+  }
+  function applyRealReply(wait, rep, notes) {
+    var data = parseTask(rep);
+    if (data && Array.isArray(data.sentences) && data.sentences.length) {
+      var sents = [], usedNames = [];
+      data.sentences.forEach(function (s, idx) {
+        if (!s || typeof s.text !== 'string') return;
+        var text = s.text.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        var kind = (s.kind === 's' || s.kind === 'd' || s.kind === 'g') ? s.kind : 'g';
+        var file = matchUploadFile(s.file || data.file);
+        var page = +s.page || 0, quote = String(s.quote || '').trim();
+        var item = null;
+        if (kind !== 'g' && file) {
+          if (file.kind === 'pdf') {
+            var verifiedPage = findPageForQuote(file, page, quote);
+            if (verifiedPage) {
+              item = T(kind, 'P' + verifiedPage, idx, text, quote);
+              item.fid = file.id;
+            } else if (page >= 1 && (!file.pages || page <= file.pages) && (!file.pageText || !file.pageText.length)) {
+              item = T(kind, 'P' + page, idx, text, quote);
+              item.fid = file.id;
+            }
+          } else if (file.slides && file.slides.length) {
+            var hit = findBuiltinSlide(file, page, quote);
+            if (hit) item = T(kind, hit.slide, hit.p, text);
+          }
+          if (item && usedNames.indexOf(file.name) < 0) usedNames.push(file.name);
+        }
+        sents.push(item || T('g', null, null, text));
+      });
+      if (sents.length) {
+        wait.text = '';
+        wait.sents = sents;
+        wait.real = true;
+        var allNames = (notes || []).map(function (n) { return n.name; }).filter(Boolean);
+        wait.note = usedNames.length
+          ? 'From your slides: ' + usedNames.join(', ') + '.'
+          : allNames.length ? 'Checked your slides (' + allNames.join(', ') + '). This is not in them.' : 'No slides were attached.';
+        return;
+      }
+    }
+    wait.text = rep;
+    wait.real = true;
+    wait.note = slideNote(rep, notes);
+  }
   function realAsk(question) {
     var notes = notesFor(), ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
@@ -333,8 +416,9 @@
           fetch('/log', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
             var rep = replyFor(j.text || '', d.id);
             if (!rep) { setTimeout(poll, 1000); return; }
-            wait.waiting = false; wait.text = rep; wait.real = true;
-            wait.note = slideNote(rep, notes); realWait = null; renderMsgs();
+            wait.waiting = false;
+            applyRealReply(wait, rep, notes);
+            realWait = null; renderMsgs();
           }).catch(function () { setTimeout(poll, 1500); });
         })();
       }).catch(function () { fail('The question could not be saved. Is the Node server running?'); });

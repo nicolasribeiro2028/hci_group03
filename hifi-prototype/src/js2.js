@@ -34,8 +34,8 @@
   function chat() { return C.chats[C.chat]; }
   function hasMaterial() { return C.files.some(function (f) { return f.status === 'added'; }); }
   function fileById(id) { return C.files.filter(function (f) { return f.id === id; })[0]; }
-  function fileForSlide(n) { if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
-  function hasSlideFile(n) { return !!fileForSlide(n); }
+  function fileForSlide(n, fid) { if (fid) { var byId = fileById(fid); if (byId && byId.status === 'added') return byId; } if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
+  function hasSlideFile(n, fid) { return !!fileForSlide(n, fid); }
   function slideSrcName(n) { var id = SLIDE_FILE[n], d = FILE_DEFS.calc.filter(function (x) { return x.id === id; })[0]; return d ? d.name : null; }
   function defsFor(key) { return FILE_DEFS[key] || S.extraDefs[key] || []; }
   function defById(id) { var all = FILE_DEFS.calc.concat(FILE_DEFS.linalg, FILE_DEFS.hci); Object.keys(S.extraDefs).forEach(function (k) { all = all.concat(S.extraDefs[k]); }); return all.filter(function (d) { return d.id === id; })[0]; }
@@ -252,7 +252,7 @@
      from the slides keeps a soft tint so it can be told apart. */
   function hitP(c, k) { return !!c && (c.p === k || (c.ps && c.ps.indexOf(k) >= 0)); }
   function sentHtml(x) {
-    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide);
+    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide, x.fid);
     return '<span class="sent k-' + (grounded ? x.k : 'g') + '"' + (grounded ? '' : ' title="Not in your slides"') + '>' + lab + esc(x.t) + '</span> ';
   }
   /* One plain line says whether the answer comes from the student's slides, and on which pages. The sentences themselves are still clickable
@@ -260,14 +260,15 @@
   function evidenceHtml(m, i, pr) {
     var all = m.sents.concat(m.moreOpen && m.more ? m.more : []), mt = matchOf(all), groups = [], byKey = {};
     all.forEach(function (x) {
-      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide)) return;
-      var g = byKey[x.slide]; if (!g) { g = byKey[x.slide] = { slide: x.slide, first: x, ps: [] }; groups.push(g); }
+      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide, x.fid)) return;
+      var gk = (x.fid ? x.fid + ':' : '') + x.slide;
+      var g = byKey[gk]; if (!g) { g = byKey[gk] = { slide: x.slide, fid: x.fid || '', first: x, ps: [] }; groups.push(g); }
       if (g.ps.indexOf(x.p) < 0) g.ps.push(x.p);
     });
     var check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     if (!groups.length) return '<div class="srcline src-none">' + UI.warn + '<span>Not in your slides</span></div>';
     /* clicking shows every passage of this message that sits on that slide, in yellow, once */
-    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
+    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + (g.fid ? ' data-evf="' + esc(g.fid) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
     var lead = mt === 'partial' ? 'Partly from your slides' : 'From your slides', pg = function (g) { return String(g.slide).replace('P', ''); };
     if (groups.length === 1) return '<button type="button" class="srcline src-ok"' + attrs(groups[0]) + ' title="Show where in your slides">' + check + '<span>' + lead + ', p. ' + pg(groups[0]) + '</span></button>';
     return '<div class="srcline src-ok">' + check + '<span>' + lead + ', p.</span>' + groups.map(function (g) { return '<button type="button" class="srcpg"' + attrs(g) + ' title="Show where on page ' + pg(g) + '">' + pg(g) + '</button>'; }).join('') + '</div>';

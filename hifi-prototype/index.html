@@ -1278,8 +1278,8 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function chat() { return C.chats[C.chat]; }
   function hasMaterial() { return C.files.some(function (f) { return f.status === 'added'; }); }
   function fileById(id) { return C.files.filter(function (f) { return f.id === id; })[0]; }
-  function fileForSlide(n) { if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
-  function hasSlideFile(n) { return !!fileForSlide(n); }
+  function fileForSlide(n, fid) { if (fid) { var byId = fileById(fid); if (byId && byId.status === 'added') return byId; } if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
+  function hasSlideFile(n, fid) { return !!fileForSlide(n, fid); }
   function slideSrcName(n) { var id = SLIDE_FILE[n], d = FILE_DEFS.calc.filter(function (x) { return x.id === id; })[0]; return d ? d.name : null; }
   function defsFor(key) { return FILE_DEFS[key] || S.extraDefs[key] || []; }
   function defById(id) { var all = FILE_DEFS.calc.concat(FILE_DEFS.linalg, FILE_DEFS.hci); Object.keys(S.extraDefs).forEach(function (k) { all = all.concat(S.extraDefs[k]); }); return all.filter(function (d) { return d.id === id; })[0]; }
@@ -1496,7 +1496,7 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
      from the slides keeps a soft tint so it can be told apart. */
   function hitP(c, k) { return !!c && (c.p === k || (c.ps && c.ps.indexOf(k) >= 0)); }
   function sentHtml(x) {
-    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide);
+    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide, x.fid);
     return '<span class="sent k-' + (grounded ? x.k : 'g') + '"' + (grounded ? '' : ' title="Not in your slides"') + '>' + lab + esc(x.t) + '</span> ';
   }
   /* One plain line says whether the answer comes from the student's slides, and on which pages. The sentences themselves are still clickable
@@ -1504,14 +1504,15 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
   function evidenceHtml(m, i, pr) {
     var all = m.sents.concat(m.moreOpen && m.more ? m.more : []), mt = matchOf(all), groups = [], byKey = {};
     all.forEach(function (x) {
-      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide)) return;
-      var g = byKey[x.slide]; if (!g) { g = byKey[x.slide] = { slide: x.slide, first: x, ps: [] }; groups.push(g); }
+      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide, x.fid)) return;
+      var gk = (x.fid ? x.fid + ':' : '') + x.slide;
+      var g = byKey[gk]; if (!g) { g = byKey[gk] = { slide: x.slide, fid: x.fid || '', first: x, ps: [] }; groups.push(g); }
       if (g.ps.indexOf(x.p) < 0) g.ps.push(x.p);
     });
     var check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     if (!groups.length) return '<div class="srcline src-none">' + UI.warn + '<span>Not in your slides</span></div>';
     /* clicking shows every passage of this message that sits on that slide, in yellow, once */
-    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
+    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + (g.fid ? ' data-evf="' + esc(g.fid) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
     var lead = mt === 'partial' ? 'Partly from your slides' : 'From your slides', pg = function (g) { return String(g.slide).replace('P', ''); };
     if (groups.length === 1) return '<button type="button" class="srcline src-ok"' + attrs(groups[0]) + ' title="Show where in your slides">' + check + '<span>' + lead + ', p. ' + pg(groups[0]) + '</span></button>';
     return '<div class="srcline src-ok">' + check + '<span>' + lead + ', p.</span>' + groups.map(function (g) { return '<button type="button" class="srcpg"' + attrs(g) + ' title="Show where on page ' + pg(g) + '">' + pg(g) + '</button>'; }).join('') + '</div>';
@@ -2310,18 +2311,29 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     }
   }
   /* public: mark a quote. hint = page to try first. */
-  function markQuote(quote, kind, text, hint, keepMin) {
-    var f = C.files.filter(function (x) { return x.status === 'added' && x.kind === 'pdf'; })[0]; if (!f) return Promise.resolve(false);
+  function markQuote(quote, kind, text, hint, keepMin, fid) {
+    var target = fid ? fileById(fid) : null;
+    var f = (target && target.status === 'added' && target.kind === 'pdf')
+      ? target
+      : C.files.filter(function (x) { return x.status === 'added' && x.kind === 'pdf'; })[0];
+    if (!f) return Promise.resolve(false);
+    if (!quote && hint) {
+      C.pdfPage = hint; C.cited = null;
+      openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return Promise.resolve(true);
+    }
     return pdfUrl(f).then(pdfLoad).then(function () { return findQuote(quote, hint); }).then(function (r) {
-      if (!r) { toast('Not found in your slides. That is what a "not in your slides" answer would look like.'); return false; }
+      if (!r) {
+        if (fid && hint) { C.pdfPage = hint; C.cited = null; openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return true; }
+        toast('Not found in your slides. That is what a "not in your slides" answer would look like.'); return false;
+      }
       C.pdfPage = r.page; C.cited = { pdf: true, slide: 'P' + r.page, page: r.page, quote: quote, kind: kind || 's', text: text || quote, scrolled: false };
       openFile(f.id, null, null, !!keepMin); renderViewer(); markCited(); return true;
     });
   }
   /* click or hover on a sentence in the chat: normal slide or PDF quote */
   function evidenceGo(o, keepMin) {
-    var v = o.getAttribute('data-evid').split('|'), txt = o.getAttribute('data-evt'), q = o.getAttribute('data-evq');
-    if (/^P/.test(v[0])) { markQuote(q, v[2], txt, +v[0].slice(1), keepMin); return; }
+    var v = o.getAttribute('data-evid').split('|'), txt = o.getAttribute('data-evt'), q = o.getAttribute('data-evq'), fid = o.getAttribute('data-evf');
+    if (/^P/.test(v[0])) { markQuote(q, v[2], txt, +v[0].slice(1), keepMin, fid); return; }
     var ps = (o.getAttribute('data-evps') || '').split(',').filter(Boolean).map(Number);
     showEvidence(+v[0], +v[1], v[2], txt, keepMin, ps.length ? ps : null);
   }
@@ -2674,6 +2686,89 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
     var rest = text.slice(i + marker.length).replace(/^\n/, ''), n = rest.search(/\n## /);
     return (n < 0 ? rest : rest.slice(0, n)).trim() || null;
   }
+  function matchUploadFile(name) {
+    var added = C.files.filter(function (f) { return f.status === 'added'; });
+    if (!name) return added.length === 1 ? added[0] : null;
+    var norm = function (s) { return String(s || '').trim().toLowerCase().replace(/\.pdf$/i, ''); };
+    var target = norm(name);
+    var exact = added.filter(function (f) { return norm(f.name) === target; })[0];
+    if (exact) return exact;
+    return added.filter(function (f) { return norm(f.name).indexOf(target) >= 0 || target.indexOf(norm(f.name)) >= 0; })[0] || null;
+  }
+  function findPageForQuote(f, page, quote) {
+    var nq = normQuote(quote);
+    if (!f || !f.pageText || !f.pageText.length || nq.length < 6) return null;
+    if (page >= 1) {
+      var p = f.pageText.filter(function (x) { return x.page === page; })[0];
+      if (p && normQuote(p.text).indexOf(nq) >= 0) return page;
+    }
+    for (var i = 0; i < f.pageText.length; i++) {
+      if (normQuote(f.pageText[i].text).indexOf(nq) >= 0) return f.pageText[i].page;
+    }
+    return null;
+  }
+  function findBuiltinSlide(f, page, quote) {
+    var slides = f && f.slides ? f.slides : [];
+    if (!slides.length) return null;
+    var nq = normQuote(quote);
+    if (nq.length >= 6) {
+      for (var i = 0; i < slides.length; i++) {
+        var sl = SLIDES[slides[i]];
+        if (!sl) continue;
+        for (var j = 0; j < sl.p.length; j++) {
+          if (normQuote(sl.p[j]).indexOf(nq) >= 0) return { slide: slides[i], p: j };
+        }
+        if (normQuote(sl.t + ' ' + sl.p.join(' ')).indexOf(nq) >= 0) return { slide: slides[i], p: 0 };
+      }
+    }
+    if (page >= 1 && slides.indexOf(page) >= 0) return { slide: page, p: 0 };
+    return null;
+  }
+  function applyRealReply(wait, rep, notes) {
+    var data = parseTask(rep);
+    if (data && Array.isArray(data.sentences) && data.sentences.length) {
+      var sents = [], usedNames = [];
+      data.sentences.forEach(function (s, idx) {
+        if (!s || typeof s.text !== 'string') return;
+        var text = s.text.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        var kind = (s.kind === 's' || s.kind === 'd' || s.kind === 'g') ? s.kind : 'g';
+        var file = matchUploadFile(s.file || data.file);
+        var page = +s.page || 0, quote = String(s.quote || '').trim();
+        var item = null;
+        if (kind !== 'g' && file) {
+          if (file.kind === 'pdf') {
+            var verifiedPage = findPageForQuote(file, page, quote);
+            if (verifiedPage) {
+              item = T(kind, 'P' + verifiedPage, idx, text, quote);
+              item.fid = file.id;
+            } else if (page >= 1 && (!file.pages || page <= file.pages) && (!file.pageText || !file.pageText.length)) {
+              item = T(kind, 'P' + page, idx, text, quote);
+              item.fid = file.id;
+            }
+          } else if (file.slides && file.slides.length) {
+            var hit = findBuiltinSlide(file, page, quote);
+            if (hit) item = T(kind, hit.slide, hit.p, text);
+          }
+          if (item && usedNames.indexOf(file.name) < 0) usedNames.push(file.name);
+        }
+        sents.push(item || T('g', null, null, text));
+      });
+      if (sents.length) {
+        wait.text = '';
+        wait.sents = sents;
+        wait.real = true;
+        var allNames = (notes || []).map(function (n) { return n.name; }).filter(Boolean);
+        wait.note = usedNames.length
+          ? 'From your slides: ' + usedNames.join(', ') + '.'
+          : allNames.length ? 'Checked your slides (' + allNames.join(', ') + '). This is not in them.' : 'No slides were attached.';
+        return;
+      }
+    }
+    wait.text = rep;
+    wait.real = true;
+    wait.note = slideNote(rep, notes);
+  }
   function realAsk(question) {
     var notes = notesFor(), ch = chat(), wait = { r: 'ai', text: 'Waiting for the reply agent…', waiting: true };
     deliver(ch, wait); realWait = wait; renderMsgs();
@@ -2686,8 +2781,9 @@ body.study .exview { position: fixed; inset: 0; z-index: 50; border: 0; border-r
           fetch('/log', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
             var rep = replyFor(j.text || '', d.id);
             if (!rep) { setTimeout(poll, 1000); return; }
-            wait.waiting = false; wait.text = rep; wait.real = true;
-            wait.note = slideNote(rep, notes); realWait = null; renderMsgs();
+            wait.waiting = false;
+            applyRealReply(wait, rep, notes);
+            realWait = null; renderMsgs();
           }).catch(function () { setTimeout(poll, 1500); });
         })();
       }).catch(function () { fail('The question could not be saved. Is the Node server running?'); });
