@@ -23,7 +23,7 @@
     }
     greet(S.courses.calc); greet(S.courses.linalg);
   }
-  var PAST = ['Calculus I', 'Calculus II', 'Linear Algebra', 'Statistics', 'Probability', 'Discrete Mathematics', 'Differential Equations', 'Numerical Methods'];
+  var PAST = ['Calculus I', 'Calculus II', 'Linear Algebra', 'Statistics', 'Probability', 'Discrete Mathematics', 'Differential Equations', 'Numerical Methods', 'HCI'];
   var NONE = 'None of these';
   function greetText() {
         return 'Hi! Add your course material to get started. I can answer without it, but I cannot point to your slides.';
@@ -34,8 +34,8 @@
   function chat() { return C.chats[C.chat]; }
   function hasMaterial() { return C.files.some(function (f) { return f.status === 'added'; }); }
   function fileById(id) { return C.files.filter(function (f) { return f.id === id; })[0]; }
-  function fileForSlide(n) { if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
-  function hasSlideFile(n) { return !!fileForSlide(n); }
+  function fileForSlide(n, fid) { if (fid) { var byId = fileById(fid); if (byId && byId.status === 'added') return byId; } if (typeof n === 'string' && n.charAt(0) === 'P') return C.files.filter(function (f) { return f.status === 'added' && f.kind === 'pdf'; })[0]; return C.files.filter(function (f) { return f.status === 'added' && f.defId === SLIDE_FILE[n]; })[0]; }
+  function hasSlideFile(n, fid) { return !!fileForSlide(n, fid); }
   function slideSrcName(n) { var id = SLIDE_FILE[n], d = FILE_DEFS.calc.filter(function (x) { return x.id === id; })[0]; return d ? d.name : null; }
   function defsFor(key) { return FILE_DEFS[key] || S.extraDefs[key] || []; }
   function defById(id) { var all = FILE_DEFS.calc.concat(FILE_DEFS.linalg, FILE_DEFS.hci); Object.keys(S.extraDefs).forEach(function (k) { all = all.concat(S.extraDefs[k]); }); return all.filter(function (d) { return d.id === id; })[0]; }
@@ -113,7 +113,11 @@
     if (!C.topics.length && C.empty) {
       h += '<div class="small" style="margin-bottom:8px"><strong>We could not find any topics.</strong> The file may be a scan or have very little text. Add another file, or list the topics you want to work on.</div>' +
         '<input class="inp" id="manual" placeholder="Type a topic and press Enter" aria-label="Add a topic">';
-    } else if (!C.topics.length && C.loading === 0) h += '<div class="small soft">Add a file in Material and its topics show up here.</div>';
+    } else if (!C.topics.length && C.loading === 0 && !(C.suggested && C.suggested.length)) h += '<div class="small soft">Add a file in Material and its topics show up here.</div>';
+    if (C.suggested && C.suggested.length) h += '<div class="small soft" style="margin-bottom:6px">Suggested from your new slides.</div>' + C.suggested.map(function (s) {
+      var arg = esc(s.fileId + '|' + s.name);
+      return '<div class="sug"><span>' + esc(s.name) + '</span><button type="button" class="sugbtn" data-act="addskill" data-arg="' + arg + '" aria-label="Add ' + esc(s.name) + '" title="Add">+</button><button type="button" class="sugbtn" data-act="dropskill" data-arg="' + arg + '" aria-label="Dismiss ' + esc(s.name) + '" title="Dismiss">×</button></div>';
+    }).join('');
     h += C.topics.map(function (t) {
       var r = C.ratings[t.id], on = chat().mode && chat().mode.topic === t.id;
       return '<div class="topic' + (on ? ' on' : '') + '"><button type="button" class="tmain" data-topic="' + t.id + '"><span class="t1"><span' + (on ? ' style="font-weight:600"' : '') + '>' + esc(t.name) + (C.own[t.id] ? '<span class="own">On my own</span>' : '') + '</span></span>' +
@@ -248,7 +252,7 @@
      from the slides keeps a soft tint so it can be told apart. */
   function hitP(c, k) { return !!c && (c.p === k || (c.ps && c.ps.indexOf(k) >= 0)); }
   function sentHtml(x) {
-    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide);
+    var lab = '<span class="sr">' + KIND_LABEL[x.k] + ': </span>', grounded = x.k !== 'g' && x.slide && hasSlideFile(x.slide, x.fid);
     return '<span class="sent k-' + (grounded ? x.k : 'g') + '"' + (grounded ? '' : ' title="Not in your slides"') + '>' + lab + esc(x.t) + '</span> ';
   }
   /* One plain line says whether the answer comes from the student's slides, and on which pages. The sentences themselves are still clickable
@@ -256,14 +260,15 @@
   function evidenceHtml(m, i, pr) {
     var all = m.sents.concat(m.moreOpen && m.more ? m.more : []), mt = matchOf(all), groups = [], byKey = {};
     all.forEach(function (x) {
-      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide)) return;
-      var g = byKey[x.slide]; if (!g) { g = byKey[x.slide] = { slide: x.slide, first: x, ps: [] }; groups.push(g); }
+      if (x.k === 'g' || !x.slide || !hasSlideFile(x.slide, x.fid)) return;
+      var gk = (x.fid ? x.fid + ':' : '') + x.slide;
+      var g = byKey[gk]; if (!g) { g = byKey[gk] = { slide: x.slide, fid: x.fid || '', first: x, ps: [] }; groups.push(g); }
       if (g.ps.indexOf(x.p) < 0) g.ps.push(x.p);
     });
     var check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     if (!groups.length) return '<div class="srcline src-none">' + UI.warn + '<span>Not in your slides</span></div>';
     /* clicking shows every passage of this message that sits on that slide, in yellow, once */
-    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
+    function attrs(g) { var x = g.first; return ' data-evid="' + g.slide + '|' + x.p + '|' + x.k + '" data-evt="' + esc(x.t) + '"' + (x.q ? ' data-evq="' + esc(x.q) + '"' : '') + (g.fid ? ' data-evf="' + esc(g.fid) + '"' : '') + ' data-evps="' + g.ps.join(',') + '"'; }
     var lead = mt === 'partial' ? 'Partly from your slides' : 'From your slides', pg = function (g) { return String(g.slide).replace('P', ''); };
     if (groups.length === 1) return '<button type="button" class="srcline src-ok"' + attrs(groups[0]) + ' title="Show where in your slides">' + check + '<span>' + lead + ', p. ' + pg(groups[0]) + '</span></button>';
     return '<div class="srcline src-ok">' + check + '<span>' + lead + ', p.</span>' + groups.map(function (g) { return '<button type="button" class="srcpg"' + attrs(g) + ' title="Show where on page ' + pg(g) + '">' + pg(g) + '</button>'; }).join('') + '</div>';
@@ -290,7 +295,17 @@
       if (m.note) o += '<div class="bnote">' + esc(m.note) + '</div>';
       if (m.sents) o += evidenceHtml(m, i);
       if (m.result) o += '<div class="result"><b>' + esc(m.result.line) + '</b><div class="rd2">' + esc(m.result.sub) + '</div></div>';
-      if (m.acts && i === ch.msgs.length - 1 && !pending) o += '<div class="acts">' + m.acts.map(function (a) { return '<button class="btn small' + (a.dark ? ' dark' : '') + '" data-act="' + a.act + '"' + (a.arg != null ? ' data-arg="' + esc(a.arg) + '"' : '') + '>' + esc(a.label) + '</button>'; }).join('') + '</div>';
+      if (m.acts && (m.offer || i === ch.msgs.length - 1) && !pending) o += '<div class="acts">' + m.acts.filter(function (a) {
+        if (a.act === 'dropq') return false;
+        return !(a.act === 'draftskills' && (String(m.text || '').indexOf('I suggest these skills') === 0 || skillsAlreadyOffered(a.arg)));
+      }).map(function (a) {
+        if (a.act === 'takeq') {
+          var pq = C.pendingQ && C.pendingQ[a.arg], nm = pq ? pq.skill : String(a.label || '').replace(/^Accept /, '');
+          return '<div class="qpick"><span>' + esc(nm) + '</span><button type="button" class="sugbtn" data-act="takeq" data-arg="' + esc(a.arg) + '" aria-label="Accept ' + esc(nm) + '" title="Accept">+</button><button type="button" class="sugbtn" data-act="dropq" data-arg="' + esc(a.arg) + '" aria-label="Dismiss ' + esc(nm) + '" title="Dismiss">×</button></div>';
+        }
+        var off = a.act === 'draftquestions' && !filesReadyForQuestions(a.arg);
+        return '<button class="btn small' + (a.dark ? ' dark' : '') + '" data-act="' + a.act + '"' + (a.arg != null ? ' data-arg="' + esc(a.arg) + '"' : '') + (off ? ' disabled' : '') + '>' + esc(a.label) + '</button>';
+      }).join('') + '</div>';
       return o + '</div></div>';
     }).join('');
     if (pending) h += '<div class="msg ai enter" aria-hidden="true"><span class="av">AI</span><div class="bubble typing"><i></i><i></i><i></i></div></div>';
@@ -629,6 +644,23 @@
       else if (a === 'exmode') exOpen();
       else if (a === 'samples') { defsFor(S.ctx).forEach(function (d) { addFile(d, 'sample'); }); }
       else if (a === 'ask') { userSay(arg); answer(arg); }
+      else if (a === 'addskill' || a === 'addskills') {
+        var parts = a === 'addskills' ? String(arg || '').split('||') : [arg];
+        var fresh = [];
+        parts.forEach(function (p) { var i = String(p).indexOf('|'), nm = i < 0 ? p : p.slice(i + 1); if (addNamedSkill(i < 0 ? '' : p.slice(0, i), nm)) fresh.push(nm); });
+        renderLeft(); renderMsgs();
+        toast(fresh.length ? fresh.join(', ') + (fresh.length === 1 ? ' added to Skills.' : ' added to Skills.') : 'Those skills are already in Skills.');
+        if (a === 'addskills' && fresh.length) post({ r: 'ai', text: 'Skills updated. Rate them whenever you are ready.', acts: [{ label: 'Rate my knowledge', act: 'assess' }] });
+      }
+      else if (a === 'draftskills') askSlideTask('skills', arg);
+      else if (a === 'draftquestions') { if (!filesReadyForQuestions(arg)) return; askSlideTask('questions', arg); }
+      else if (a === 'takeq') takeQuestion(arg);
+      else if (a === 'dropq') dropQuestion(arg);
+      else if (a === 'dropskill') {
+        var di = String(arg || '').indexOf('|'), dn = di < 0 ? arg : arg.slice(di + 1);
+        if (C.suggested) C.suggested = C.suggested.filter(function (s) { return s.name.toLowerCase() !== String(dn || '').toLowerCase(); });
+        renderLeft();
+      }
       else if (a === 'retry') { var mr = chat().mode; if (mr && !mr.solved) { mr.heat = []; post({ r: 'ai', kick: 'Problem', strong: PROBLEMS[mr.pid].text, text: 'Your turn. Write your own attempt now. I will note that you saw the solution first.' }); $('#inp').focus(); } }
       else if (a === 'stopcheck') { chat().mode = null; post({ r: 'ai', text: 'Check stopped. Nothing was marked. You can try it again whenever you like.', acts: [{ label: 'Practice the chain rule', act: 'practice', arg: 'p1' }, { label: 'Practice the product rule', act: 'practice', arg: 'p2' }] }); renderLeft(); }
       else if (a === 'lecture') {

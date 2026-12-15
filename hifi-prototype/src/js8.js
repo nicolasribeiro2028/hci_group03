@@ -161,7 +161,10 @@
   function cl(x, a, b) { return Math.min(b, Math.max(a, x)); }
   function sg(x) { return 1 / (1 + Math.exp(-x)); }
   function lgt(p) { return Math.log(p / (1 - p)); }
-  function xById(id) { return EXB.filter(function (e) { return e.id === id; })[0]; }
+  function courseBank() { return EXB.concat((C && C.exercises) || []); }
+  function xById(id) { return courseBank().filter(function (e) { return e.id === id; })[0]; }
+  function topicLabel(id) { if (TNAME[id]) return TNAME[id]; var t = (C.topics || []).filter(function (x) { return x.id === id; })[0]; return t ? t.name : id; }
+  function topicMark(id) { return GLYPH[id] || '\u2022'; }
   function xSim(a, b) {
     if (a === b) return 1;
     var i = a.el.filter(function (t) { return b.el.indexOf(t) >= 0; }).length, u = a.el.length + b.el.length - i;
@@ -186,7 +189,7 @@
   function xPlan(inp) {
     var sp = inp.speed || 1;   /* how fast this student is, from the time they actually took */
     var done = {}; inp.hist.forEach(function (h) { done[h.id] = 1; });
-    var cand = EXB.filter(function (e) { return !done[e.id] && inp.topics.indexOf(e.topic) >= 0 && e.min * sp <= inp.remaining && (inp.source === 'both' || e.src === inp.source); });
+    var cand = courseBank().filter(function (e) { return !done[e.id] && inp.topics.indexOf(e.topic) >= 0 && e.min * sp <= inp.remaining && (inp.source === 'both' || e.src === inp.source); });
     if (!cand.length) return { items: [], obj: 0 };
     var est = {}, last = inp.hist.length ? inp.hist[inp.hist.length - 1] : null, lastE = last ? xById(last.id) : null;
     var sev = last ? cl((0.5 - last.r) / 0.4, 0, 1) : 0;
@@ -236,7 +239,7 @@
   /* ---------------- state and flow ---------------- */
   /* Asks the local server to solve the integer program with Gurobi (solver/plan.py). If that is not available, searches in the page. */
   function exPlanner(inp) {
-    var body = JSON.stringify({ bank: EXB.map(function (e) { return { id: e.id, topic: e.topic, d: e.d, min: Math.round(e.min * (inp.speed || 1) * 100) / 100, src: e.src, el: e.el }; }), remaining: inp.remaining, topics: inp.topics, source: inp.source, rat: inp.rat, hist: inp.hist });
+    var body = JSON.stringify({ bank: courseBank().map(function (e) { return { id: e.id, topic: e.topic, d: e.d, min: Math.round(e.min * (inp.speed || 1) * 100) / 100, src: e.src, el: e.el }; }), remaining: inp.remaining, topics: inp.topics, source: inp.source, rat: inp.rat, hist: inp.hist });
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     return fetch('/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(to); if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || 'solver error'); }); return r.json(); })
@@ -254,7 +257,7 @@
   function starKind(kind) { return kind === 'clean' || kind === 'retry' ? 'full' : kind === 'hint' ? 'half' : 'none'; }
   function starSvg(kind, cls) { return '<svg class="star ' + kind + ' ' + (cls || '') + '" viewBox="0 0 24 24" width="22" height="22" aria-label="' + (kind === 'full' ? 'Full star' : kind === 'half' ? 'Half star' : 'Empty star') + '"><path d="' + STARPATH + '"/></svg>'; }
   function levelBar(tp, a, b) {
-    return '<div class="exlvl"><span class="exlvln">' + esc(TNAME[tp]) + '</span><span class="exlvlbar"><i data-to="' + (b * 10) + '" style="width:' + (a * 10) + '%"></i></span><span class="exlvlv soft small">' + fmt(a) + (b > a ? ' → ' + fmt(b) : '') + ' of 10</span></div>';
+    return '<div class="exlvl"><span class="exlvln">' + esc(topicLabel(tp)) + '</span><span class="exlvlbar"><i data-to="' + (b * 10) + '" style="width:' + (a * 10) + '%"></i></span><span class="exlvlv soft small">' + fmt(a) + (b > a ? ' → ' + fmt(b) : '') + ' of 10</span></div>';
   }
   var LVL = [[0, 'Beginner'], [3, 'Getting there'], [5, 'Solid'], [7, 'Strong'], [9, 'Expert']];
   function lvlIdx(v) { var k = 0; LVL.forEach(function (l, i) { if (v >= l[0]) k = i; }); return k; }
@@ -289,7 +292,7 @@
     if (sw) p.push(sw + ' swapped'); if (net > 0) p.push('+' + net + ' ahead'); if (net < 0) p.push((-net) + ' removed'); if (c.reordered) p.push('reordered');
     return p.join(', ');
   }
-  function exTopicsAvail() { return C.topics.filter(function (t) { return EXB.some(function (e) { return e.topic === t.id; }); }); }
+  function exTopicsAvail() { return C.topics.filter(function (t) { return courseBank().some(function (e) { return e.topic === t.id; }); }); }
   function exNew() {
     var av = exTopicsAvail(), tp = {}; av.forEach(function (t) { tp[t.id] = false; });   /* nothing is selected until the student chooses */
     return { phase: 'setup', way: 'guided', time: 10, topics: tp, source: 'both', plan: [], hist: [], cur: 0, used: 0, sec: 0, cs: 0, t0: null, speed: 1, view: 'ex', changes: null, rat0: null, tries: 0, hint: false, sol: false, input: '', fb: '', res: null, note: '', ctx: S.ctx };
@@ -560,7 +563,7 @@
       if (!r.items.length) { s.note = 'No exercise fits these settings. Try more time, another source or more topics.'; exRender(); return; }
       s.solver = r.solver; s.solverInfo = r.info;
       s.plan = r.items.map(function (it, i, a) { it.why = xWhy(it, i, a, inp); return it; });
-      var tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0), pool = EXB.filter(function (e) { return inp.topics.indexOf(e.topic) >= 0 && (s.source === 'both' || e.src === s.source); }), poolMin = pool.reduce(function (a, b) { return a + b.min; }, 0);
+      var tot = s.plan.reduce(function (a, b) { return a + b.min; }, 0), pool = courseBank().filter(function (e) { return inp.topics.indexOf(e.topic) >= 0 && (s.source === 'both' || e.src === s.source); }), poolMin = pool.reduce(function (a, b) { return a + b.min; }, 0);
       s.limitNote = s.time - tot < 4 ? '' : poolMin < s.time ? 'Only ' + pool.length + ' exercises (' + poolMin + ' min) exist for these topics and this source, so the path cannot fill the time. Add topics or allow AI-generated exercises.' : 'The rest of the time is free: the planner left out exercises that nearly repeat ones already on the path, or that would teach you little right now.';
       exStart();
     });
@@ -579,10 +582,17 @@
   function exCur() { var s = S.ex; return s.plan[s.cur] ? xById(s.plan[s.cur].id) : null; }
   function exSubmit() {
     var s = S.ex, e = exCur(), inp = $('#ex-in'); if (!e || s.res) return;
-    var f = parseFn(inp.value); s.input = inp.value;
+    s.input = inp.value;
     if (!inp.value.trim()) { s.fb = 'Write your answer first.'; exRender(true); return; }
-    if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
-    if (same(f, e.fn)) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    if (e.kind === 'text') {
+      var got = inp.value.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[a-d]\)\s*/, '');
+      var hit = (e.answers || []).some(function (a) { return String(a).replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[a-d]\)\s*/, '') === got; });
+      if (hit) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    } else {
+      var f = parseFn(inp.value);
+      if (!f) { s.fb = 'I could not read that. Use x, numbers, + − × ÷, ^ and brackets.'; exRender(true); return; }
+      if (same(f, e.fn)) { if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: true }, e.id)); exFinish(s.sol ? 'solution' : s.hint ? 'hint' : s.tries ? 'retry' : 'clean'); return; }
+    }
     s.tries++; if (s.study) studyLog('answer_checked', withType({ id: e.id, topic: e.topic, correct: false }, e.id)); testLog('exercise', withType({ id: e.id, topic: e.topic, question: e.q, action: 'checked', correct: false, where: s.mode === 'free' ? 'graph' : 'path' }, e.id)); s.fb = s.tries === 1 ? 'Not quite yet. Try again, or ask for a hint.' : 'Still not right. A hint can help, or you can look at the solution.'; exRender(true);
   }
   var RES = { clean: [0.9, 1, 'Perfect. No help needed.'], retry: [0.8, 1, 'Got it on another try.'], hint: [0.7, 0.5, 'Solved with a hint.'], solution: [0.4, 0, 'Solution seen.'], skip: [0.1, 0, 'Skipped.'] };
@@ -630,7 +640,7 @@
     if ((kind === 'solution' || kind === 'skip') && xSim(cur, nx) > 0.4) return ', because it is related to the one you just missed.';
     return ', because your estimated level changed after this result.';
   }
-  function exTitle(e) { return e ? TNAME[e.topic] + ' (' + fd(e.min) + ')' : ''; }
+  function exTitle(e) { return e ? topicLabel(e.topic) + ' (' + fd(e.min) + ')' : ''; }
   function exNext() {
     var s = S.ex; if (!s.res) return;
     if (!s.res.more) { if (s.study) return; s.phase = 'done'; exRender(); return; }
@@ -675,7 +685,7 @@
     var unrated = av.some(function (t) { return C.ratings[t.id] == null; });   /* the planner needs the self-ratings to personalise the path */
     var pills = av.map(function (t) {
       var r = C.ratings[t.id];
-      return '<button type="button" class="expill' + (s.topics[t.id] ? ' on' : '') + '" data-ex="topic" data-v="' + t.id + '" aria-pressed="' + !!s.topics[t.id] + '">' + esc(TNAME[t.id]) + '<span class="expr" title="Your self-rating for this topic">' + (r == null ? 'not rated' : fmt(r) + '/10') + '</span></button>';
+      return '<button type="button" class="expill' + (s.topics[t.id] ? ' on' : '') + '" data-ex="topic" data-v="' + t.id + '" aria-pressed="' + !!s.topics[t.id] + '">' + esc(topicLabel(t.id)) + '<span class="expr" title="Your self-rating for this topic">' + (r == null ? 'not rated' : fmt(r) + '/10') + '</span></button>';
     }).join('');
     var openWay = s.way === 'open';
     var wayPick = STUDY ? '' : '<div class="exsec"><span class="exlab">How exercises are chosen</span>' + seg('way', [['guided', 'Guided route'], ['open', 'Open view']], s.way || 'guided') + '<p class="exhelp">' + (openWay ? 'You pick any exercise from the topic graph, in any order.' : 'The planner builds a path and updates it after each answer.') + '</p></div>';
@@ -705,12 +715,12 @@
     h += '<span class="stop start" style="left:' + pts[0].x + 'px;top:' + pts[0].y + 'px" aria-hidden="true">Start</span>';
     items.forEach(function (it, k) {
       var e = xById(it.id), p = pts[k + 1], right = p.x <= cx;
-      h += '<span class="stop' + (k === 0 ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + GLYPH[e.topic] + '</span>' +
-        '<span class="stoplab ' + (right ? 'r' : 'l') + '" style="left:' + (right ? p.x + 46 : p.x - 46 - 170) + 'px;top:' + (p.y - 26) + 'px" aria-hidden="true"><b>' + TNAME[e.topic] + '</b><span class="tz">' + esc(teaser(e)) + '</span>' + fd(e.min) + '</span>';
+      h += '<span class="stop' + (k === 0 ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + topicMark(e.topic) + '</span>' +
+        '<span class="stoplab ' + (right ? 'r' : 'l') + '" style="left:' + (right ? p.x + 46 : p.x - 46 - 170) + 'px;top:' + (p.y - 26) + 'px" aria-hidden="true"><b>' + topicLabel(e.topic) + '</b><span class="tz">' + esc(teaser(e)) + '</span>' + fd(e.min) + '</span>';
     });
     var f = pts[n + 1], more = budget - tot >= 5;   /* time is left: the path is not over, more stops appear as the student progresses */
     h += '<span class="stop finish' + (more ? ' more' : '') + '" style="left:' + f.x + 'px;top:' + f.y + 'px" aria-hidden="true">' + (more ? '…' : '⚑') + '</span><span class="stoplab r" style="left:' + (f.x + 46) + 'px;top:' + (f.y - 20) + 'px" aria-hidden="true"><b>' + (more ? 'More ahead' : 'Finish') + '</b>' + (more ? 'new stops appear as you go' : 'about ' + tot + ' min') + '</span></div>';
-    h += '<ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + TNAME[e.topic] + ', ' + fd(e.min) + '</li>'; }).join('') + '</ol>';
+    h += '<ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + topicLabel(e.topic) + ', ' + fd(e.min) + '</li>'; }).join('') + '</ol>';
     return h;
   }
   /* Second version (testing): stops of the same topic are grouped under one topic marker, so the topic name and symbol are not repeated,
@@ -743,7 +753,7 @@
     seq.forEach(function (q, i) {
       var p = pts[i];
       if (q.kind === 'start') h += '<span class="stop start' + (ctx && ctx.done ? ' done' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">Start</span>';
-      else if (q.kind === 'topic') h += '<span class="stop topic" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + GLYPH[q.topic] + '</span>' + lab(p, 30, '<b>' + TNAME[q.topic] + '</b>' + q.count + (q.count === 1 ? ' stop' : ' stops') + ' · ' + fm(q.min) + ' min', 22);
+      else if (q.kind === 'topic') h += '<span class="stop topic" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + topicMark(q.topic) + '</span>' + lab(p, 30, '<b>' + topicLabel(q.topic) + '</b>' + q.count + (q.count === 1 ? ' stop' : ' stops') + ' · ' + fm(q.min) + ' min', 22);
       else if (q.kind === 'ex') {
         var isDone = ctx && q.k < ctx.done, isCur = ctx && q.k === ctx.cur, isNew = ctx && ctx.fresh && ctx.fresh.indexOf(q.it.id) >= 0, hs = ctx && ctx.hist ? ctx.hist[q.k] : null;
         h += '<span class="stop sm' + (isDone ? ' done' : '') + (isCur ? ' cur' : '') + (q.k === nextIdx ? ' next' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + (isDone ? '✓' : q.k + 1) + '</span>' +
@@ -751,7 +761,7 @@
       }
       else h += '<span class="stop finish' + (more ? ' more' : '') + '" style="left:' + p.x + 'px;top:' + p.y + 'px" aria-hidden="true">' + (more ? '…' : '⚑') + '</span>' + lab(p, 32, '<b>' + (more ? 'More ahead' : 'Finish') + '</b>' + (more ? 'new stops appear as you go' : 'about ' + fm(tot) + ' min'), 20);
     });
-    h += '</div><ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + TNAME[e.topic] + ', ' + fd(it.min) + (ctx && k < ctx.done ? ', done' : '') + '</li>'; }).join('') + '</ol>';
+    h += '</div><ol class="sr">' + items.map(function (it, k) { var e = xById(it.id); return '<li>Stop ' + (k + 1) + ': ' + topicLabel(e.topic) + ', ' + fd(it.min) + (ctx && k < ctx.done ? ', done' : '') + '</li>'; }).join('') + '</ol>';
     return h;
   }
   function devPlan(items) { /* for the team only (?dev): what the planner believes about each stop */
@@ -769,7 +779,7 @@
   /* The whole path during a session: what is done, where the student is, what is next, and what the last re-plan changed. */
   function changesHtml(s) {
     var c = s.changes; if (!c) return '';
-    var line = function (id) { var e = xById(id); return '<li>' + esc(TNAME[e.topic]) + ' · ' + esc(teaser(e)) + '</li>'; };
+    var line = function (id) { var e = xById(id); return '<li>' + esc(topicLabel(e.topic)) + ' · ' + esc(teaser(e)) + '</li>'; };
     var any = c.added.length || c.removed.length || c.reordered;
     return '<div class="exchg"><b>Since your last exercise</b><p class="small soft">Your result updates your level, and the stops still ahead are planned again.</p>' +
       (any ? (c.added.length ? '<div class="small"><span class="chgk add">Added</span><ul>' + c.added.map(line).join('') + '</ul></div>' : '') +
@@ -790,7 +800,7 @@
     var from = Math.max(0, doneCount - 3);
     if (from > 0) nodes.push('<span class="tkmore">+' + from + '</span>');
     for (var i = from; i < doneCount; i++) nodes.push('<span class="tk done" aria-label="Done">' + starSvg(starKind(s.hist[i] ? s.hist[i].kind : 'skip')) + '</span>');
-    ahead.forEach(function (it, k) { var e = xById(it.id), isNow = !r && k === 0; nodes.push('<span class="tk' + (isNow ? ' now' : '') + '" title="' + esc(TNAME[e.topic]) + '" aria-label="' + (isNow ? 'Now: ' : 'Next: ') + esc(TNAME[e.topic]) + '">' + GLYPH[e.topic] + '</span>'); });
+    ahead.forEach(function (it, k) { var e = xById(it.id), isNow = !r && k === 0; nodes.push('<span class="tk' + (isNow ? ' now' : '') + '" title="' + esc(topicLabel(e.topic)) + '" aria-label="' + (isNow ? 'Now: ' : 'Next: ') + esc(topicLabel(e.topic)) + '">' + topicMark(e.topic) + '</span>'); });
     if (n > doneCount + ahead.length) nodes.push('<span class="tkmore">…</span>');
     return '<div class="extrail" aria-label="Your path">' + nodes.join('<i class="tkl"></i>') + '</div>';
   }
@@ -813,11 +823,12 @@
   function exRun() {
     var s = S.ex, e = exCur(), r = s.res;
     var keys = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['(', '('], [')', ')'], ['×', '*'], ['÷', '/']].map(function (k) { return '<button type="button" class="mk" data-ex="key" data-v="' + k[1] + '" aria-label="Insert ' + esc(k[0]) + '">' + k[0] + '</button>'; }).join('');
-    var main = '<div class="excur"><div class="excurtop"><span class="exchip"><span class="pgl">' + GLYPH[e.topic] + '</span>' + TNAME[e.topic] + '</span><span class="soft small">' + fd(e.min) + '</span></div><p class="exq">' + esc(e.q) + '</p>';
+    var alts = e.kind === 'text' && e.choices && e.choices.length ? '<ol class="exalts">' + e.choices.map(function (c, i) { return '<li><span>' + String.fromCharCode(65 + i) + '</span> ' + esc(c) + '</li>'; }).join('') + '</ol>' : '';
+    var main = '<div class="excur"><div class="excurtop"><span class="exchip"><span class="pgl">' + topicMark(e.topic) + '</span>' + topicLabel(e.topic) + '</span><span class="soft small">' + fd(e.min) + '</span></div><p class="exq">' + esc(e.q) + '</p>' + alts;
     if (!r) {
-      main += '<div class="exans"><div class="mkeys" role="group" aria-label="Math keys">' + keys + '</div><div class="row" style="gap:8px"><input class="inp" id="ex-in" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="' + esc(s.input) + '" style="height:44px"><button class="btn dark" style="height:44px;padding:0 22px" data-ex="submit">Check</button></div></div>';
+      main += '<div class="exans">' + (e.kind === 'text' ? '' : '<div class="mkeys" role="group" aria-label="Math keys">' + keys + '</div>') + '<div class="row" style="gap:8px"><input class="inp" id="ex-in" autocomplete="off" placeholder="' + (e.kind === 'text' ? 'Copy an alternative' : 'Your answer') + '" aria-label="Your answer" value="' + esc(s.input) + '" style="height:44px"><button class="btn dark" style="height:44px;padding:0 22px" data-ex="submit">Check</button></div></div>';
       if (s.fb) main += '<p class="exfb" role="status">' + esc(s.fb) + '</p>';
-      if (s.hint) main += '<div class="exhint"><b>Hint</b> ' + esc(HINTS[e.topic]) + '</div>';
+      if (s.hint) main += '<div class="exhint"><b>Hint</b> ' + esc(e.hint || HINTS[e.topic] || '') + '</div>';
       if (s.sol) main += '<div class="exhint sol"><b>Solution</b> ' + esc(e.sol) + '</div>';
       main += '<div class="row exsub"><button class="btn small ghost" data-ex="hint"' + (s.hint ? ' disabled' : '') + '>Hint</button>' + (s.study || s.demo ? '' : '<button class="btn small ghost" data-ex="pause">' + (s.paused ? 'Resume' : 'Pause') + '</button>') + '<button class="btn small ghost" data-ex="sol"' + (s.sol ? ' disabled' : '') + '>Solution</button><button class="btn small ghost" data-ex="skip">Skip</button></div>';
       if (s.paused) main += '<p class="exhelp">Paused. The timer is stopped until you resume.</p>';

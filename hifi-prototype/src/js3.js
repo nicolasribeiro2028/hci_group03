@@ -40,7 +40,7 @@
     var g = $('#b-graph'); if (g) g.hidden = STUDY_ON || STUDY === 'optimized';
     var inTest = !!(S && S.test);
     var xb = $('#b-export'); if (xb) xb.hidden = STUDY_ON || !inTest;
-    var ab = $('#b-appmode'); if (ab) ab.hidden = STUDY_ON || inTest || !S || !S.started;
+    var ab = $('#b-appmode'); if (ab) ab.hidden = true; /* application mode stays in the page; the header button is not shown */
     var who = $('#test-who'); if (who) { who.hidden = !inTest; if (inTest) who.textContent = S.test.email || S.test.name || ''; }
   }
   function offerProblems() {
@@ -92,6 +92,7 @@
     if (e.target.closest && e.target.closest('#b-exit')) { setFocus(false); return; }
     if (e.target.closest && e.target.closest('#b-practice')) {
       if (STUDY_ON || STUDY === 'free') return;
+      if (S.ctx !== 'calc') { toast('Exercise mode is only enabled for the Calculus class.'); return; }
       if (S.exOn) { exExit(); return; }
       exOpen();
     }

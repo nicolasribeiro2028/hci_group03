@@ -21,12 +21,15 @@ Treat every new `REPLY NEEDED` line as a question you should answer. Do not wait
 
 1. Open `agent/log.md` and find the heading for that id, for example `## q-3`.
 2. If `## q-3 reply` is already there, do nothing.
-3. Otherwise append the reply under the same id. Answer only from the notes in that entry. A built-in lecture is its slide text. An uploaded PDF is `p.1:`, `p.2:`, and so on. Name the file you used. If the notes do not cover the question, say it is not in the material.
-4. The page polls the log and shows the reply on its own. The format is in `agent/PROMPT.md`.
+3. Otherwise append the reply under the same id following the exact rules and JSON format in `agent/PROMPT.md`:
+   - Answer **only** from the `notes:` block in that entry—never add outside knowledge.
+   - Uploaded PDFs appear as `p.1:`, `p.2:`, and so on. Cite the exact filename, verify the page number, and copy a verbatim `quote` from that `p.N:` segment so the PDF viewer can jump to and highlight it.
+   - If the notes only partially cover the question, ground what is present (`"s"` / `"d"`) and mark what is missing as `"g"`. If not covered at all, return `"This is not in the material."` with `"kind": "g"`.
+4. The page polls the log, verifies each quote against the uploaded PDF text, and renders clickable page citations automatically.
 
 ```
 ## q-3 reply
-The chain rule is for a function inside another function. From Calculus I – Lecture 3: Derivatives.pdf.
+{"file":"HCI Week 8 – Computational Design.pdf","sentences":[{"text":"Moore's law states that transistor counts double every two years.","kind":"s","page":8,"quote":"transistor counts double every two years"}]}
 ```
 
 Do not call an API from the page. Do not commit `agent/log.md` (it is in `.gitignore`).

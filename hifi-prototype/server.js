@@ -48,10 +48,11 @@ function readBody(req) {
     req.on("error", reject);
   });
 }
-function nextQuestionId(text) {
+function nextId(text, prefix) {
   let max = 0;
-  for (const m of text.matchAll(/^## q-(\d+)\s*$/gm)) max = Math.max(max, Number(m[1]));
-  return `q-${max + 1}`;
+  const re = new RegExp("^## " + prefix + "-(\\d+)\\s*$", "gm");
+  for (const m of text.matchAll(re)) max = Math.max(max, Number(m[1]));
+  return prefix + "-" + (max + 1);
 }
 const clean = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
 
@@ -61,16 +62,23 @@ function appendQuestion(req, res) {
     try { data = JSON.parse(raw); } catch { return sendJson(res, 400, { error: "Bad request" }); }
     const question = clean(data.question), context = clean(data.context);
     if (!question) return sendJson(res, 400, { error: "Missing question" });
+    const kind = data.kind === "skills" || data.kind === "questions" ? data.kind : "";
     const notes = Array.isArray(data.notes) ? data.notes : [];
     const lines = notes.map((n) => `- ${clean(n && n.name)}: ${clean(n && n.note)}`.trimEnd());
     let existing = "";
     try { existing = fs.readFileSync(logPath, "utf8"); } catch { existing = ""; }
-    const id = nextQuestionId(existing);
-    const block = [`## ${id}`, `question: ${question}`, `context: ${context}`, "notes:", ...(lines.length ? lines : ["-"]), ""].join("\n");
+    const id = kind ? nextId(existing, "m") : nextId(existing, "q");
+    const block = (kind
+      ? [`## ${id}`, `kind: ${kind}`, `task: ${question}`, `context: ${context}`, "notes:", ...(lines.length ? lines : ["-"]), ""]
+      : [`## ${id}`, `question: ${question}`, `context: ${context}`, "notes:", ...(lines.length ? lines : ["-"]), ""]
+    ).join("\n");
     fs.mkdirSync(path.dirname(logPath), { recursive: true });
     fs.appendFileSync(logPath, `${existing && !existing.endsWith("\n") ? "\n" : ""}${block}`);
     // Printed on purpose. A local agent watches this terminal for "REPLY NEEDED" and writes the reply. See AGENTS.md.
-    console.log(["REPLY NEEDED " + id, "question: " + question, "context: " + (context || "(none)"), "log: agent/log.md"].join("\n"));
+    const head = ["REPLY NEEDED " + id];
+    if (kind) head.push("kind: " + kind);
+    head.push((kind ? "task: " : "question: ") + question, "context: " + (context || "(none)"), "log: agent/log.md");
+    console.log(head.join("\n"));
     sendJson(res, 200, { id });
   }).catch(() => sendJson(res, 500, { error: "Could not write the log" }));
 }

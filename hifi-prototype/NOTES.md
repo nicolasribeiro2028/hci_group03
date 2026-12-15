@@ -117,3 +117,8 @@ Open each link in a private window. Rate in that same window before round 1, the
 - Round 2: `http://localhost:8765/?study&pid=PP2&condition=optimized&set=1&round=2`
 
 When the clock ends, the screen says **Ended exercise**. **Export log** downloads `PP1_round1_optimized_set1.json` and does not clear the ratings or the round. The file header has `pid`, `condition`, `set`, `round`, `ratings`, `solver` (`gurobi` or `search`) and `startedAt`. Each event has `t` in milliseconds from the round start: `round_start`, `round_end`, `exercise_opened`, `answer_checked`, `hint`, `solution`, `skip`, `exercise_finished`, `click`, and on condition A `path_replanned` (the exercise ids and the solver for that path, including the first path).
+
+## Update: NUDGE logo
+- The app is called NUDGE. The tab title and favicon, a round logo above "Sign in", a small logo with "NUDGE" in the header, and the logo as the chat avatar instead of "AI". The logo is inline SVG, so `index.html` stays one self-contained file.
+- The self-rating bars in the sidebar and the file upload progress bar are yellow (#F5C518). No other colours, layout or behaviour changed.
+- **AI use:** the logo was designed with Claude (Claude Code) and Claude added it to the page.
