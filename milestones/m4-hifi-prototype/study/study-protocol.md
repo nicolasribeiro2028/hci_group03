@@ -1,6 +1,6 @@
 # User Study Protocol: Guided Path vs. Open World
 
-This protocol describes every step of a session, what the facilitator says, what the participant does and how each variable is recorded. It is written so that someone outside our group could run the study the same way. The design and the hypotheses are in the [study design](study-design.md).
+This protocol describes every step of a session, what the facilitator says, what the participant does and how each variable is recorded. It is written so that someone outside our group could run the study the same way. The design and the hypotheses are described in our User Study Report.
 
 ## Overview
 
@@ -32,16 +32,16 @@ Each participant gets a code and a group before the session. The group sets whic
 
 ## Materials
 
-- A laptop with the prototype running locally (`./run.sh` in `hifi-prototype/`), a mouse, and a charger.
+- A laptop with the NUDGE prototype running locally, a mouse, and a charger. How to install and start the prototype is described in `code/hifi-prototype/README.md` in our GitLab repository.
 - The study links of the participant (see Before each session).
-- The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). The form stops at a "Please stop here" page before each round. At the first one the facilitator selects the group, and the form then shows the post-test of the right topic set after each round. The form is created with `create-form.gs` in this folder (instructions at the top of the file).
+- The online form: consent, background questions, pre-test, post-tests, questionnaires and final questions (Appendices A to E). The form stops at a "Please stop here" page before each round. At the first one the facilitator selects the group, and the form then shows the post-test of the right topic set after each round.
 - Paper and a pen for the participant during the tests. No calculator, phone or app is used during the tests.
 - The observation sheet (Appendix F), on paper or on a second device.
 
 ## Before each session
 
 1. Take the participant's code and group from the participant assignment table, for example P01 and G1.
-2. On the laptop, open a terminal, go to the `hifi-prototype` folder of the repository and run `./run.sh`. Keep the terminal open during the whole session.
+2. On the laptop, start the prototype as described in its README: open a terminal in the `code/hifi-prototype` folder and run `./run.sh`. Keep the terminal open during the whole session.
 3. Open one new private browser window and use only this window for the whole session. It starts without data from earlier participants and keeps the self-ratings for both rounds.
 4. In the first tab, open the self-rating link `http://localhost:8765/?study&pid=<code>`, with the participant's code instead of `<code>`. Check that the "Rate your knowledge" page appears.
 5. In a second tab, open the [study form](https://docs.google.com/forms/d/e/1FAIpQLSfy44Xwvz9lIxeLlOMD6OwTwe_UoUhkgixVJWtjvWNu20frlA/viewform) and type the participant code on the first page.
@@ -56,7 +56,11 @@ The two round links are **not** opened during setup, because the 7-minute clock 
 | G3    | `&condition=optimized&set=2&round=1` | `&condition=free&set=1&round=2`      |
 | G4    | `&condition=free&set=1&round=1`      | `&condition=optimized&set=2&round=2` |
 
-For example, the round 1 link of P01 in group G1 is `http://localhost:8765/?study&pid=P01&condition=optimized&set=1&round=1`.
+For example, the round 1 link of P01 in group G1 is:
+
+```
+http://localhost:8765/?study&pid=P01&condition=optimized&set=1&round=1
+```
 
 ## Session script
 
